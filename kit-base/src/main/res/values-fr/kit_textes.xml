@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes communs à toutes les apps, en français (tutoiement). -->
+<resources>
+    <string name="kit_reglages">Réglages</string>
+    <string name="kit_retour">Retour</string>
+    <string name="kit_plus_d_options">Plus d\'options</string>
+    <string name="kit_a_propos">À propos</string>
+    <string name="kit_annuler">Annuler</string>
+
+    <string name="kit_section_apparence">Apparence</string>
+    <string name="kit_section_langue">Langue</string>
+    <string name="kit_section_mes_donnees">Mes données</string>
+    <string name="kit_section_l_appli">L\'appli</string>
+
+    <string name="kit_theme">Thème</string>
+    <string name="kit_theme_systeme">Système</string>
+    <string name="kit_theme_clair">Clair</string>
+    <string name="kit_theme_sombre">Sombre</string>
+    <string name="kit_theme_aide">«\u00A0Système\u00A0» suit le mode clair ou sombre du téléphone.</string>
+
+    <string name="kit_accent">Couleur d\'accent</string>
+    <string name="kit_accent_systeme">Système</string>
+    <string name="kit_accent_sarcelle">Sarcelle</string>
+    <string name="kit_accent_bleu">Bleu</string>
+    <string name="kit_accent_prune">Prune</string>
+    <string name="kit_accent_cuivre">Cuivre</string>
+    <string name="kit_accent_ocre">Ocre</string>
+    <string name="kit_accent_vert">Vert</string>
+    <string name="kit_accent_perso">Perso</string>
+    <string name="kit_accent_aide_systeme">Système · la couleur de ton fond d\'écran</string>
+    <string name="kit_accent_aide_sans_systeme">Système · sarcelle, ton téléphone ne donne pas de couleur</string>
+
+    <string name="kit_langue_systeme">Système</string>
+
+    <string name="kit_fond">Fond</string>
+    <string name="kit_fond_opaque">Opaque</string>
+    <string name="kit_fond_semi">Semi-transparent</string>
+    <string name="kit_fond_transparent">Transparent</string>
+    <string name="kit_couleurs">Couleurs</string>
+    <string name="kit_ajouter_widget">Ajouter le widget</string>
+    <string name="kit_apercu">Aperçu</string>
+
+    <string name="kit_version">Version</string>
+    <string name="kit_quoi_de_neuf">Quoi de neuf</string>
+    <string name="kit_envoi_internet">Ce que l\'appli envoie sur Internet</string>
+    <string name="kit_rien_envoye">Rien\u00A0: l\'appli n\'a pas accès à Internet.</string>
+    <string name="kit_licence">Licence</string>
+    <string name="kit_code_source">Code source</string>
+    <string name="kit_auteur">Auteur</string>
+    <string name="kit_bibliotheques">Bibliothèques</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs du kit, thème sombre. Voir values/kit_couleurs.xml.
+     Le texte posé sur un accent : kit_<accent>_sur_accent. -->
+<resources>
+    <color name="kit_fond">#000000</color>
+    <color name="kit_carte">#161616</color>
+    <color name="kit_texte">#ECEFEE</color>
+    <color name="kit_texte_secondaire">#A3ADB0</color>
+    <color name="kit_texte_attenue">#6F7A7E</color>
+    <color name="kit_separateur">#2A3134</color>
+    <color name="kit_erreur">#F2B8B5</color>
+    <!-- Texte sur l'accent par défaut (Sarcelle). -->
+    <color name="kit_sur_accent">#06201D</color>
+
+    <color name="kit_sarcelle">#4FD1C1</color>
+    <color name="kit_sarcelle_doux">#123230</color>
+    <color name="kit_sarcelle_texte_doux">#7EE3D6</color>
+    <color name="kit_sarcelle_sur_accent">#06201D</color>
+
+    <color name="kit_bleu">#8AB4F8</color>
+    <color name="kit_bleu_doux">#1A2A44</color>
+    <color name="kit_bleu_texte_doux">#AFCBFA</color>
+    <color name="kit_bleu_sur_accent">#0A1F44</color>
+
+    <color name="kit_prune">#D0BCFF</color>
+    <color name="kit_prune_doux">#2B2340</color>
+    <color name="kit_prune_texte_doux">#E0D2FF</color>
+    <color name="kit_prune_sur_accent">#21005D</color>
+
+    <color name="kit_cuivre">#F0A060</color>
+    <color name="kit_cuivre_doux">#3A2614</color>
+    <color name="kit_cuivre_texte_doux">#FFC896</color>
+    <color name="kit_cuivre_sur_accent">#3A1A00</color>
+
+    <color name="kit_ocre">#E8B02E</color>
+    <color name="kit_ocre_doux">#3A2C08</color>
+    <color name="kit_ocre_texte_doux">#F5CF6E</color>
+    <color name="kit_ocre_sur_accent">#2B1D00</color>
+
+    <color name="kit_vert">#8FD694</color>
+    <color name="kit_vert_doux">#1B3020</color>
+    <color name="kit_vert_texte_doux">#B0E5B3</color>
+    <color name="kit_vert_sur_accent">#0A2E0F</color>
+</resources>
