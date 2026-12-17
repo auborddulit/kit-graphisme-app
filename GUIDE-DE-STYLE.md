@@ -189,7 +189,7 @@ Discrètes et courtes. Elles accompagnent, elles n'apportent jamais une informat
 
 - **Nouvelle app** : Kotlin, Jetpack Compose, Material 3, avec le kit `kit-graphisme-app` pour le thème et les composants.
 - **Identifiant** : `io.github.auborddulit.<nom>` pour toute nouvelle app. Les apps existantes gardent le leur, car le changer oblige à réinstaller l'app et fait perdre ses données.
-- **Licence** : GPL-3.0 ou ultérieure. AGPL-3.0 ou ultérieure si l'app dépend d'un serveur à moi. Un fork garde la licence et le copyright d'origine.
+- **Licence** : GPL-3.0 ou ultérieure. AGPL-3.0 ou ultérieure si l'app dépend d'un serveur à moi. Un fork garde la licence et le copyright d'origine. Le kit graphisme, lui, est sous MIT pour pouvoir aller dans toutes les apps.
 - **Signature de l'APK** : la clé et ses mots de passe vivent dans les Secrets GitHub, jamais dans le dépôt. Sans ces secrets, la fabrication produit une appli d'essai qui s'installe à côté de la vraie (suffixe `.dev`, comme Tchou).
 - **Prête pour F-Droid** : pas de bloc de dépendances chiffré par Google (`dependenciesInfo` désactivé), uniquement des bibliothèques libres.
 - **Versions façon Padpermi** : je décide 0.1, 0.2, 1.0… et la fabrication ajoute seule le troisième chiffre à chaque fusion qui touche l'app. `CHANGELOG.md` est en français et en anglais (`## version — date`, puis `### Français` et `### English`) et sert aussi d'écran « Quoi de neuf ».
