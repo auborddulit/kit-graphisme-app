@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleurs du kit, thème clair (le thème sombre est dans values-night).
+     Mêmes valeurs que kit-compose (Couleurs.kt) : changer les deux ensemble.
+     Les accents « _doux » servent aux fonds de pastilles et d'encadrés,
+     « _texte_doux » au texte posé dessus, « _sur_accent » au texte posé sur l'accent. -->
+<resources>
+    <color name="kit_fond">#FFFFFF</color>
+    <color name="kit_carte">#F3F3F3</color>
+    <color name="kit_texte">#14181A</color>
+    <color name="kit_texte_secondaire">#566064</color>
+    <color name="kit_texte_attenue">#798286</color>
+    <color name="kit_separateur">#DFE3E1</color>
+    <color name="kit_erreur">#B3261E</color>
+    <!-- Texte sur l'accent par défaut (Sarcelle). -->
+    <color name="kit_sur_accent">#FFFFFF</color>
+
+    <color name="kit_sarcelle">#0F6E66</color>
+    <color name="kit_sarcelle_doux">#E2F0EE</color>
+    <color name="kit_sarcelle_texte_doux">#0B5750</color>
+    <color name="kit_sarcelle_sur_accent">#FFFFFF</color>
+
+    <color name="kit_bleu">#1D5FC2</color>
+    <color name="kit_bleu_doux">#E3ECFA</color>
+    <color name="kit_bleu_texte_doux">#164A98</color>
+    <color name="kit_bleu_sur_accent">#FFFFFF</color>
+
+    <color name="kit_prune">#6750A4</color>
+    <color name="kit_prune_doux">#EDE7F6</color>
+    <color name="kit_prune_texte_doux">#4F378B</color>
+    <color name="kit_prune_sur_accent">#FFFFFF</color>
+
+    <color name="kit_cuivre">#A3520F</color>
+    <color name="kit_cuivre_doux">#FBEBDC</color>
+    <color name="kit_cuivre_texte_doux">#7A3A08</color>
+    <color name="kit_cuivre_sur_accent">#FFFFFF</color>
+
+    <color name="kit_ocre">#8A6400</color>
+    <color name="kit_ocre_doux">#F8EDD2</color>
+    <color name="kit_ocre_texte_doux">#5C4300</color>
+    <color name="kit_ocre_sur_accent">#FFFFFF</color>
+
+    <color name="kit_vert">#2E7D32</color>
+    <color name="kit_vert_doux">#E4F2E5</color>
+    <color name="kit_vert_texte_doux">#22602A</color>
+    <color name="kit_vert_sur_accent">#FFFFFF</color>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes communs à toutes les apps (anglais, langue par défaut). Le français est dans values-fr. -->
+<resources>
+    <string name="kit_reglages">Settings</string>
+    <string name="kit_retour">Back</string>
+    <string name="kit_plus_d_options">More options</string>
+    <string name="kit_a_propos">About</string>
+    <string name="kit_annuler">Undo</string>
+
+    <string name="kit_section_apparence">Appearance</string>
+    <string name="kit_section_langue">Language</string>
+    <string name="kit_section_mes_donnees">My data</string>
+    <string name="kit_section_l_appli">The app</string>
+
+    <string name="kit_theme">Theme</string>
+    <string name="kit_theme_systeme">System</string>
+    <string name="kit_theme_clair">Light</string>
+    <string name="kit_theme_sombre">Dark</string>
+    <string name="kit_theme_aide">“System” follows your phone’s light or dark mode.</string>
+
+    <string name="kit_accent">Accent color</string>
+    <string name="kit_accent_systeme">System</string>
+    <string name="kit_accent_sarcelle">Teal</string>
+    <string name="kit_accent_bleu">Blue</string>
+    <string name="kit_accent_prune">Plum</string>
+    <string name="kit_accent_cuivre">Copper</string>
+    <string name="kit_accent_ocre">Ochre</string>
+    <string name="kit_accent_vert">Green</string>
+    <string name="kit_accent_perso">Custom</string>
+    <string name="kit_accent_aide_systeme">System · your wallpaper color</string>
+    <string name="kit_accent_aide_sans_systeme">System · teal, your phone has no wallpaper color</string>
+
+    <string name="kit_langue_systeme">System</string>
+
+    <string name="kit_fond">Background</string>
+    <string name="kit_fond_opaque">Opaque</string>
+    <string name="kit_fond_semi">Semi-transparent</string>
+    <string name="kit_fond_transparent">Transparent</string>
+    <string name="kit_couleurs">Colors</string>
+    <string name="kit_ajouter_widget">Add widget</string>
+    <string name="kit_apercu">Preview</string>
+
+    <string name="kit_version">Version</string>
+    <string name="kit_quoi_de_neuf">What’s new</string>
+    <string name="kit_envoi_internet">What the app sends over the Internet</string>
+    <string name="kit_rien_envoye">Nothing: the app has no Internet access.</string>
+    <string name="kit_licence">License</string>
+    <string name="kit_code_source">Source code</string>
+    <string name="kit_auteur">Author</string>
+    <string name="kit_bibliotheques">Libraries</string>
+</resources>

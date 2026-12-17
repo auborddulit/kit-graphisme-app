@@ -1,1 +1,4 @@
 maquettes-brutes/
+.gradle/
+build/
+local.properties
