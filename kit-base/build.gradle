@@ -1,0 +1,30 @@
+// kit-base : couleurs, police Outfit et textes communs. Des ressources seulement, sans code :
+// toutes les apps peuvent l'utiliser, avec ou sans Compose, et pour leurs widgets.
+// Fichier en Groovy (et non en Kotlin) pour fonctionner avec l'Android Gradle Plugin 8 comme 9.
+plugins {
+    id 'com.android.library'
+}
+
+// Version d'Android utilisée pour compiler. Par défaut 36. Une app peut imposer la sienne
+// dans son gradle.properties : kit.compileSdk=35, ou kit.compileSdk=37.2 (version mineure 2,
+// qui demande l'Android Gradle Plugin 9). Le kit doit compiler avec une version au moins égale
+// à celle que demandent ses bibliothèques, donc en général la même que l'app.
+def agpMajeur = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
+def sdkDemande = providers.gradleProperty('kit.compileSdk').getOrElse('36').tokenize('.')
+def sdkMajeur = sdkDemande[0].toInteger()
+def sdkMineur = sdkDemande.size() > 1 ? sdkDemande[1].toInteger() : 0
+if (sdkMineur > 0 && agpMajeur < 9) {
+    throw new GradleException("kit.compileSdk avec une version mineure demande l'Android Gradle Plugin 9 ou plus.")
+}
+
+android {
+    namespace = 'io.github.auborddulit.kit.base'
+    if (sdkMineur > 0) {
+        compileSdk { spec -> spec.version = spec.release(sdkMajeur) { r -> r.minorApiLevel = sdkMineur } }
+    } else {
+        compileSdk = sdkMajeur
+    }
+    defaultConfig {
+        minSdk = 24
+    }
+}

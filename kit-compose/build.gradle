@@ -1,0 +1,65 @@
+// kit-compose : thème et composants Jetpack Compose du kit (voir GUIDE-DE-STYLE.md).
+// S'utilise avec kit-base, qui apporte les couleurs, la police et les textes.
+// Fichier en Groovy (et non en Kotlin) pour fonctionner avec l'Android Gradle Plugin 8 comme 9.
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+// Version d'Android utilisée pour compiler. Par défaut 36. Une app peut imposer la sienne
+// dans son gradle.properties : kit.compileSdk=35, ou kit.compileSdk=37.2 (version mineure 2,
+// qui demande l'Android Gradle Plugin 9). Le kit doit compiler avec une version au moins égale
+// à celle que demandent ses bibliothèques, donc en général la même que l'app.
+def agpMajeur = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
+def sdkDemande = providers.gradleProperty('kit.compileSdk').getOrElse('36').tokenize('.')
+def sdkMajeur = sdkDemande[0].toInteger()
+def sdkMineur = sdkDemande.size() > 1 ? sdkDemande[1].toInteger() : 0
+if (sdkMineur > 0 && agpMajeur < 9) {
+    throw new GradleException("kit.compileSdk avec une version mineure demande l'Android Gradle Plugin 9 ou plus.")
+}
+
+// L'Android Gradle Plugin 9 compile le Kotlin lui-même ; avant la version 9, il faut le plugin Kotlin.
+if (agpMajeur < 9) {
+    apply plugin: 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace = 'io.github.auborddulit.kit'
+    if (sdkMineur > 0) {
+        compileSdk { spec -> spec.version = spec.release(sdkMajeur) { r -> r.minorApiLevel = sdkMineur } }
+    } else {
+        compileSdk = sdkMajeur
+    }
+    defaultConfig {
+        minSdk = 24
+    }
+    buildFeatures {
+        compose = true
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+// Avant la version 9, le Kotlin doit viser la même version de Java que le reste.
+// Avec la version 9, l'Android Gradle Plugin les aligne lui-même.
+// (Sans nommer les classes Kotlin, absentes du fichier quand l'Android Gradle Plugin 9 est utilisé.)
+if (agpMajeur < 9) {
+    tasks.configureEach { t ->
+        if (t.class.name.contains('KotlinCompile') && t.hasProperty('compilerOptions')) {
+            def cible = t.compilerOptions.jvmTarget
+            cible.set(Enum.valueOf(cible.get().declaringClass, 'JVM_17'))
+        }
+    }
+}
+
+dependencies {
+    api project(':kit-base')
+    // Version la plus ancienne parmi les apps : l'app qui a une version plus récente l'emporte.
+    api platform('androidx.compose:compose-bom:2025.05.01')
+    api 'androidx.compose.material3:material3'
+    api 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.core:core-ktx:1.13.1'
+}
