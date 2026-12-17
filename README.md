@@ -18,10 +18,10 @@ The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All You
 
 ## Licence
 
-GPL-3.0 ou ultérieure.
+MIT, pour que le kit puisse aller dans toutes les apps, quelle que soit leur licence (GPL, AGPL ou MIT). La police Outfit garde sa propre licence, la SIL Open Font License ([`licences/Outfit-OFL.txt`](licences/Outfit-OFL.txt)).
 
 ---
 
 ## English
 
-The shared look of my Android apps: colors, font, components, settings screens and style rules. See [`GUIDE-DE-STYLE.md`](GUIDE-DE-STYLE.md) (in French). License: GPL-3.0-or-later.
+The shared look of my Android apps: colors, font, components, settings screens and style rules. See [`GUIDE-DE-STYLE.md`](GUIDE-DE-STYLE.md) (in French). License: MIT (Outfit font: SIL Open Font License).
