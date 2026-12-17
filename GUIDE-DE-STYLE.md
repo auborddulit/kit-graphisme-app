@@ -1,0 +1,247 @@
+# Guide de style des apps d'auborddulit
+
+Ce guide dit à quoi ressemblent et comment se comportent toutes mes apps Android. Il vaut pour les nouvelles apps, et pour les anciennes au fur et à mesure qu'elles sont reprises (voir « Écarts à corriger » à la fin).
+
+Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Conso 4G, Paillasson, The Fridge Door et AF Wind Widget.
+
+**Pour Claude Code :** chaque dépôt d'app renvoie à ce guide dans son `CLAUDE.md`. En cas de contradiction, le cahier des charges de l'app passe avant ce guide, et ce guide passe avant les habitudes. Signale toujours une contradiction au lieu de trancher seul.
+
+---
+
+## 1. L'esprit
+
+1. **Rien ne sort du téléphone sans raison.** Pas de compte, pas de pistage, pas de publicité, aucun service Google (ni Play Services, ni Firebase, ni Google Maps, ni polices téléchargées). Chaque connexion à Internet se justifie et s'écrit dans « À propos » et dans le README.
+2. **Une app fait une seule chose, bien.** Elle remplace souvent une app trop grosse et n'en garde que l'utile. Peu de dépendances, pas d'architecture lourde.
+3. **Honnête sur ses limites.** L'app se dit « non officielle » quand elle utilise le service de quelqu'un d'autre. Elle parle d'horaires « indicatifs » ou de position « estimée ». Elle n'affirme que ce qu'elle a vérifié (« Ouvert dans l'agenda », pas « Ajouté »).
+4. **Utilisable hors ligne.** Ce qui est sur le téléphone reste affiché sans réseau (voir § 10).
+5. **Libre et propre.** Le code est public. Aucune vraie donnée personnelle dans le dépôt, les tickets ou les captures : seulement des données fictives. Aucun secret dans le dépôt.
+
+## 2. Identité
+
+### Nom et signature
+- Le nom est un **jeu de mots** qui sonne bien et se retient (The French Tchou, Task Norris, Sudo Sandwich, Paillasson…).
+- Chaque app a une **signature d'une ligne**, obligatoire, en français et en anglais. Exemple : « Le plein, c'est pour les autres. » Elle apparaît sous le titre du README et en bas de l'écran « À propos ».
+
+### Icônes
+- Chaque app a **son icône**, sous forme d'icône adaptative Android avec un **calque monochrome** (pour les icônes à thème d'Android 13 et plus).
+- **Obligatoire : une version Arcticons**, rangée dans le dépôt de l'app sous `branding/arcticons/<nom_de_l_app>.svg`. C'est le style « trait blanc fin » que suivent déjà Tchou, Fridge Door, Paillasson, Sudo Sandwich et All Your Tank. Consignes de dessin :
+  - un SVG de 48 × 48 ;
+  - un trait blanc `#FFFFFF` de 1 px, aux bouts et aux angles arrondis ;
+  - aucun aplat, aucun dégradé, aucun texte.
+- Quand l'icône de l'app est déjà dans ce style, le même dessin peut servir de premier plan et de calque monochrome.
+
+### Mascotte
+Facultative. Si une app en a une, elle se dessine d'un seul trait d'épaisseur constante, sans aplat ni dégradé (comme l'épingle de Padpermi).
+
+## 3. Couleurs
+
+### Le principe
+- **Le choix par défaut est « Système »** : l'app prend la couleur du téléphone (Material You, Android 12 et plus).
+- L'utilisateur peut choisir l'un des **6 accents** ci-dessous à la place. Sur Android 10 et 11, qui n'ont pas de couleur du téléphone, « Système » affiche Sarcelle.
+- **Accent façon Tchou** : l'accent est foncé en thème clair et clair en thème sombre, pour rester lisible comme texte, comme bouton ou comme trait. Le texte posé sur l'accent est blanc en thème clair et presque noir en thème sombre.
+- Tout accent garde un **contraste d'au moins 4,5:1** avec le fond, avec les cartes et avec le texte posé dessus.
+- **Aucun code couleur dans les écrans** : tout passe par le thème du kit `kit-graphisme-app`.
+- Les **couleurs de sens** ne changent jamais avec l'accent : rouge d'erreur Material 3 pour un retard, une suppression ou une alerte (`#B3261E` en clair, `#F2B8B5` en sombre).
+
+### Les 6 accents
+
+| Nom | Thème clair | Thème sombre | Texte sur l'accent (sombre) |
+|---|---|---|---|
+| Sarcelle | `#0F6E66` | `#4FD1C1` | `#06201D` |
+| Bleu | `#1D5FC2` | `#8AB4F8` | `#0A1F44` |
+| Prune | `#6750A4` | `#D0BCFF` | `#21005D` |
+| Cuivre | `#A3520F` | `#F0A060` | `#3A1A00` |
+| Ocre | `#8A6400` | `#E8B02E` | `#2B1D00` |
+| Vert | `#2E7D32` | `#8FD694` | `#0A2E0F` |
+
+Contrastes vérifiés : au moins 5:1 sur fond blanc, sur carte grise et sur fond noir. Cuivre a été foncé par rapport à Tchou (`#B95E12`, juste sous 4,5:1). Les teintes douces (fond des pastilles, encadrés) seront calculées dans le kit à partir de ces valeurs, puis validées en maquette.
+
+### Les fonds (« Tchou épuré »)
+
+| Rôle | Clair | Sombre |
+|---|---|---|
+| Fond des écrans | blanc pur `#FFFFFF` | noir pur `#000000` |
+| Cartes, champs | gris très clair `#F3F3F3` | gris très foncé `#161616` |
+| Texte | `#14181A` | `#ECEFEE` |
+| Texte secondaire | `#566064` | `#A3ADB0` |
+| Séparateurs | `#DFE3E1` | `#2A3134` |
+
+Les barres du haut et du bas du téléphone sont transparentes, avec des icônes sombres en thème clair et claires en thème sombre, même quand le thème est forcé.
+
+## 4. Typographie
+
+- **Le nom de l'app, en haut de l'écran d'accueil, s'écrit en Outfit** : la première partie fine et grise, le mot fort en gras et couleur d'accent (« The French **Tchou** »). La police est fournie dans l'app (licence OFL), jamais téléchargée.
+- **Tout le reste suit la police du téléphone**, et la taille de texte choisie dans le téléphone.
+- Les chiffres qui changent sur place (heures, températures, compteurs) sont **tabulaires**, pour ne pas « danser ».
+
+## 5. Formes et composants
+
+Valeurs de départ tirées de Tchou, à confirmer par les maquettes du kit :
+- **Cartes** : coins arrondis de 16 dp, sans bordure, sur fond gris (`#F3F3F3`).
+- **Bouton principal** : pleine largeur, 56 dp de haut, coins de 16 dp, couleur d'accent. Un seul bouton principal par écran.
+- **Bouton secondaire** : même forme, contour fin, pas de remplissage.
+- **Pastilles** (« aujourd'hui », « en retard ») : forme de gélule, fond d'accent doux, texte d'accent foncé.
+- **Titres de section** : petits, gris, au-dessus des cartes.
+- Tous ces éléments sont fournis par le kit : une app ne les redessine pas.
+
+## 6. Écrans, navigation et menus
+
+### L'écran d'accueil
+- **En haut à gauche, l'icône au trait de l'app et son nom** (en Outfit, voir § 4). L'icône prend la couleur du texte : noire en thème clair, blanche en thème sombre. Une app qui a une mascotte peut la mettre à la place de l'icône.
+- **En haut à droite, la roue dentée ⚙** qui ouvre les réglages. C'est le seul chemin vers les réglages, et ils ne sont jamais cachés dans un menu.
+- Entre les deux, au besoin, un ou deux boutons à icône pour une action de tout l'écran (chercher, actualiser), placés à gauche de la ⚙.
+
+### Les grandes parties de l'app
+- **3 parties ou plus** : une barre d'onglets en bas, avec une icône et un mot par onglet (Padpermi, Sudo Sandwich). L'en-tête avec le nom et la ⚙ reste sur le premier onglet.
+- **2 parties** : un sélecteur à cases sous l'en-tête (Tchou : « À venir · Passés »).
+- **Plusieurs éléments du même genre** (des listes, des cuves) : des onglets en haut, un par élément (Task Norris).
+
+### Les écrans secondaires (détail, réglages, À propos…)
+- **Une seule ligne d'en-tête** : la flèche de retour à gauche, le titre de l'écran à côté, puis les boutons à icône et le menu ⋮ à droite.
+- Le nom de l'app n'y apparaît pas.
+- Le geste ou la touche « retour » du téléphone fait toujours la même chose que la flèche.
+
+### L'action principale
+- **Un bouton flottant avec son texte**, en bas à droite : une icône et un verbe (« + Importer », « + Ajouter »). Il reste visible quand la liste défile.
+- Au plus un par écran. Sur un écran qui n'a pas de liste, ou pour une action qui termine un parcours (« Ajouter le widget »), on utilise à la place le bouton principal pleine largeur (§ 5).
+
+### Le menu ⋮
+- Il ne contient que **les actions sur l'élément affiché** : partager, renommer, déplacer, supprimer…
+- **Jamais Réglages ni À propos** : la ⚙ suffit.
+- « Supprimer » vient en dernier.
+
+### Les choix sur un élément
+Un appui long, ou le bouton d'un élément, ouvre un **panneau qui monte du bas** avec les actions possibles (Task Norris, All Your Tank). Ces actions sont aussi accessibles sans appui long, pour le lecteur d'écran.
+
+### Le retour après une action
+- Ce qui se défait (supprimer une tâche, cocher, archiver) se fait **tout de suite**, avec **un bandeau en bas** qui dit ce qui s'est passé et propose « Annuler ».
+- Ce qui ne se défait pas (effacer un billet et son PDF, se déconnecter, tout réinitialiser) demande d'abord **une question de confirmation** (§ 9).
+- Pas de petit message qui disparaît tout seul (« toast ») : on utilise le bandeau.
+
+## 7. Écrans de réglages
+
+### Ordre des sections, de haut en bas
+1. Les réglages propres à l'app
+2. **Apparence** : Thème, puis Couleur d'accent
+3. **Langue** : Système · Français · English
+4. **Mes données** : sauvegarder et restaurer (si l'app a des données à elle)
+5. **L'appli** : une ligne « À propos » qui ouvre un écran séparé
+6. Tout en bas, en petit : « Nom de l'app 1.2.3 · licence »
+
+### Règles
+- **Mêmes mots partout.** Thème : *Système · Clair · Sombre*, dans cet ordre. Couleur d'accent : *Système* puis les 6 accents.
+- **Un changement s'applique tout de suite**, sans bouton « Enregistrer ». Deux exceptions : ce qui doit être testé (un compte, une clé), avec un bouton « Enregistrer et tester », et l'ajout d'un widget, avec un bouton « Ajouter le widget ».
+- **La commande dépend du nombre de choix** : un sélecteur à cases pour 2 ou 3 choix, un interrupteur pour oui ou non, une ligne qui ouvre une liste pour 4 choix ou plus.
+- **Une phrase d'explication en gris** sous chaque réglage qui n'est pas évident (« « Système » suit le mode clair ou sombre du téléphone. »).
+
+### Réglages d'un widget
+1. Un aperçu du widget en haut, qui change en direct.
+2. Le contenu (ce qu'affiche le widget).
+3. L'apparence : fond *Opaque · Semi-transparent · Transparent*, et couleurs *Système*, un des 6 accents ou *Perso*.
+4. Le bouton « Ajouter le widget » (ou « Enregistrer » pour un widget déjà posé).
+
+## 8. Écran « À propos »
+
+Toujours dans cet ordre :
+1. Icône, nom et signature
+2. **Version**, avec un lien « Quoi de neuf » (le journal des changements)
+3. **Ce que l'app envoie sur Internet** : chaque connexion, vers quel service et pourquoi. Ou bien « Rien : l'app n'a pas accès à Internet. »
+4. **Licence**, **code source** (lien vers le dépôt) et **auteur**
+5. **Bibliothèques utilisées**, chacune avec sa licence (à repli, ouvrable)
+6. Les crédits éventuels (données, cartes, police, app d'origine pour un fork)
+
+## 9. Textes
+
+- **Tutoiement partout.**
+- **Français et anglais dans toutes les apps.** L'anglais est la langue par défaut (`values/`) et le français est dans `values-fr/`. **Aucun texte visible écrit en dur dans le code.**
+- **Phrases courtes et sans jargon**, avec un verbe d'action pour les boutons (« Importer », « Ouvrir le PDF d'origine »).
+- **Confirmation** : une question, puis la conséquence. « Supprimer ce billet ? » puis « Le billet et son PDF seront effacés du téléphone. » Le bouton reprend le verbe (« Supprimer »), pas « OK ».
+- **Erreur** : ce qui s'est passé, puis ce que tu peux faire. « Aucun code n'a été trouvé dans ce PDF. Ouvre le PDF d'origine depuis le billet. » Jamais de message technique brut.
+- **État vide** : une phrase qui dit quoi faire pour commencer, avec le bouton correspondant.
+- **Typographie française** :
+  - guillemets « » ;
+  - espaces insécables avant les unités et dans les durées (« 310 m », « 1 h 15 ») ;
+  - point médian · comme séparateur (« Enregistré sur le téléphone · disponible hors ligne ») ;
+  - flèche → pour un trajet.
+- **Les noms de marques d'autrui** ne servent qu'à désigner leur service. Pas de logo ni de couleurs d'autrui dans l'app.
+
+## 10. Réseau et hors ligne
+
+- Sans réseau, l'app **reste utilisable** : elle affiche ce qu'elle a déjà, avec l'heure de la dernière mise à jour (« Mis à jour il y a 5 min ») et un bouton « Réessayer ».
+- L'adresse de chaque serveur est définie à un seul endroit. Chaque requête dit qui elle est (`User-Agent` avec le nom et la version de l'app).
+- L'app ménage les serveurs gratuits ou communautaires : peu de requêtes, rien en tâche de fond sans raison, et les gros téléchargements seulement en Wi-Fi quand c'est possible.
+- Une position ou une donnée personnelle ne part vers un serveur que si l'écran le dit au moment où elle part.
+
+## 11. Accessibilité
+
+- Zones à toucher d'au moins 48 dp.
+- Une description pour le lecteur d'écran sur chaque bouton qui n'a qu'une icône.
+- Jamais une information portée par la couleur seule : on ajoute toujours un mot ou une icône.
+- Le texte suit la taille choisie dans le téléphone, et rien n'est coupé quand elle est grande.
+
+## 12. Animations
+
+Discrètes et courtes. Elles accompagnent, elles n'apportent jamais une information à elles seules. Pas d'animation sans fin, sauf pendant un chargement.
+
+## 13. Technique et publication
+
+- **Nouvelle app** : Kotlin, Jetpack Compose, Material 3, avec le kit `kit-graphisme-app` pour le thème et les composants.
+- **Identifiant** : `io.github.auborddulit.<nom>` pour toute nouvelle app. Les apps existantes gardent le leur, car le changer oblige à réinstaller l'app et fait perdre ses données.
+- **Licence** : GPL-3.0 ou ultérieure. AGPL-3.0 ou ultérieure si l'app dépend d'un serveur à moi. Un fork garde la licence et le copyright d'origine.
+- **Signature de l'APK** : la clé et ses mots de passe vivent dans les Secrets GitHub, jamais dans le dépôt. Sans ces secrets, la fabrication produit une appli d'essai qui s'installe à côté de la vraie (suffixe `.dev`, comme Tchou).
+- **Prête pour F-Droid** : pas de bloc de dépendances chiffré par Google (`dependenciesInfo` désactivé), uniquement des bibliothèques libres.
+- **Versions façon Padpermi** : je décide 0.1, 0.2, 1.0… et la fabrication ajoute seule le troisième chiffre à chaque fusion qui touche l'app. `CHANGELOG.md` est en français et en anglais (`## version — date`, puis `### Français` et `### English`) et sert aussi d'écran « Quoi de neuf ».
+
+## 14. Modèle de README
+
+```markdown
+<img src="docs/icon.png" alt="" width="96" align="right">
+
+# Nom de l'app
+
+Une phrase qui dit ce que fait l'app et pour qui, **sans Google et sans compte**.
+
+*La signature.*
+
+## Ce qu'elle fait
+## Installer
+## Vie privée        ← ce qui sort du téléphone, ou « rien »
+## Licence
+
+---
+
+## English
+(the same, shorter)
+```
+
+Pour une app non officielle, un encadré en tête le dit (comme Conso 4G).
+
+## 15. Façon de travailler
+
+- **Un ticket par changement** : le besoin, le critère d'acceptation, comment vérifier.
+- **Une demande de fusion par ticket**, en français, qui le ferme (`Closes #N` : ce mot-clé reste en anglais). Elle dit ce qui a été testé et ce qui ne l'a pas été.
+- **Une maquette validée avant tout changement d'écran.** Les maquettes ont la taille d'un vrai téléphone (412 × 915), avec de vrais textes en français et des données fictives.
+- **La fabrication GitHub Actions doit être verte** avant toute fusion. Ne jamais affaiblir un test pour la faire passer.
+- **Les questions se posent dans le ticket**, avec des choix et une recommandation, et rien ne change en attendant la réponse.
+- **Compte rendu en fin de tâche**, en langage simple : ce qui change pour l'utilisateur, ce qui a été vérifié, ce que je dois tester sur mon téléphone.
+- Commits en français, à l'impératif, une idée par commit.
+
+---
+
+## Écarts à corriger, app par app
+
+À traiter une app à la fois, chacune par ses propres tickets.
+
+Pour toutes les apps sauf Task Norris : ranger le dessin Arcticons dans `branding/arcticons/` (le créer s'il n'existe pas), et ajouter la signature. Quand un accent disparaît, l'app qui l'avait enregistré repasse sur « Système », sans plantage.
+
+| App | Principaux écarts |
+|---|---|
+| **The French Tchou** | Passer au kit (fonds blanc et noir purs, Cuivre foncé). Palette : Violet devient Prune, Ocre arrive, Framboise et Ardoise partent. Textes en dur dans le code, français seulement : passer en français et anglais. Versions à la main. « Importer des billets PDF » devient un bouton flottant « + Importer ». Les petits messages (toasts) deviennent des bandeaux. |
+| **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Créer l'Arcticons et la signature. Les petits messages (toasts) deviennent des bandeaux. |
+| **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. Créer l'Arcticons. |
+| **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. |
+| **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |
+| **Conso 4G** | Passer au tutoiement, en français et anglais, et sortir les textes des fichiers d'écran. Adopter le modèle de réglage de widget. En haut de l'accueil, ajouter l'icône et la ⚙ qui ouvre les réglages. Créer l'Arcticons. |
+| **Paillasson** | Accents du kit pour les menus et réglages. Signature et Arcticons à vérifier. |
+| **The Fridge Door** | Réglages du widget : enregistrement immédiat et modèle commun (aujourd'hui « Annuler / Enregistrer »). |
+| **AF Wind Widget** | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |

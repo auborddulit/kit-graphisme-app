@@ -1,0 +1,24 @@
+# Kit graphisme des apps d'auborddulit
+
+Le look commun de mes apps Android : couleurs, police, composants, écrans de réglages et règles de style.
+
+*Neuf apps, une seule famille.*
+
+## Ce qu'il contient
+
+- [`GUIDE-DE-STYLE.md`](GUIDE-DE-STYLE.md) : les règles de style communes (l'esprit, l'identité, les couleurs, les écrans, les menus, les textes, la façon de travailler), et la liste de ce qui reste à corriger dans chaque app.
+- *À venir :* les maquettes des écrans types, puis le kit à brancher dans les apps (une partie pour Jetpack Compose, une partie en simples fichiers de couleurs pour les apps sans Compose et les widgets).
+
+## Apps concernées
+
+The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Conso 4G, Paillasson, The Fridge Door, AF Wind Widget.
+
+## Licence
+
+GPL-3.0 ou ultérieure.
+
+---
+
+## English
+
+The shared look of my Android apps: colors, font, components, settings screens and style rules. See [`GUIDE-DE-STYLE.md`](GUIDE-DE-STYLE.md) (in French). License: GPL-3.0-or-later.
