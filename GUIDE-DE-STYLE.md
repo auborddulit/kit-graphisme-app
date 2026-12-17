@@ -143,6 +143,7 @@ Un appui long, ou le bouton d'un élément, ouvre un **panneau qui monte du bas*
 4. Le bouton « Ajouter le widget » (ou « Enregistrer » pour un widget déjà posé).
 
 Précisions :
+- Le fond du widget est la couleur de carte du kit (`kit_carte`). *Semi-transparent* = cette couleur à 50 % d'opacité ; *Transparent* = pas de fond.
 - Un widget qui montre plusieurs éléments (par exemple deux lignes) a **un choix de couleur par élément**. Deux éléments peuvent prendre la même couleur. « Système » y est toujours la couleur principale du téléphone, et les valeurs par défaut sont choisies pour que les éléments se distinguent (par exemple Système et Cuivre).
 - Les réglages qui valent pour tous les widgets de l'app (nom affiché d'un élément, fréquence d'actualisation) vont dans **les réglages de l'app**, pas dans celui du widget.
 - Jamais les couleurs d'une marque (opérateur, réseau de transport…) : « Perso » permet à l'utilisateur de les choisir lui-même.
