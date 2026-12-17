@@ -36,7 +36,11 @@ dependencies {
 }
 ```
 
-Si l'app compile avec une version d'Android plus récente que 36, ajouter dans `gradle.properties` : `kit.compileSdk=37` (par exemple).
+Le kit compile par défaut avec Android 36. Si l'app compile avec une autre version, mettre la même dans son `gradle.properties` :
+- `kit.compileSdk=35` pour Android 35 ;
+- `kit.compileSdk=37.2` pour Android 37 en version mineure 2 (`compileSdk { version = release(37) { minorApiLevel = 2 } }`). Cela demande l'Android Gradle Plugin 9.
+
+Le kit fonctionne avec l'Android Gradle Plugin 8 (avec le plugin Kotlin) comme avec la version 9 (Kotlin intégré). Les deux cas sont vérifiés par GitHub Actions à chaque changement du kit (`essais/agp9/` pour la version 9).
 
 ## 4. Fabrication GitHub Actions
 
