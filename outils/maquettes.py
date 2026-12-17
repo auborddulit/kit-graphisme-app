@@ -1,0 +1,335 @@
+"""Maquettes 412x915 des écrans types du kit (piste « Tchou épuré »), en clair et en sombre.
+
+À lancer depuis la racine du dépôt : python3 outils/maquettes.py
+Besoin de rsvg-convert, et des polices Roboto et Outfit installées.
+"""
+import os, subprocess
+from xml.sax.saxutils import escape
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "maquettes-brutes")
+os.makedirs(OUT, exist_ok=True)
+W, H = 412, 915
+SANS = "Roboto, sans-serif"
+
+THEMES = {
+    "clair": dict(bg="#FFFFFF", card="#F3F3F3", text="#14181A", muted="#566064", faded="#8A9397", line="#DFE3E1",
+                  accent="#0F6E66", on="#FFFFFF", soft="#E2F0EE", softText="#0B5750", seg="#FFFFFF",
+                  wall="#C9D3D1", wall2="#AEBBB8", danger="#B3261E"),
+    "sombre": dict(bg="#000000", card="#161616", text="#ECEFEE", muted="#A3ADB0", faded="#6F7A7E", line="#2A3134",
+                   accent="#4FD1C1", on="#06201D", soft="#123230", softText="#7EE3D6", seg="#000000",
+                   wall="#1E2A2C", wall2="#2B3B3D", danger="#F2B8B5"),
+}
+ACCENTS = {"clair": ["#0F6E66", "#1D5FC2", "#6750A4", "#A3520F", "#8A6400", "#2E7D32"],
+           "sombre": ["#4FD1C1", "#8AB4F8", "#D0BCFF", "#F0A060", "#E8B02E", "#8FD694"]}
+
+
+def t(x, y, s, size=15, color=None, weight=400, anchor="start", family=SANS, italic=False):
+    st = ' font-style="italic"' if italic else ""
+    return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
+            f'fill="{color}" text-anchor="{anchor}"{st}>{escape(s)}</text>')
+
+
+class Screen:
+    def __init__(self, th):
+        self.c = THEMES[th]; self.th = th; self.parts = []
+
+    def add(self, s): self.parts.append(s)
+
+    def rect(self, x, y, w, h, r=0, fill=None, stroke=None, sw=1):
+        st = f' stroke="{stroke}" stroke-width="{sw}"' if stroke else ""
+        self.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill or "none"}"{st}/>')
+
+    def statusbar(self):
+        c = self.c
+        self.add(t(24, 30, "10:00", 14, c.text, 500))
+        # réseau, batterie
+        self.add(f'<path d="M340 28 l10 -10 v10 z" fill="{c.text}"/>')
+        self.rect(358, 19, 20, 10, 2, None, c.text, 1.5); self.rect(360, 21, 13, 6, 1, c.text)
+        self.rect(379, 22, 2, 4, 0, c.text)
+
+    def navpill(self):
+        self.rect(W / 2 - 54, H - 14, 108, 4, 2, self.c.text)
+
+    # --- icônes au trait (24 px) ---
+    def icon(self, name, x, y, color, size=24, sw=1.8):
+        s = size / 24
+        g = f'<g transform="translate({x},{y}) scale({s})" fill="none" stroke="{color}" stroke-width="{sw / s if s else sw}" stroke-linecap="round" stroke-linejoin="round">'
+        p = {
+            "gear": '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle cx="12" cy="12" r="6.6"/>',
+            "back": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+            "chev": '<path d="M9 6l6 6-6 6"/>',
+            "plus": '<path d="M12 5v14M5 12h14"/>',
+            "home": '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/>',
+            "tag": '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>',
+            "book": '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
+            "cart": '<path d="M3 4h2l2.5 11h10L20 7H7"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>',
+            "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+            "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+            "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+            "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+            "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.2.3-2.4 1.6-2.4H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
+            "pen": '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+            "sandwich": '<path d="M3.5 9.5C3.5 6 7 4 12 4s8.5 2 8.5 5.5v1H3.5z"/><path d="M3 13.5c2 1.3 3.5-1 5.5 0s3.5-1 5.5 0 3.5-1 5.5 0"/><path d="M3.5 17h17v1.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
+        }[name]
+        self.add(g + p + "</g>")
+
+    def wordmark(self, x, y, light, bold, size=25):
+        c = self.c
+        self.add(f'<text x="{x}" y="{y}" font-family="Outfit" font-size="{size}" letter-spacing="-0.2" xml:space="preserve">'
+                 f'<tspan font-weight="300" fill="{c.muted}">{escape(light)}</tspan>'
+                 f'<tspan font-weight="700" fill="{c.accent}">{escape(bold)}</tspan></text>')
+
+    def home_header(self, light, bold, icon):
+        c = self.c
+        self.icon(icon, 20, 58, c.text, 40, 1.2)
+        self.wordmark(70, 88, light, bold)
+        self.rect(348, 56, 44, 44, 22, c.card)
+        self.icon("gear", 358, 66, c.text)
+
+    def sub_header(self, title):
+        c = self.c
+        self.icon("back", 20, 64, c.text)
+        self.add(t(60, 83, title, 21, c.text, 500))
+
+    def section(self, y, label):
+        self.add(t(26, y, label, 13, self.c.muted, 500))
+
+    def segmented(self, x, y, w, options, sel, h=40):
+        c = self.c
+        self.rect(x, y, w, h, 12, c.seg, c.line)
+        n = len(options); sw = (w - 8) / n
+        for i, o in enumerate(options):
+            ox = x + 4 + i * sw
+            if i == sel:
+                self.rect(ox, y + 4, sw - 2, h - 8, 9, c.accent)
+            self.add(t(ox + sw / 2 - 1, y + h / 2 + 5, o, 14 if len(o) < 12 else 13, c.on if i == sel else c.muted, 500 if i == sel else 400, "middle"))
+
+    def switch(self, x, y, on=True):
+        c = self.c
+        if on:
+            self.rect(x, y, 52, 32, 16, c.accent); self.add(f'<circle cx="{x + 36}" cy="{y + 16}" r="12" fill="{c.on}"/>')
+        else:
+            self.rect(x, y, 52, 32, 16, c.bg, c.faded, 2); self.add(f'<circle cx="{x + 16}" cy="{y + 16}" r="8" fill="{c.faded}"/>')
+
+    def swatches(self, x, y, sel=0, perso=False):
+        c = self.c
+        # Système
+        cx = x + 18
+        self.add(f'<circle cx="{cx}" cy="{y}" r="16" fill="none" stroke="{c.faded}" stroke-width="1.5"/>')
+        self.icon("palette", cx - 9, y - 9, c.muted, 18, 1.6)
+        if sel == 0:
+            self.add(f'<circle cx="{cx}" cy="{y}" r="21" fill="none" stroke="{c.text}" stroke-width="2"/>')
+        for i, col in enumerate(ACCENTS[self.th]):
+            cx = x + 18 + (i + 1) * (42 if perso else 46)
+            self.add(f'<circle cx="{cx}" cy="{y}" r="16" fill="{col}"/>')
+            if sel == i + 1:
+                self.add(f'<circle cx="{cx}" cy="{y}" r="21" fill="none" stroke="{c.text}" stroke-width="2"/>')
+        if perso:
+            cx = x + 18 + 7 * 42
+            self.add(f'<circle cx="{cx}" cy="{y}" r="16" fill="none" stroke="{c.faded}" stroke-width="1.5" stroke-dasharray="3 3"/>')
+            self.icon("pen", cx - 8, y - 8, c.muted, 16, 1.6)
+
+    def row(self, y, h, title, sub=None, value=None, chevron=True, x=16, w=380, color=None):
+        c = self.c
+        ty = y + (h / 2 + 5 if not sub else h / 2 - 4)
+        self.add(t(x + 16, ty, title, 16, color or c.text, 400))
+        if sub:
+            self.add(t(x + 16, ty + 20, sub, 13, c.muted))
+        if value:
+            self.add(t(x + w - (44 if chevron else 16), y + h / 2 + 5, value, 14, c.muted, 400, "end"))
+        if chevron:
+            self.icon("chev", x + w - 36, y + h / 2 - 12, c.faded)
+
+    def sep(self, y, x=32, w=348):
+        self.rect(x, y, w, 1, 0, self.c.line)
+
+    def fab(self, label, x2, y):
+        c = self.c
+        w = 34 + len(label) * 9 + 22
+        self.rect(x2 - w, y, w, 56, 18, c.accent)
+        self.icon("plus", x2 - w + 18, y + 16, c.on)
+        self.add(t(x2 - w + 48, y + 33, label, 15, c.on, 500))
+
+    def primary(self, label, y):
+        c = self.c
+        self.rect(16, y, 380, 56, 16, c.accent)
+        self.add(t(206, y + 33, label, 16, c.on, 500, "middle"))
+
+    def pill(self, x, y, label):
+        c = self.c
+        w = len(label) * 7 + 20
+        self.rect(x, y, w, 24, 12, c.soft)
+        self.add(t(x + w / 2, y + 16.5, label, 12, c.softText, 500, "middle"))
+        return w
+
+    def svg(self):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
+                f'<rect width="{W}" height="{H}" fill="{self.c.bg}"/>' + "".join(self.parts) + "</svg>")
+
+
+class C(dict):
+    __getattr__ = dict.__getitem__
+
+
+for k in THEMES: THEMES[k] = C(THEMES[k])
+
+
+def accueil(th):
+    s = Screen(th); c = s.c
+    s.statusbar(); s.home_header("Sudo ", "Sandwich", "sandwich")
+    # recherche
+    s.rect(16, 120, 380, 48, 24, c.card); s.icon("search", 32, 132, c.muted)
+    s.add(t(66, 149, "Chercher une recette", 15, c.muted))
+    s.section(202, "Favoris")
+    recettes = [("Tarte aux poireaux", "45 min", "Plat"), ("Soupe de potiron", "30 min", "Entrée"),
+                ("Gratin dauphinois", "1 h 15", "Plat")]
+    y = 216
+    for n, d, cat in recettes:
+        s.rect(16, y, 380, 88, 16, c.card)
+        s.rect(30, y + 14, 60, 60, 12, c.soft); s.icon("sandwich", 46, y + 30, c.softText, 28, 1.4)
+        s.add(t(106, y + 38, n, 16, c.text, 500))
+        s.icon("clock", 106, y + 50, c.muted, 16, 1.6)
+        s.add(t(128, y + 63, d, 13, c.muted))
+        s.pill(186 + len(d) * 2, y + 47, cat)
+        s.icon("heart", 352, y + 32, c.accent)
+        y += 100
+    s.section(y + 22, "Vus récemment")
+    s.rect(16, y + 36, 380, 88, 16, c.card)
+    s.rect(30, y + 50, 60, 60, 12, c.soft); s.icon("sandwich", 46, y + 66, c.softText, 28, 1.4)
+    s.add(t(106, y + 74, "Croque-monsieur", 16, c.text, 500))
+    s.icon("clock", 106, y + 86, c.muted, 16, 1.6); s.add(t(128, y + 99, "20 min", 13, c.muted))
+    # bouton flottant
+    s.fab("Recette", 396, 724)
+    # barre d'onglets
+    s.rect(0, 800, W, 115, 0, c.bg); s.rect(0, 800, W, 1, 0, c.line)
+    tabs = [("home", "Accueil"), ("tag", "Mots-clés"), ("book", "Recettes"), ("cart", "Courses")]
+    for i, (ic, lab) in enumerate(tabs):
+        cx = 51.5 + i * 103
+        if i == 0:
+            s.rect(cx - 32, 812, 64, 32, 16, c.soft)
+        s.icon(ic, cx - 12, 816, c.softText if i == 0 else c.muted)
+        s.add(t(cx, 864, lab, 12, c.text if i == 0 else c.muted, 500 if i == 0 else 400, "middle"))
+    s.navpill()
+    return s
+
+
+def reglages(th):
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("Réglages")
+    y = 128
+    s.section(y, "Recettes")
+    s.rect(16, y + 12, 380, 140, 16, c.card)
+    s.add(t(32, y + 44, "Garder l'écran allumé", 16, c.text))
+    s.add(t(32, y + 64, "Sur la fiche d'une recette,", 13, c.muted))
+    s.add(t(32, y + 81, "pendant que tu cuisines.", 13, c.muted))
+    s.switch(328, y + 38, True)
+    s.sep(y + 96)
+    s.row(y + 97, 54, "Dossier des photos", value="/Recettes")
+    y = 300
+    s.section(y, "Apparence")
+    s.rect(16, y + 12, 380, 234, 16, c.card)
+    s.add(t(32, y + 44, "Thème", 16, c.text, 500))
+    s.segmented(32, y + 56, 348, ["Système", "Clair", "Sombre"], 0)
+    s.add(t(32, y + 118, "« Système » suit le mode clair ou sombre du téléphone.", 12.5, c.muted))
+    s.add(t(32, y + 150, "Couleur d'accent", 16, c.text, 500))
+    s.swatches(32, y + 182, 0)
+    s.add(t(32, y + 232, "Système · la couleur de ton fond d'écran", 12.5, c.muted))
+    y = 566
+    s.section(y, "Langue")
+    s.rect(16, y + 12, 380, 64, 16, c.card)
+    s.segmented(32, y + 24, 348, ["Système", "Français", "English"], 0)
+    y = 662
+    s.section(y, "Compte")
+    s.rect(16, y + 12, 380, 64, 16, c.card)
+    s.row(y + 12, 64, "Se déconnecter", "cuisine.exemple.fr", chevron=False, color=c.danger)
+    y = 758
+    s.section(y, "L'appli")
+    s.rect(16, y + 12, 380, 56, 16, c.card)
+    s.row(y + 12, 56, "À propos")
+    s.add(t(206, 858, "Sudo Sandwich 0.4.2 · MIT", 12, c.muted, 400, "middle"))
+    s.navpill()
+    return s
+
+
+def apropos(th):
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("À propos")
+    s.icon("sandwich", 174, 116, c.text, 64, 1.2)
+    s.add(f'<text x="206" y="222" font-family="Outfit" font-size="28" text-anchor="middle" xml:space="preserve">'
+          f'<tspan font-weight="300" fill="{c.muted}">Sudo </tspan><tspan font-weight="700" fill="{c.accent}">Sandwich</tspan></text>')
+    s.add(t(206, 248, "Sudo, fais-moi un sandwich.", 15, c.muted, 400, "middle", italic=True))
+    y = 276
+    s.rect(16, y, 380, 112, 16, c.card)
+    s.row(y, 56, "Version", value="0.4.2", chevron=False)
+    s.sep(y + 56)
+    s.row(y + 56, 56, "Quoi de neuf")
+    y = 414
+    s.section(y, "Ce que l'appli envoie sur Internet")
+    s.rect(16, y + 12, 380, 152, 16, c.card)
+    s.add(t(32, y + 42, "Ton serveur Nextcloud", 16, c.text))
+    s.add(t(32, y + 62, "cuisine.exemple.fr · pour lire et enregistrer", 13, c.muted))
+    s.add(t(32, y + 79, "tes recettes et ta liste de courses.", 13, c.muted))
+    s.sep(y + 94)
+    s.add(t(32, y + 120, "Un site de recettes", 16, c.text))
+    s.add(t(32, y + 140, "Seulement quand tu importes une recette d'un lien.", 13, c.muted))
+    y = 604
+    s.rect(16, y, 380, 224, 16, c.card)
+    s.row(y, 56, "Licence", value="MIT")
+    s.sep(y + 56)
+    s.row(y + 56, 56, "Code source", value="GitHub")
+    s.sep(y + 112)
+    s.row(y + 112, 56, "Auteur", value="auborddulit", chevron=False)
+    s.sep(y + 168)
+    s.row(y + 168, 56, "Bibliothèques", value="23")
+    s.add(t(206, 862, "D'après Nextcloud Cookbook, de Lukas Neugebauer", 12, c.muted, 400, "middle"))
+    s.navpill()
+    return s
+
+
+def widget(th):
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("Widget de cuve")
+    # aperçu sur faux fond d'écran
+    s.add('<clipPath id="fond"><rect x="16" y="116" width="380" height="196" rx="20"/></clipPath>')
+    s.rect(16, 116, 380, 196, 20, c.wall)
+    s.add(f'<g clip-path="url(#fond)"><circle cx="330" cy="150" r="70" fill="{c.wall2}"/><circle cx="60" cy="300" r="60" fill="{c.wall2}"/></g>')
+    s.rect(56, 150, 300, 128, 22, c.card)
+    s.add(t(76, 180, "Cuve 2 · Fermentation", 14, c.muted, 500))
+    s.add(t(76, 228, "19,4 °C", 40, c.text, 500))
+    s.add(t(76, 256, "Consigne 20 °C · il y a 3 min", 13, c.muted))
+    s.rect(318, 168, 20, 92, 10, c.soft); s.rect(318, 204, 20, 56, 10, c.accent)
+    s.add(t(206, 334, "Aperçu", 12, c.muted, 400, "middle"))
+    y = 378
+    s.section(y, "Contenu")
+    s.rect(16, y + 12, 380, 120, 16, c.card)
+    s.row(y + 12, 56, "Cuve affichée", value="Cuve 2")
+    s.sep(y + 68)
+    s.add(t(32, y + 108, "Afficher la consigne", 16, c.text))
+    s.switch(328, y + 86, True)
+    y = 534
+    s.section(y, "Apparence")
+    s.rect(16, y + 12, 380, 196, 16, c.card)
+    s.add(t(32, y + 44, "Fond", 16, c.text, 500))
+    s.segmented(32, y + 56, 348, ["Opaque", "Semi-transparent", "Transparent"], 0)
+    s.add(t(32, y + 134, "Couleurs", 16, c.text, 500))
+    s.swatches(32, y + 168, 0, perso=True)
+    s.primary("Ajouter le widget", 760)
+    s.navpill()
+    return s
+
+
+SCREENS = [("01-accueil", accueil), ("02-reglages", reglages), ("03-a-propos", apropos), ("04-reglage-widget", widget)]
+for name, fn in SCREENS:
+    svgs = []
+    for th in THEMES:
+        sv = fn(th).svg()
+        p = f"{OUT}/{name}-{th}.svg"
+        open(p, "w").write(sv); svgs.append(p)
+    # planche : clair et sombre côte à côte
+    planche = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{2 * W + 48}" height="{H + 32}">'
+               f'<rect width="100%" height="100%" fill="#D9DEDD"/>'
+               f'<image x="16" y="16" width="{W}" height="{H}" href="{svgs[0]}"/>'
+               f'<image x="{W + 32}" y="16" width="{W}" height="{H}" href="{svgs[1]}"/></svg>')
+    pp = f"{OUT}/{name}-planche.svg"; open(pp, "w").write(planche)
+    subprocess.run(["rsvg-convert", "-o", f"{OUT}/{name}-planche.png", pp], check=True)
+print("ok")

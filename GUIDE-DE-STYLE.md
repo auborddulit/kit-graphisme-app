@@ -86,6 +86,8 @@ Valeurs de départ tirées de Tchou, à confirmer par les maquettes du kit :
 
 ## 6. Écrans, navigation et menus
 
+Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, réglages, À propos et réglage d'un widget, en clair et en sombre.
+
 ### L'écran d'accueil
 - **En haut à gauche, l'icône au trait de l'app et son nom** (en Outfit, voir § 4). L'icône prend la couleur du texte : noire en thème clair, blanche en thème sombre. Une app qui a une mascotte peut la mettre à la place de l'icône.
 - **En haut à droite, la roue dentée ⚙** qui ouvre les réglages. C'est le seul chemin vers les réglages, et ils ne sont jamais cachés dans un menu.
@@ -237,7 +239,7 @@ Pour toutes les apps sauf Task Norris : ranger le dessin Arcticons dans `brandin
 | App | Principaux écarts |
 |---|---|
 | **The French Tchou** | Passer au kit (fonds blanc et noir purs, Cuivre foncé). Palette : Violet devient Prune, Ocre arrive, Framboise et Ardoise partent. Textes en dur dans le code, français seulement : passer en français et anglais. Versions à la main. « Importer des billets PDF » devient un bouton flottant « + Importer ». Les petits messages (toasts) deviennent des bandeaux. |
-| **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Créer l'Arcticons et la signature. Les petits messages (toasts) deviennent des bandeaux. |
+| **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Créer l'Arcticons. Signature : « Sudo, fais-moi un sandwich. » Les petits messages (toasts) deviennent des bandeaux. |
 | **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. Créer l'Arcticons. |
 | **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. |
 | **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |

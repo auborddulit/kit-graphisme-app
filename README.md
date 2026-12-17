@@ -7,7 +7,8 @@ Le look commun de mes apps Android : couleurs, police, composants, écrans de r�
 ## Ce qu'il contient
 
 - [`GUIDE-DE-STYLE.md`](GUIDE-DE-STYLE.md) : les règles de style communes (l'esprit, l'identité, les couleurs, les écrans, les menus, les textes, la façon de travailler), et la liste de ce qui reste à corriger dans chaque app.
-- *À venir :* les maquettes des écrans types, puis le kit à brancher dans les apps (une partie pour Jetpack Compose, une partie en simples fichiers de couleurs pour les apps sans Compose et les widgets).
+- [`maquettes/`](maquettes) : les écrans types validés (accueil, réglages, À propos, réglage d'un widget), en clair et en sombre. Les fichiers `-planche.png` montrent les deux côte à côte.
+- *À venir :* le kit à brancher dans les apps (une partie pour Jetpack Compose, une partie en simples fichiers de couleurs pour les apps sans Compose et les widgets).
 
 ## Apps concernées
 
