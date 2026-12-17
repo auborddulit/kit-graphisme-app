@@ -142,6 +142,12 @@ Un appui long, ou le bouton d'un élément, ouvre un **panneau qui monte du bas*
 3. L'apparence : fond *Opaque · Semi-transparent · Transparent*, et couleurs *Système*, un des 6 accents ou *Perso*.
 4. Le bouton « Ajouter le widget » (ou « Enregistrer » pour un widget déjà posé).
 
+Précisions :
+- Le fond du widget est la couleur de carte du kit (`kit_carte`). *Semi-transparent* = cette couleur à 50 % d'opacité ; *Transparent* = pas de fond.
+- Un widget qui montre plusieurs éléments (par exemple deux lignes) a **un choix de couleur par élément**. Deux éléments peuvent prendre la même couleur. « Système » y est toujours la couleur principale du téléphone, et les valeurs par défaut sont choisies pour que les éléments se distinguent (par exemple Système et Cuivre).
+- Les réglages qui valent pour tous les widgets de l'app (nom affiché d'un élément, fréquence d'actualisation) vont dans **les réglages de l'app**, pas dans celui du widget.
+- Jamais les couleurs d'une marque (opérateur, réseau de transport…) : « Perso » permet à l'utilisateur de les choisir lui-même.
+
 ## 8. Écran « À propos »
 
 Toujours dans cet ordre :
@@ -243,7 +249,7 @@ Pour toutes les apps sauf Task Norris : ranger le dessin Arcticons dans `brandin
 | **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. Créer l'Arcticons. |
 | **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. |
 | **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |
-| **Conso 4G** | Passer au tutoiement, en français et anglais, et sortir les textes des fichiers d'écran. Adopter le modèle de réglage de widget. En haut de l'accueil, ajouter l'icône et la ⚙ qui ouvre les réglages. Créer l'Arcticons. |
+| **Conso 4G** | Brancher `kit-base`. Widget : couleurs du kit, une couleur par ligne (Système, accent ou Perso), plus de couleurs des opérateurs, fond à 3 choix. Réglage du widget au modèle commun. App : accueil avec les deux lignes, l'icône, ⟳ et ⚙ ; réglages séparés (Lignes avec le nom affiché, Alertes, Actualisation, Apparence, Diagnostic, À propos). Tutoiement, français et anglais, textes hors des fichiers d'écran. Créer l'Arcticons. Maquettes : dans le dépôt de Conso 4G (`docs/maquettes/`). |
 | **Paillasson** | Accents du kit pour les menus et réglages. Signature et Arcticons à vérifier. |
 | **The Fridge Door** | Réglages du widget : enregistrement immédiat et modèle commun (aujourd'hui « Annuler / Enregistrer »). |
 | **AF Wind Widget** | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |

@@ -318,18 +318,23 @@ def widget(th):
     return s
 
 
-SCREENS = [("01-accueil", accueil), ("02-reglages", reglages), ("03-a-propos", apropos), ("04-reglage-widget", widget)]
-for name, fn in SCREENS:
-    svgs = []
-    for th in THEMES:
-        sv = fn(th).svg()
-        p = f"{OUT}/{name}-{th}.svg"
-        open(p, "w").write(sv); svgs.append(p)
-    # planche : clair et sombre côte à côte
-    planche = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{2 * W + 48}" height="{H + 32}">'
-               f'<rect width="100%" height="100%" fill="#D9DEDD"/>'
-               f'<image x="16" y="16" width="{W}" height="{H}" href="{svgs[0]}"/>'
-               f'<image x="{W + 32}" y="16" width="{W}" height="{H}" href="{svgs[1]}"/></svg>')
-    pp = f"{OUT}/{name}-planche.svg"; open(pp, "w").write(planche)
-    subprocess.run(["rsvg-convert", "-o", f"{OUT}/{name}-planche.png", pp], check=True)
-print("ok")
+def main():
+    SCREENS = [("01-accueil", accueil), ("02-reglages", reglages), ("03-a-propos", apropos), ("04-reglage-widget", widget)]
+    for name, fn in SCREENS:
+        svgs = []
+        for th in THEMES:
+            sv = fn(th).svg()
+            p = f"{OUT}/{name}-{th}.svg"
+            open(p, "w").write(sv); svgs.append(p)
+        # planche : clair et sombre côte à côte
+        planche = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{2 * W + 48}" height="{H + 32}">'
+                   f'<rect width="100%" height="100%" fill="#D9DEDD"/>'
+                   f'<image x="16" y="16" width="{W}" height="{H}" href="{svgs[0]}"/>'
+                   f'<image x="{W + 32}" y="16" width="{W}" height="{H}" href="{svgs[1]}"/></svg>')
+        pp = f"{OUT}/{name}-planche.svg"; open(pp, "w").write(planche)
+        subprocess.run(["rsvg-convert", "-o", f"{OUT}/{name}-planche.png", pp], check=True)
+    print("ok")
+
+
+if __name__ == "__main__":
+    main()
