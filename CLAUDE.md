@@ -15,5 +15,5 @@ Je ne suis pas développeur. Je travaille depuis le navigateur, sans Android Stu
 ## Règles
 
 - Une demande de fusion par changement, en français, avec ce qui a été vérifié et ce qui ne l'a pas été.
-- Le kit sert neuf apps : un changement ici peut casser une app. Dis toujours quelles apps sont touchées et ce qu'elles devront changer.
+- Le kit sert onze apps (liste dans le README) : un changement ici peut casser une app. Dis toujours quelles apps sont touchées et ce qu'elles devront changer.
 - Le dépôt est public : aucun secret, aucune donnée personnelle.

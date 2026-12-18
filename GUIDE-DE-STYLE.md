@@ -2,7 +2,7 @@
 
 Ce guide dit à quoi ressemblent et comment se comportent toutes mes apps Android. Il vaut pour les nouvelles apps, et pour les anciennes au fur et à mesure qu'elles sont reprises (voir « Écarts à corriger » à la fin).
 
-Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Conso 4G, Paillasson, The Fridge Door et AF Wind Widget.
+Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, The Fridge Door et Gust Busters (ex-AF Wind Widget). Ticketoscope et Trait d'Union l'ont suivi ensuite.
 
 **Pour Claude Code :** chaque dépôt d'app renvoie à ce guide dans son `CLAUDE.md`. En cas de contradiction, le cahier des charges de l'app passe avant ce guide, et ce guide passe avant les habitudes. Signale toujours une contradiction au lieu de trancher seul.
 
@@ -24,10 +24,13 @@ Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi,
 
 ### Icônes
 - Chaque app a **son icône**, sous forme d'icône adaptative Android avec un **calque monochrome** (pour les icônes à thème d'Android 13 et plus).
-- **Obligatoire : une version Arcticons**, rangée dans le dépôt de l'app sous `branding/arcticons/<nom_de_l_app>.svg`. C'est le style « trait blanc fin » que suivent déjà Tchou, Fridge Door, Paillasson, Sudo Sandwich et All Your Tank. Consignes de dessin :
+- **Obligatoire : une version Arcticons**, rangée dans le dépôt de l'app sous `branding/arcticons/<nom_de_l_app>.svg`. C'est le style « trait blanc fin » que suivent toutes les apps. Consignes de dessin :
   - un SVG de 48 × 48 ;
   - un trait blanc `#FFFFFF` de 1 px, aux bouts et aux angles arrondis ;
-  - aucun aplat, aucun dégradé, aucun texte.
+  - aucun aplat, aucun dégradé, aucun texte ;
+  - seulement des tracés et des formes simples (`path`, `circle`, `rect`, `line`…), sans transformation : c'est ce que sait convertir le pack.
+- **Le pack Trait d'Union** ([dépôt](https://github.com/auborddulit/trait-d-union)) rassemble ces dessins en un pack d'icônes, à utiliser comme pack d'appoint de Paillasson à côté d'Arcticons. Il les récupère seul dans chaque dépôt, à chaque fabrication et chaque semaine. Pour une **nouvelle app**, ajouter une ligne dans son `sources.json` : le dépôt, le nom du dessin, l'identifiant de l'app et son activité de lancement.
+- La licence des dessins Arcticons est **CC BY-SA 4.0**, celle d'Arcticons, pour pouvoir les y proposer.
 - Quand l'icône de l'app est déjà dans ce style, le même dessin peut servir de premier plan et de calque monochrome.
 
 ### Mascotte
@@ -222,7 +225,7 @@ Une phrase qui dit ce que fait l'app et pour qui, **sans Google et sans compte**
 (the same, shorter)
 ```
 
-Pour une app non officielle, un encadré en tête le dit (comme Conso 4G).
+Pour une app non officielle, un encadré en tête le dit (comme Data Vador).
 
 ## 15. Façon de travailler
 
@@ -240,16 +243,18 @@ Pour une app non officielle, un encadré en tête le dit (comme Conso 4G).
 
 À traiter une app à la fois, chacune par ses propres tickets.
 
-Pour toutes les apps sauf Task Norris : ranger le dessin Arcticons dans `branding/arcticons/` (le créer s'il n'existe pas), et ajouter la signature. Quand un accent disparaît, l'app qui l'avait enregistré repasse sur « Système », sans plantage.
+Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il reste à ajouter la signature là où elle manque. Quand un accent disparaît, l'app qui l'avait enregistré repasse sur « Système », sans plantage.
 
 | App | Principaux écarts |
 |---|---|
 | **The French Tchou** | Passer au kit (fonds blanc et noir purs, Cuivre foncé). Palette : Violet devient Prune, Ocre arrive, Framboise et Ardoise partent. Textes en dur dans le code, français seulement : passer en français et anglais. Versions à la main. « Importer des billets PDF » devient un bouton flottant « + Importer ». Les petits messages (toasts) deviennent des bandeaux. |
-| **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Créer l'Arcticons. Signature : « Sudo, fais-moi un sandwich. » Les petits messages (toasts) deviennent des bandeaux. |
-| **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. Créer l'Arcticons. |
+| **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Signature : « Sudo, fais-moi un sandwich. » Les petits messages (toasts) deviennent des bandeaux. |
+| **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. |
 | **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. |
 | **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |
-| **Conso 4G** | Brancher `kit-base`. Widget : couleurs du kit, une couleur par ligne (Système, accent ou Perso), plus de couleurs des opérateurs, fond à 3 choix. Réglage du widget au modèle commun. App : accueil avec les deux lignes, l'icône, ⟳ et ⚙ ; réglages séparés (Lignes avec le nom affiché, Alertes, Actualisation, Apparence, Diagnostic, À propos). Tutoiement, français et anglais, textes hors des fichiers d'écran. Créer l'Arcticons. Maquettes : dans le dépôt de Conso 4G (`docs/maquettes/`). |
-| **Paillasson** | Accents du kit pour les menus et réglages. Signature et Arcticons à vérifier. |
+| **Data Vador** (ex-Conso 4G) | Brancher `kit-base`. Widget : couleurs du kit, une couleur par ligne (Système, accent ou Perso), plus de couleurs des opérateurs, fond à 3 choix. Réglage du widget au modèle commun. App : accueil avec les deux lignes, l'icône, ⟳ et ⚙ ; réglages séparés (Lignes avec le nom affiché, Alertes, Actualisation, Apparence, Diagnostic, À propos). Tutoiement, français et anglais, textes hors des fichiers d'écran. Maquettes : dans le dépôt de Data Vador (`docs/maquettes/`). |
+| **Paillasson** | Fait : kit, signature « Entre, c'est ouvert. » et Arcticons. Nouveau : le pack d'appoint (Trait d'Union). |
 | **The Fridge Door** | Réglages du widget : enregistrement immédiat et modèle commun (aujourd'hui « Annuler / Enregistrer »). |
-| **AF Wind Widget** | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |
+| **Gust Busters** (ex-AF Wind Widget) | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |
+| **Ticketoscope** | Kit appliqué (demande de fusion n° 1 de son dépôt). Signature : « Ce que ta carte sait. » |
+| **Trait d'Union** | Nouvelle app, faite avec le kit dès le départ. Signature : « Toutes tes apps, d'un seul trait. » |
