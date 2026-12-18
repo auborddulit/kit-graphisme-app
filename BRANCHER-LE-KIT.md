@@ -124,6 +124,8 @@ jobs:
         KEYSTORE_PASSWORD=mot-de-passe
         KEY_ALIAS=alias
         KEY_PASSWORD=mot-de-passe-cle
+    # Sans KEY_ALIAS valable, la fabrication prend la première clé du fichier ;
+    # sans KEY_PASSWORD, le mot de passe du fichier.
     secrets:
       # Les secrets de l'app, sous leurs noms actuels :
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -132,7 +134,7 @@ jobs:
       KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 ```
 
-Autres réglages, si besoin : `dossier` (projet Gradle ailleurs qu'à la racine), `tache` et `sortie` (autre tâche ou autre APK, par exemple une variante), `java` (17 par défaut), `empreinte-certificat` (refuser de publier si le certificat n'est pas le bon), `empreinte-contenu` (pour un passage programmé : ne publier que si le contenu a changé).
+Autres réglages, si besoin : `dossier` (projet Gradle ailleurs qu'à la racine), `tache` et `sortie` (autre tâche ou autre APK, par exemple une variante), `tache-essai` et `sortie-essai` (un autre APK pour les demandes de fusion, par exemple celui de debug), `joindre` (d'autres fichiers à joindre à la version, comme `mapping.txt`), `java` (17 par défaut), `empreinte-certificat` (refuser de publier si le certificat n'est pas le bon), `empreinte-contenu` (pour un passage programmé : ne publier que si le contenu a changé).
 
 Dans le `build.gradle` de l'app, la version a la forme `X.Y.N` :
 
