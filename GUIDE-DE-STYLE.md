@@ -208,7 +208,7 @@ Toutes les apps utilisent **la même fabrication**, rangée dans le kit : [`.git
 - **Chaque demande de fusion** : les essais, puis un **APK d'essai** à télécharger dans l'onglet *Actions* (artefact `apk-essai`). Il est fabriqué sans la vraie clé : il ne remplace pas l'app installée.
 - **Chaque fusion dans la branche principale** : un APK signé, publié en **version numérotée `vX.Y.N`** et sous l'étiquette fixe **`latest`**. Le lien `…/releases/latest/download/NomDeLApp.apk` mène donc toujours à la dernière version.
 - **Numéro de version** : je décide `X.Y` (0.1, 0.2, 1.0…) dans le `build.gradle` de l'app. `N` est le numéro de fabrication (`GITHUB_RUN_NUMBER`), ajouté à chaque fusion. Le `versionCode` est ce même numéro, plus un décalage fixe si l'app en avait déjà un plus grand. La fabrication refuse une version qui n'a pas la forme `X.Y.N`.
-- **Nom du fichier** : le nom de l'app sans espace ni apostrophe, `NomDeLApp.apk` (`DataVador.apk`, `TraitDUnion.apk`).
+- **Nom du fichier** : le nom de l'app sans espace ni apostrophe, `NomDeLApp.apk` (`DataVador.apk`, `TraitDUnion.apk`). Chaque version a aussi `NomDeLApp.apk.sha256`, pour vérifier le fichier téléchargé.
 - **Notes de version** : la première partie de `CHANGELOG.md`, puis la liste des changements depuis la version précédente. `CHANGELOG.md` est en français et en anglais (`## version — date`, puis `### Français` et `### English`) et sert aussi d'écran « Quoi de neuf ».
 - **Signature** : la clé et ses mots de passe vivent dans les Secrets GitHub, jamais dans le dépôt. Chaque app garde les noms de secrets qu'elle a déjà ; son workflow les passe à la fabrication commune. Sans clé, rien n'est publié.
 

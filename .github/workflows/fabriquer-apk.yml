@@ -12,6 +12,7 @@
 #   N est le numéro de fabrication. Le fichier s'appelle comme l'app : NomDeLApp.apk.
 # - Notes de version : la première partie de CHANGELOG.md, puis la liste des changements.
 # - Sans clé de signature dans les Secrets, rien n'est publié.
+# - Chaque version publiée a aussi NomDeLApp.apk.sha256, pour vérifier le fichier téléchargé.
 #
 # Trois travaux, chacun avec le moins de droits possible (repris de Padpermi) :
 # - « Essais et APK d'essai » : lecture seule, aucun secret.
@@ -45,6 +46,18 @@ on:
         description: "Chemin de l'APK fabriqué, depuis le dossier du projet."
         type: string
         default: "app/build/outputs/apk/release/app-release.apk"
+      tache-essai:
+        description: "Tâche Gradle de l'APK d'essai des demandes de fusion (vide = la même que « tache »)."
+        type: string
+        default: ""
+      sortie-essai:
+        description: "Chemin de l'APK d'essai (vide = le même que « sortie »)."
+        type: string
+        default: ""
+      joindre:
+        description: "Autres fichiers fabriqués à joindre à la version, un par ligne, depuis le dossier du projet (par exemple la table mapping.txt de R8)."
+        type: string
+        default: ""
       essais:
         description: "Tâches Gradle d'essais et de vérification, lancées avant la fabrication (vide = aucune)."
         type: string
@@ -109,18 +122,27 @@ jobs:
         working-directory: ${{ inputs.dossier }}
         env:
           ESSAIS: ${{ inputs.essais }}
-          TACHE: ${{ inputs.tache }}
+          TACHE: ${{ inputs.tache-essai || inputs.tache }}
         run: |
           chmod +x gradlew
           # Les deux listes de tâches sont découpées en mots exprès.
           # shellcheck disable=SC2086
           ./gradlew --no-daemon $ESSAIS $TACHE
 
+      - name: Rapports des essais (en cas d'échec)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: rapports-essais
+          path: ${{ inputs.dossier }}/**/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Lire la version dans l'APK
         id: version
         working-directory: ${{ inputs.dossier }}
         env:
-          SORTIE: ${{ inputs.sortie }}
+          SORTIE: ${{ inputs.sortie-essai || inputs.sortie }}
           EMPREINTE_CONTENU: ${{ inputs.empreinte-contenu }}
         run: |
           if [ ! -f "$SORTIE" ]; then
@@ -152,7 +174,7 @@ jobs:
         id: essai
         working-directory: ${{ inputs.dossier }}
         env:
-          SORTIE: ${{ inputs.sortie }}
+          SORTIE: ${{ inputs.sortie-essai || inputs.sortie }}
           FICHIER: ${{ inputs.fichier }}
         run: |
           nom="${FICHIER%.apk}-essai.apk"
@@ -216,6 +238,18 @@ jobs:
           cle="$RUNNER_TEMP/cle-de-signature.jks"
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$cle"
           echo "SIGNEE=oui" >> "$GITHUB_ENV"
+          # Mot de passe de la clé : celui du fichier s'il n'y en a pas d'autre (cas des fichiers PKCS12).
+          if [ -z "$KEY_PASSWORD" ]; then KEY_PASSWORD="$KEYSTORE_PASSWORD"; fi
+          # Alias : celui du secret s'il existe dans le fichier, sinon la première clé du fichier.
+          liste=$(keytool -list -keystore "$cle" -storepass:env KEYSTORE_PASSWORD 2>/dev/null || true)
+          alias_lu=$(printf '%s\n' "$liste" | sed -n 's/^\([^,]*\),.*\(PrivateKeyEntry\|Private key entry\).*/\1/p' | awk 'NR==1')
+          if [ -z "$alias_lu" ]; then
+            echo "::error::Le fichier de clé ne s'ouvre pas avec le mot de passe donné, ou ne contient pas de clé."
+            exit 1
+          fi
+          if [ -z "$KEY_ALIAS" ] || ! keytool -list -keystore "$cle" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            KEY_ALIAS="$alias_lu"
+          fi
           # Donne au build.gradle de l'app les variables qu'il attend, sous ses propres noms.
           printf '%s\n' "$SIGNATURE" | while IFS='=' read -r nom role; do
             nom=$(printf '%s' "$nom" | tr -d ' \r'); role=$(printf '%s' "$role" | tr -d ' \r')
@@ -266,7 +300,24 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/signe"
           cp "$SORTIE" "$RUNNER_TEMP/signe/$FICHIER"
+          (cd "$RUNNER_TEMP/signe" && sha256sum "$FICHIER" > "$FICHIER.sha256")
           rm -f "$RUNNER_TEMP/cle-de-signature.jks"
+
+      - name: Fichiers à joindre
+        if: env.SIGNEE == 'oui' && inputs.joindre != ''
+        working-directory: ${{ inputs.dossier }}
+        env:
+          JOINDRE: ${{ inputs.joindre }}
+        run: |
+          printf '%s\n' "$JOINDRE" | while read -r f; do
+            f=$(printf '%s' "$f" | tr -d '\r')
+            [ -z "$f" ] && continue
+            if [ ! -f "$f" ]; then
+              echo "::error::Fichier à joindre introuvable : $f"
+              exit 1
+            fi
+            cp "$f" "$RUNNER_TEMP/signe/"
+          done
 
       - name: Transmettre l'APK signé
         if: env.SIGNEE == 'oui'
@@ -341,12 +392,13 @@ jobs:
             if [ -n "$EMPREINTE" ]; then echo; echo "Empreinte : $EMPREINTE"; fi
           } > notes.md
 
+          fichiers=(apk-recu/*)
           if gh release view "v$VERSION" > /dev/null 2>&1; then
             echo "La version v$VERSION existe déjà : seule « latest » est mise à jour."
           else
-            gh release create "v$VERSION" "$apk" --target "$GITHUB_SHA" \
+            gh release create "v$VERSION" "${fichiers[@]}" --target "$GITHUB_SHA" \
               --title "$NOM $VERSION" --notes-file notes.md --latest=false
           fi
           gh release delete latest --yes --cleanup-tag 2>/dev/null || true
-          gh release create latest "$apk" --target "$GITHUB_SHA" \
+          gh release create latest "${fichiers[@]}" --target "$GITHUB_SHA" \
             --title "$NOM — dernière version ($VERSION)" --notes-file notes.md --latest
