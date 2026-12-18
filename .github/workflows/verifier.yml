@@ -49,3 +49,18 @@ jobs:
       - name: Fabriquer une petite app qui utilise tout le kit
         working-directory: essais/agp9
         run: ./gradlew --no-daemon :app:assembleDebug
+
+  # Essai de la fabrication commune (fabriquer-apk.yml) sur la petite app d'essai.
+  # Le dépôt du kit n'a pas de clé de signature : rien n'est jamais publié.
+  essai-fabrication:
+    name: Essai de la fabrication commune
+    permissions:
+      contents: write # demandé par le travail « Publication », qui ne publie rien ici
+    uses: ./.github/workflows/fabriquer-apk.yml
+    with:
+      nom: Essai du kit
+      fichier: EssaiDuKit.apk
+      dossier: essais/agp9
+      tache: ":app:assembleDebug"
+      sortie: app/build/outputs/apk/debug/app-debug.apk
+      java: "21"

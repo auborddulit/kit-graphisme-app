@@ -88,3 +88,58 @@ git add kit-graphisme-app
 ```
 
 Puis une demande de fusion : « Passe au kit graphisme 0.2.0 », en disant ce qui change à l'écran.
+
+## 8. Fabriquer et publier l'APK avec la fabrication commune
+
+Les règles sont dans le guide de style, § 13. Dans l'app, un seul workflow (garder le nom du fichier existant, pour que le numéro de fabrication continue) :
+
+```yaml
+name: Fabrication
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: fabrication-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    permissions:
+      contents: write # seul le travail « Publication » écrit, sans voir la clé
+    uses: auborddulit/kit-graphisme-app/.github/workflows/fabriquer-apk.yml@main
+    with:
+      nom: Paillasson             # titre des versions
+      fichier: Paillasson.apk     # NomDeLApp.apk
+      essais: testReleaseUnitTest # tâches Gradle lancées avant la fabrication
+      # Variables que le build.gradle de l'app lit pour signer, sous ses propres noms :
+      signature: |
+        KEYSTORE_FILE=fichier
+        KEYSTORE_PASSWORD=mot-de-passe
+        KEY_ALIAS=alias
+        KEY_PASSWORD=mot-de-passe-cle
+    secrets:
+      # Les secrets de l'app, sous leurs noms actuels :
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+```
+
+Autres réglages, si besoin : `dossier` (projet Gradle ailleurs qu'à la racine), `tache` et `sortie` (autre tâche ou autre APK, par exemple une variante), `java` (17 par défaut), `empreinte-certificat` (refuser de publier si le certificat n'est pas le bon), `empreinte-contenu` (pour un passage programmé : ne publier que si le contenu a changé).
+
+Dans le `build.gradle` de l'app, la version a la forme `X.Y.N` :
+
+```kotlin
+val numeroFabrication = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+// …
+versionCode = numeroFabrication            // + un décalage fixe si l'app avait déjà un versionCode plus grand
+versionName = "0.5.$numeroFabrication"     // « 0.5 » : X.Y, décidé à la main
+```
+

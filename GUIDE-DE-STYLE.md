@@ -199,9 +199,18 @@ Discrètes et courtes. Elles accompagnent, elles n'apportent jamais une informat
 - **Nouvelle app** : Kotlin, Jetpack Compose, Material 3, avec le kit `kit-graphisme-app` pour le thème et les composants.
 - **Identifiant** : `io.github.auborddulit.<nom>` pour toute nouvelle app. Les apps existantes gardent le leur, car le changer oblige à réinstaller l'app et fait perdre ses données.
 - **Licence** : GPL-3.0 ou ultérieure. AGPL-3.0 ou ultérieure si l'app dépend d'un serveur à moi. Un fork garde la licence et le copyright d'origine. Le kit graphisme, lui, est sous MIT pour pouvoir aller dans toutes les apps.
-- **Signature de l'APK** : la clé et ses mots de passe vivent dans les Secrets GitHub, jamais dans le dépôt. Sans ces secrets, la fabrication produit une appli d'essai qui s'installe à côté de la vraie (suffixe `.dev`, comme Tchou).
 - **Prête pour F-Droid** : pas de bloc de dépendances chiffré par Google (`dependenciesInfo` désactivé), uniquement des bibliothèques libres.
-- **Versions façon Padpermi** : je décide 0.1, 0.2, 1.0… et la fabrication ajoute seule le troisième chiffre à chaque fusion qui touche l'app. `CHANGELOG.md` est en français et en anglais (`## version — date`, puis `### Français` et `### English`) et sert aussi d'écran « Quoi de neuf ».
+
+### Fabrication et publication des APK
+
+Toutes les apps utilisent **la même fabrication**, rangée dans le kit : [`.github/workflows/fabriquer-apk.yml`](.github/workflows/fabriquer-apk.yml). Chaque app l'appelle depuis son propre workflow, avec quelques réglages ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 8). Une correction faite dans le kit profite à toutes les apps.
+
+- **Chaque demande de fusion** : les essais, puis un **APK d'essai** à télécharger dans l'onglet *Actions* (artefact `apk-essai`). Il est fabriqué sans la vraie clé : il ne remplace pas l'app installée.
+- **Chaque fusion dans la branche principale** : un APK signé, publié en **version numérotée `vX.Y.N`** et sous l'étiquette fixe **`latest`**. Le lien `…/releases/latest/download/NomDeLApp.apk` mène donc toujours à la dernière version.
+- **Numéro de version** : je décide `X.Y` (0.1, 0.2, 1.0…) dans le `build.gradle` de l'app. `N` est le numéro de fabrication (`GITHUB_RUN_NUMBER`), ajouté à chaque fusion. Le `versionCode` est ce même numéro, plus un décalage fixe si l'app en avait déjà un plus grand. La fabrication refuse une version qui n'a pas la forme `X.Y.N`.
+- **Nom du fichier** : le nom de l'app sans espace ni apostrophe, `NomDeLApp.apk` (`DataVador.apk`, `TraitDUnion.apk`).
+- **Notes de version** : la première partie de `CHANGELOG.md`, puis la liste des changements depuis la version précédente. `CHANGELOG.md` est en français et en anglais (`## version — date`, puis `### Français` et `### English`) et sert aussi d'écran « Quoi de neuf ».
+- **Signature** : la clé et ses mots de passe vivent dans les Secrets GitHub, jamais dans le dépôt. Chaque app garde les noms de secrets qu'elle a déjà ; son workflow les passe à la fabrication commune. Sans clé, rien n'est publié.
 
 ## 14. Modèle de README
 

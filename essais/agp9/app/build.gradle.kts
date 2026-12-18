@@ -3,6 +3,9 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Version façon commune (guide § 13) : X.Y décidé ici, N = numéro de fabrication.
+val numeroFabrication = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+
 android {
     namespace = "io.github.auborddulit.essai"
     compileSdk {
@@ -14,8 +17,8 @@ android {
         applicationId = "io.github.auborddulit.essai"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = numeroFabrication
+        versionName = "0.1.$numeroFabrication"
     }
     buildFeatures {
         compose = true
