@@ -14,7 +14,7 @@ Le look commun de mes apps Android : couleurs, police, composants, écrans de r�
 
 ## Apps concernées
 
-The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, The Fridge Door, Gust Busters (ex-AF Wind Widget), Ticketoscope et Trait d'Union (le pack d'icônes au trait de toutes ces apps).
+The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, Inspector Widget (ex-The Fridge Door), Gust Busters (ex-AF Wind Widget), Ticketoscope et Trait d'Union (le pack d'icônes au trait de toutes ces apps).
 
 ## Licence
 

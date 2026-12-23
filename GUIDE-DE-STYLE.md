@@ -2,7 +2,7 @@
 
 Ce guide dit à quoi ressemblent et comment se comportent toutes mes apps Android. Il vaut pour les nouvelles apps, et pour les anciennes au fur et à mesure qu'elles sont reprises (voir « Écarts à corriger » à la fin).
 
-Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, The Fridge Door et Gust Busters (ex-AF Wind Widget). Ticketoscope et Trait d'Union l'ont suivi ensuite.
+Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, Inspector Widget (ex-The Fridge Door) et Gust Busters (ex-AF Wind Widget). Ticketoscope et Trait d'Union l'ont suivi ensuite.
 
 **Pour Claude Code :** chaque dépôt d'app renvoie à ce guide dans son `CLAUDE.md`. En cas de contradiction, le cahier des charges de l'app passe avant ce guide, et ce guide passe avant les habitudes. Signale toujours une contradiction au lieu de trancher seul.
 
@@ -263,7 +263,7 @@ Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il re
 | **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |
 | **Data Vador** (ex-Conso 4G) | Brancher `kit-base`. Widget : couleurs du kit, une couleur par ligne (Système, accent ou Perso), plus de couleurs des opérateurs, fond à 3 choix. Réglage du widget au modèle commun. App : accueil avec les deux lignes, l'icône, ⟳ et ⚙ ; réglages séparés (Lignes avec le nom affiché, Alertes, Actualisation, Apparence, Diagnostic, À propos). Tutoiement, français et anglais, textes hors des fichiers d'écran. Maquettes : dans le dépôt de Data Vador (`docs/maquettes/`). |
 | **Paillasson** | Fait : kit, signature « Entre, c'est ouvert. » et Arcticons. Nouveau : le pack d'appoint (Trait d'Union). |
-| **The Fridge Door** | Réglages du widget : enregistrement immédiat et modèle commun (aujourd'hui « Annuler / Enregistrer »). |
+| **Inspector Widget** (ex-The Fridge Door) | Réglages du widget : enregistrement immédiat et modèle commun (aujourd'hui « Annuler / Enregistrer »). |
 | **Gust Busters** (ex-AF Wind Widget) | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |
 | **Ticketoscope** | Kit appliqué (demande de fusion n° 1 de son dépôt). Signature : « Ce que ta carte sait. » |
 | **Trait d'Union** | Nouvelle app, faite avec le kit dès le départ. Signature : « Toutes tes apps, d'un seul trait. » |
