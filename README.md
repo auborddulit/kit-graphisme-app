@@ -2,7 +2,7 @@
 
 Le look commun de mes apps Android : couleurs, police, composants, écrans de réglages et règles de style.
 
-*Onze apps, une seule famille.*
+*Plusieurs apps, une seule famille.*
 
 ## Ce qu'il contient
 
@@ -15,7 +15,7 @@ Le look commun de mes apps Android : couleurs, police, composants, écrans de r�
 
 ## Apps concernées
 
-The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, Inspector Widget (ex-The Fridge Door), Gust Busters (ex-AF Wind Widget), Ticketoscope et Trait d'Union (le pack d'icônes au trait de toutes ces apps).
+Les apps d'auborddulit qui branchent le kit ou suivent son guide de style. La liste à jour est le tableau « [Écarts à corriger, app par app](GUIDE-DE-STYLE.md#écarts-à-corriger-app-par-app) » du guide de style : c'est la seule à tenir à jour quand une app arrive.
 
 ## Licence
 
