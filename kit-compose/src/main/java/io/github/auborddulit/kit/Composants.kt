@@ -145,16 +145,21 @@ fun TitreSection(texte: String, modifier: Modifier = Modifier) {
 /**
  * Carte grise aux coins arrondis, sans bordure. Pour une liste de lignes (réglages, À propos),
  * passer `interieur = PaddingValues(0.dp)` et `espacement = 0.dp`, avec un [Separateur] entre les lignes.
+ *
+ * Avec un [accent], la carte prend le fond doux de cet accent, pour montrer une catégorie choisie par
+ * l'utilisateur (guide, § 5). Le texte et le texte secondaire du kit y restent lisibles.
  */
 @Composable
 fun Carte(
     modifier: Modifier = Modifier,
     interieur: PaddingValues = PaddingValues(16.dp),
     espacement: Dp = 12.dp,
+    accent: Accent? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val fond = if (accent == null) Kit.couleurs.carte else Kit.teintes(accent).doux
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Kit.couleurs.carte).padding(interieur),
+        modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(fond).padding(interieur),
         verticalArrangement = Arrangement.spacedBy(espacement),
         content = content,
     )
@@ -236,13 +241,17 @@ fun BoutonFlottant(texte: String, onClick: () -> Unit, modifier: Modifier = Modi
 
 // ----- Petits éléments
 
-/** Pastille en forme de gélule (« aujourd'hui », « Plat »). */
+/**
+ * Pastille en forme de gélule (« aujourd'hui », « Plat »). Elle suit l'accent de l'app ; avec un [accent],
+ * elle prend les teintes de cet accent, pour montrer une catégorie choisie par l'utilisateur.
+ * À poser sur le fond de l'écran ou sur une carte grise, pas sur une carte teintée du même accent.
+ */
 @Composable
-fun Pastille(texte: String, modifier: Modifier = Modifier) {
-    val c = Kit.couleurs
+fun Pastille(texte: String, modifier: Modifier = Modifier, accent: Accent? = null) {
+    val t = Kit.teintes(accent ?: Accent.SYSTEME)
     Text(
-        texte, style = MaterialTheme.typography.labelMedium, color = c.texteAccentDoux,
-        modifier = modifier.clip(RoundedCornerShape(50)).background(c.accentDoux).padding(horizontal = 10.dp, vertical = 4.dp),
+        texte, style = MaterialTheme.typography.labelMedium, color = t.texteDoux,
+        modifier = modifier.clip(RoundedCornerShape(50)).background(t.doux).padding(horizontal = 10.dp, vertical = 4.dp),
     )
 }
 

@@ -43,6 +43,20 @@ private val LocalKitCouleurs = staticCompositionLocalOf {
 object Kit {
     val couleurs: KitCouleurs
         @Composable @ReadOnlyComposable get() = LocalKitCouleurs.current
+
+    /**
+     * Teintes d'un accent précis, en clair ou en sombre selon le thème en cours, quel que soit l'accent
+     * choisi dans les réglages. Pour montrer une catégorie choisie par l'utilisateur : par exemple
+     * `Text(nom, color = Kit.teintes(accent).texteDoux)` sur une `Carte(accent = accent)`.
+     * Le nom de la catégorie est toujours écrit : jamais la couleur seule (guide, § 11).
+     * [Accent.SYSTEME] n'a pas de teinte fixe : il donne les teintes de l'accent de l'app.
+     */
+    @Composable @ReadOnlyComposable
+    fun teintes(accent: Accent): Teintes {
+        val c = couleurs
+        return if (accent == Accent.SYSTEME) Teintes(c.accent, c.accentDoux, c.texteAccentDoux, c.surAccent)
+        else teintesFixes(accent, c.sombre)
+    }
 }
 
 /** Tailles de texte du kit. La police reste celle du téléphone et suit la taille qui y est choisie. */

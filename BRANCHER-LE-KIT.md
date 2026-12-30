@@ -67,6 +67,7 @@ KitTheme(mode = ModeTheme.depuisCle(prefs.theme), accent = Accent.depuisCle(pref
 Ensuite, dans les écrans :
 
 - **Couleurs :** `Kit.couleurs.accent`, `Kit.couleurs.texteSecondaire`… Jamais de code couleur dans un écran.
+- **Catégorie en couleur** (guide, § 5) : `Carte(accent = Accent.PRUNE) { … }` pour une carte teintée, `Text(nom, color = Kit.teintes(Accent.PRUNE).texteDoux)` pour le nom de la catégorie, `Pastille(nom, accent = Accent.PRUNE)` pour une pastille. L'app enregistre la catégorie avec `accent.cle` et la relit avec `Accent.depuisCle`.
 - **Accueil :** `EnTeteAccueil(icone = painterResource(R.drawable.ic_trait), debutNom = "Sudo ", finNom = "Sandwich", onReglages = …)`.
 - **Écrans secondaires :** `EnTeteSecondaire(titre, onRetour)`.
 - **Réglages :** les sections propres à l'app (`TitreSection`, `Carte`, `LigneReglage`, `LigneInterrupteur`), puis `SectionApparence(…)`, puis le reste, dans l'ordre du guide (§ 7).

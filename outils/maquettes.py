@@ -21,6 +21,13 @@ THEMES = {
 }
 ACCENTS = {"clair": ["#0F6E66", "#1D5FC2", "#6750A4", "#A3520F", "#8A6400", "#2E7D32"],
            "sombre": ["#4FD1C1", "#8AB4F8", "#D0BCFF", "#F0A060", "#E8B02E", "#8FD694"]}
+# Fond doux et texte doux de chaque accent : mêmes valeurs que kit_couleurs.xml.
+DOUX = {
+    "clair": {"sarcelle": ("#E2F0EE", "#0B5750"), "bleu": ("#E3ECFA", "#164A98"), "prune": ("#EDE7F6", "#4F378B"),
+              "cuivre": ("#FBEBDC", "#7A3A08"), "ocre": ("#F8EDD2", "#5C4300"), "vert": ("#E4F2E5", "#22602A")},
+    "sombre": {"sarcelle": ("#123230", "#7EE3D6"), "bleu": ("#1A2A44", "#AFCBFA"), "prune": ("#2B2340", "#E0D2FF"),
+               "cuivre": ("#3A2614", "#FFC896"), "ocre": ("#3A2C08", "#F5CF6E"), "vert": ("#1B3020", "#B0E5B3")},
+}
 
 
 def t(x, y, s, size=15, color=None, weight=400, anchor="start", family=SANS, italic=False):
@@ -318,8 +325,65 @@ def widget(th):
     return s
 
 
+# Notes fictives : titre, deux lignes de texte, catégorie, accent de la catégorie (ou aucun).
+NOTES = [
+    ("Liste de courses", ["Poireaux, crème, comté,", "pâte brisée, œufs"], "Maison", "sarcelle"),
+    ("Réunion du lundi", ["Budget 2027, planning", "des congés d'été"], "Travail", "bleu"),
+    ("Livres à lire", ["La Horde du Contrevent,", "Les Furtifs"], "Lecture", "prune"),
+    ("Recette du pain", ["500 g de farine, 350 g", "d'eau, 10 g de sel"], "Cuisine", "cuivre"),
+    ("Idées cadeaux", ["Un puzzle pour Mamie,", "un cerf-volant pour Léo"], "Famille", "ocre"),
+    ("Potager de mars", ["Semer les radis, tailler", "les framboisiers"], "Jardin", "vert"),
+    ("À ne pas oublier", ["Rappeler le garagiste", "avant vendredi"], None, None),
+    ("Brouillon", ["Une phrase entendue", "ce matin à la radio…"], None, None),
+]
+
+
+def entete_notes(s):
+    c = s.c
+    s.statusbar(); s.home_header("Indiana ", "Notes", "pen")
+    s.rect(16, 120, 380, 48, 24, c.card); s.icon("search", 32, 132, c.muted)
+    s.add(t(66, 149, "Chercher une note", 15, c.muted))
+
+
+def tuiles(th):
+    """Cartes teintées : chaque tuile prend le fond doux de l'accent de sa catégorie."""
+    s = Screen(th); c = s.c
+    entete_notes(s)
+    for i, (titre, lignes_, cat, acc) in enumerate(NOTES):
+        x = 16 + (i % 2) * 196; y = 184 + (i // 2) * 152
+        doux, texte = DOUX[th][acc] if acc else (c.card, None)
+        s.rect(x, y, 184, 140, 16, doux)
+        s.add(t(x + 14, y + 32, titre, 16, c.text, 500))
+        for j, l in enumerate(lignes_):
+            s.add(t(x + 14, y + 56 + j * 18, l, 13, c.muted))
+        if cat:
+            s.add(t(x + 14, y + 120, cat, 12.5, texte, 500))
+    s.fab("Note", 396, 812); s.navpill()
+    return s
+
+
+def lignes(th):
+    """Pastille dans l'accent d'une catégorie, sur des cartes grises."""
+    s = Screen(th); c = s.c
+    entete_notes(s)
+    y = 184
+    for titre, lignes_, cat, acc in NOTES[:7]:
+        s.rect(16, y, 380, 76, 16, c.card)
+        s.add(t(32, y + 32, titre, 16, c.text, 500))
+        s.add(t(32, y + 54, " ".join(lignes_), 13, c.muted))
+        if cat:
+            doux, texte = DOUX[th][acc]
+            w = len(cat) * 7 + 20
+            s.rect(380 - w, y + 14, w, 24, 12, doux)
+            s.add(t(380 - w / 2, y + 30.5, cat, 12, texte, 500, "middle"))
+        y += 84
+    s.fab("Note", 396, 812); s.navpill()
+    return s
+
+
 def main():
-    SCREENS = [("01-accueil", accueil), ("02-reglages", reglages), ("03-a-propos", apropos), ("04-reglage-widget", widget)]
+    SCREENS = [("01-accueil", accueil), ("02-reglages", reglages), ("03-a-propos", apropos), ("04-reglage-widget", widget),
+               ("05-tuiles-teintees", tuiles), ("06-lignes-pastilles", lignes)]
     for name, fn in SCREENS:
         svgs = []
         for th in THEMES:
