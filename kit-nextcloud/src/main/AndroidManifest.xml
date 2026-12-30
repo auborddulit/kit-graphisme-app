@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Uniquement pour parler au serveur Nextcloud de l'utilisateur. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Les certificats installés à la main sur le téléphone sont acceptés (guide, § 10).
+         Une app qui a déjà son propre réglage réseau doit le retirer, ou y reprendre ces deux lignes. -->
+    <application android:networkSecurityConfig="@xml/kit_nextcloud_reseau" />
+</manifest>
