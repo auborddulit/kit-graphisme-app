@@ -220,19 +220,18 @@ def accueil(th):
     return s
 
 
-def reglages(th):
-    s = Screen(th); c = s.c
-    s.statusbar(); s.sub_header("Réglages")
-    y = 128
-    s.section(y, "Recettes")
-    s.rect(16, y + 12, 380, 140, 16, c.card)
-    s.add(t(32, y + 44, "Garder l'écran allumé", 16, c.text))
-    s.add(t(32, y + 64, "Sur la fiche d'une recette,", 13, c.muted))
-    s.add(t(32, y + 81, "pendant que tu cuisines.", 13, c.muted))
-    s.switch(328, y + 38, True)
-    s.sep(y + 96)
-    s.row(y + 97, 54, "Dossier des photos", value="/Recettes")
-    y = 300
+def compte(s, y, serveur, utilisateur):
+    """Section « Compte » des réglages : le serveur et le nom d'utilisateur, puis « Se déconnecter »."""
+    c = s.c
+    s.section(y, "Compte")
+    s.rect(16, y + 12, 380, 125, 16, c.card)
+    s.row(y + 12, 68, "Serveur Nextcloud", f"{serveur} · connecté en tant que {utilisateur}", chevron=False)
+    s.sep(y + 80)
+    s.row(y + 81, 56, "Se déconnecter")
+
+
+def apparence(s, y):
+    c = s.c
     s.section(y, "Apparence")
     s.rect(16, y + 12, 380, 234, 16, c.card)
     s.add(t(32, y + 44, "Thème", 16, c.text, 500))
@@ -241,19 +240,34 @@ def reglages(th):
     s.add(t(32, y + 150, "Couleur d'accent", 16, c.text, 500))
     s.swatches(32, y + 182, 0)
     s.add(t(32, y + 232, "Système · la couleur de ton fond d'écran", 12.5, c.muted))
-    y = 566
+
+
+def langue(s, y):
+    c = s.c
     s.section(y, "Langue")
     s.rect(16, y + 12, 380, 64, 16, c.card)
     s.segmented(32, y + 24, 348, ["Système", "Français", "English"], 0)
-    y = 662
-    s.section(y, "Compte")
-    s.rect(16, y + 12, 380, 64, 16, c.card)
-    s.row(y + 12, 64, "Se déconnecter", "cuisine.exemple.fr", chevron=False, color=c.danger)
-    y = 758
+
+
+def l_appli(s, y):
     s.section(y, "L'appli")
-    s.rect(16, y + 12, 380, 56, 16, c.card)
+    s.rect(16, y + 12, 380, 56, 16, s.c.card)
     s.row(y + 12, 56, "À propos")
-    s.add(t(206, 858, "Sudo Sandwich 0.4.2 · MIT", 12, c.muted, 400, "middle"))
+
+
+def reglages(th):
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("Réglages")
+    compte(s, 128, "cuisine.exemple.fr", "camille")
+    y = 297
+    s.section(y, "Recettes")
+    s.rect(16, y + 12, 380, 84, 16, c.card)
+    s.add(t(32, y + 44, "Garder l'écran allumé", 16, c.text))
+    s.add(t(32, y + 64, "Sur la fiche d'une recette,", 13, c.muted))
+    s.add(t(32, y + 81, "pendant que tu cuisines.", 13, c.muted))
+    s.switch(328, y + 38, True)
+    apparence(s, 413); langue(s, 679); l_appli(s, 775)
+    s.add(t(206, 872, "Sudo Sandwich 0.4.2 · MIT", 12, c.muted, 400, "middle"))
     s.navpill()
     return s
 
@@ -381,9 +395,114 @@ def lignes(th):
     return s
 
 
+def haut_connexion(s):
+    c = s.c
+    s.statusbar()
+    s.icon("pen", 174, 104, c.text, 64, 1.2)
+    s.add(f'<text x="206" y="214" font-family="Outfit" font-size="28" text-anchor="middle" xml:space="preserve">'
+          f'<tspan font-weight="300" fill="{c.muted}">Indiana </tspan><tspan font-weight="700" fill="{c.accent}">Notes</tspan></text>')
+    s.add(t(206, 240, "Sa place est dans un carnet !", 15, c.muted, 400, "middle", italic=True))
+
+
+def centre(s, y, lignes_, size=16, color=None, pas=22, weight=400):
+    for i, l in enumerate(lignes_):
+        s.add(t(206, y + i * pas, l, size, color or s.c.text, weight, "middle"))
+
+
+def connexion_adresse(th, erreur=False):
+    """Première ouverture : l'adresse du serveur. Avec `erreur`, le message en rouge sous le champ."""
+    s = Screen(th); c = s.c
+    haut_connexion(s)
+    centre(s, 300, ["Indiana Notes range tes notes sur ton", "serveur Nextcloud. Indique son adresse", "pour commencer."])
+    s.add(t(26, 394, "Adresse du serveur", 13, c.muted, 500))
+    y = 478
+    if erreur:
+        s.rect(16, 406, 380, 56, 16, c.card, c.danger, 1.5)
+        s.add(t(32, 440, "https://cloud.exemple.og", 16, c.text))
+        s.add(t(26, 486, "Aucun serveur trouvé à cette adresse.", 13, c.danger, 500))
+        s.add(t(26, 504, "Vérifie l'adresse et ton réseau.", 13, c.danger, 500))
+        y = 524
+    else:
+        s.rect(16, 406, 380, 56, 16, c.card)
+        s.add(t(32, 440, "https://cloud.exemple.org", 16, c.faded))
+    s.primary("Se connecter", y)
+    centre(s, y + 84, ["La page de connexion de ton serveur s'ouvrira dans", "le navigateur. Ton mot de passe n'est pas gardé par l'app."], 13, c.muted, 18)
+    s.navpill()
+    return s
+
+
+def connexion_erreur(th):
+    return connexion_adresse(th, erreur=True)
+
+
+def connexion_attente(th):
+    """Pendant que la page du serveur est ouverte dans le navigateur."""
+    s = Screen(th); c = s.c
+    haut_connexion(s)
+    s.add(f'<circle cx="206" cy="318" r="18" fill="none" stroke="{c.line}" stroke-width="4"/>')
+    s.add(f'<path d="M206 300 a18 18 0 0 1 18 18" fill="none" stroke="{c.accent}" stroke-width="4" stroke-linecap="round"/>')
+    centre(s, 378, ["Termine la connexion sur la page de ton", "serveur, dans le navigateur, puis reviens ici."])
+    centre(s, 432, ["cloud.exemple.org"], 13, c.muted)
+    s.rect(16, 466, 380, 52, 16, None, c.line, 1)
+    s.add(t(206, 497, "Rouvrir la page", 15, c.text, 500, "middle"))
+    s.add(t(206, 558, "Annuler", 15, c.accent, 500, "middle"))
+    s.navpill()
+    return s
+
+
+def reconnexion(th):
+    """Le serveur refuse le mot de passe d'application : une carte en haut de l'accueil, rien n'est effacé."""
+    s = Screen(th); c = s.c
+    entete_notes(s)
+    s.rect(16, 184, 380, 128, 16, c.card)
+    s.add(t(32, 216, "Ton serveur refuse la connexion", 16, c.text, 500))
+    s.add(t(32, 238, "Tes notes restent modifiables · synchronisé il y a 2 h", 13, c.muted))
+    s.rect(32, 254, 150, 40, 20, c.seg)
+    s.add(t(107, 279, "Se reconnecter", 14, c.accent, 500, "middle"))
+    for i, (titre, lignes_, cat, acc) in enumerate(NOTES[:4]):
+        x = 16 + (i % 2) * 196; y = 328 + (i // 2) * 152
+        doux, texte = DOUX[th][acc]
+        s.rect(x, y, 184, 140, 16, doux)
+        s.add(t(x + 14, y + 32, titre, 16, c.text, 500))
+        for j, l in enumerate(lignes_):
+            s.add(t(x + 14, y + 56 + j * 18, l, 13, c.muted))
+        s.add(t(x + 14, y + 120, cat, 12.5, texte, 500))
+    s.fab("Écrire", 396, 812); s.navpill()
+    return s
+
+
+def reglages_compte(th):
+    """La section « Compte », en tête des réglages d'une app connectée à un Nextcloud."""
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("Réglages")
+    compte(s, 128, "cloud.exemple.org", "camille")
+    apparence(s, 297); langue(s, 575); l_appli(s, 683)
+    s.add(t(206, 790, "Indiana Notes 1.0.0 · GPL-3.0", 12, c.muted, 400, "middle"))
+    s.navpill()
+    return s
+
+
+def deconnexion(th):
+    """La boîte « Se déconnecter ? » : ce qui est effacé, ce qui reste, et ce qui serait perdu."""
+    s = reglages_compte(th); c = s.c
+    s.add(f'<rect width="{W}" height="{H}" fill="#000000" opacity="{0.45 if th == "clair" else 0.6}"/>')
+    s.rect(32, 316, 348, 248, 28, c.card)
+    s.add(t(56, 362, "Se déconnecter ?", 21, c.text, 500))
+    s.add(t(56, 396, "Tes notes seront effacées de ce téléphone.", 14.5, c.muted))
+    s.add(t(56, 417, "Elles restent sur ton serveur Nextcloud.", 14.5, c.muted))
+    s.add(t(56, 449, "Attention : 3 changements n'ont pas", 14.5, c.danger, 500))
+    s.add(t(56, 470, "encore été envoyés et seront perdus.", 14.5, c.danger, 500))
+    s.add(t(232, 530, "Annuler", 15, c.accent, 500, "end"))
+    s.add(t(356, 530, "Se déconnecter", 15, c.danger, 500, "end"))
+    return s
+
+
 def main():
     SCREENS = [("01-accueil", accueil), ("02-reglages", reglages), ("03-a-propos", apropos), ("04-reglage-widget", widget),
-               ("05-tuiles-teintees", tuiles), ("06-lignes-pastilles", lignes)]
+               ("05-tuiles-teintees", tuiles), ("06-lignes-pastilles", lignes),
+               ("07-connexion-adresse", connexion_adresse), ("08-connexion-attente", connexion_attente),
+               ("09-connexion-erreur", connexion_erreur), ("10-reconnexion", reconnexion),
+               ("11-reglages-compte", reglages_compte), ("12-deconnexion", deconnexion)]
     for name, fn in SCREENS:
         svgs = []
         for th in THEMES:

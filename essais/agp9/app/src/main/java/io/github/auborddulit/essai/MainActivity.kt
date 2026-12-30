@@ -15,9 +15,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
 import io.github.auborddulit.kit.Accent
+import io.github.auborddulit.kit.BoiteConfirmation
+import io.github.auborddulit.kit.BoiteDeconnexion
 import io.github.auborddulit.kit.BoutonFlottant
+import io.github.auborddulit.kit.BoutonTexte
 import io.github.auborddulit.kit.Carte
+import io.github.auborddulit.kit.CarteReconnexion
+import io.github.auborddulit.kit.ChampDeSaisie
+import io.github.auborddulit.kit.EcranConnexion
 import io.github.auborddulit.kit.EnTeteAccueil
+import io.github.auborddulit.kit.ErreurConnexion
+import io.github.auborddulit.kit.EtatConnexion
 import io.github.auborddulit.kit.Kit
 import io.github.auborddulit.kit.KitIcones
 import io.github.auborddulit.kit.KitTheme
@@ -26,6 +34,7 @@ import io.github.auborddulit.kit.LigneReglage
 import io.github.auborddulit.kit.ModeTheme
 import io.github.auborddulit.kit.Pastille
 import io.github.auborddulit.kit.SectionApparence
+import io.github.auborddulit.kit.SectionCompte
 
 /** Écran d'essai : utilise chaque composant du kit, pour vérifier qu'il compile avec ces outils. */
 class MainActivity : ComponentActivity() {
@@ -35,6 +44,8 @@ class MainActivity : ComponentActivity() {
             var mode by remember { mutableStateOf(ModeTheme.SYSTEME) }
             var accent by remember { mutableStateOf(Accent.SYSTEME) }
             var interrupteur by remember { mutableStateOf(true) }
+            var adresse by remember { mutableStateOf("") }
+            var boite by remember { mutableStateOf(false) }
             KitTheme(mode = mode, accent = accent) {
                 Scaffold(floatingActionButton = { BoutonFlottant("Essai", onClick = {}) }) { marges ->
                     Column(Modifier.padding(marges).padding(horizontal = 16.dp)) {
@@ -49,6 +60,24 @@ class MainActivity : ComponentActivity() {
                             Text("Lecture", color = Kit.teintes(Accent.PRUNE).texteDoux)
                         }
                         Carte { Pastille("Jardin", accent = Accent.VERT) }
+                        CarteReconnexion(onReconnecter = {}, sousTitre = "Tes notes restent modifiables")
+                        SectionCompte("cloud.exemple.org", "camille", onDeconnecter = { boite = true })
+                        ChampDeSaisie(adresse, { adresse = it }, titre = "Essai", exemple = "Exemple")
+                        BoutonTexte("Essai", onClick = {})
+                        EcranConnexion(
+                            icone = rememberVectorPainter(KitIcones.Palette), debutNom = "Essai ", finNom = "Kit",
+                            phrase = "Essai range tes essais sur ton serveur Nextcloud.", appServeur = "Notes",
+                            etat = if (adresse == "attente") EtatConnexion.Attente("cloud.exemple.org")
+                            else EtatConnexion.Saisie(ErreurConnexion.INTROUVABLE.takeIf { adresse == "erreur" }),
+                            adresse = adresse, onAdresse = { adresse = it },
+                            onConnecter = {}, onRouvrir = {}, onAnnuler = {}, signature = "Pour essayer.",
+                        )
+                        if (boite) {
+                            BoiteDeconnexion("Tes essais seront effacés de ce téléphone.", { boite = false }, { boite = false }, enAttente = 3)
+                        }
+                        if (adresse == "confirmer") {
+                            BoiteConfirmation("Supprimer cet essai ?", "Il sera effacé du téléphone.", "Supprimer", {}, {}, efface = true)
+                        }
                         SectionApparence(mode, { mode = it }, accent, { accent = it })
                     }
                 }
