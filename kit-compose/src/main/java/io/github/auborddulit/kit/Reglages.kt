@@ -2,13 +2,13 @@ package io.github.auborddulit.kit
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
@@ -66,33 +66,34 @@ fun SectionApparence(
 
 /**
  * Les pastilles de couleur : Système (icône de palette) puis les 6 accents.
- * Chaque pastille se touche sur 48 dp, et se réduit un peu sur les petits écrans.
+ * Comme dans la maquette 02-reglages : serrées à gauche, une tous les 46 dp, la première alignée sur le texte.
+ * Chaque pastille se touche sur 48 dp de haut, et se resserre un peu sur les petits écrans.
  */
 @Composable
 fun ChoixAccent(accent: Accent, onAccent: (Accent) -> Unit, modifier: Modifier = Modifier) {
     val c = Kit.couleurs
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val taille = minOf(48.dp, maxWidth / Accent.entries.size)
-        Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.SpaceBetween) {
+        val pas = minOf(46.dp, maxWidth / Accent.entries.size)
+        Row(Modifier.offset(x = (-5).dp).selectableGroup()) {
             Accent.entries.forEach { a ->
                 val oui = a == accent
                 val nom = stringResource(a.nom)
                 Box(
-                    Modifier.size(taille).clip(CircleShape)
+                    Modifier.size(width = pas, height = 48.dp).clip(CircleShape)
                         .selectable(selected = oui, role = Role.RadioButton, onClick = { onAccent(a) })
                         .semantics { contentDescription = nom },
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (oui) Box(Modifier.fillMaxSize(0.92f).border(2.dp, c.texte, CircleShape))
+                    if (oui) Box(Modifier.size(pas * 0.92f).border(2.dp, c.texte, CircleShape))
                     if (a == Accent.SYSTEME) {
                         Box(
-                            Modifier.fillMaxSize(0.68f).border(1.5.dp, c.texteAttenue, CircleShape),
+                            Modifier.size(pas * 0.70f).border(1.5.dp, c.texteAttenue, CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(KitIcones.Palette, contentDescription = null, tint = c.texteSecondaire, modifier = Modifier.fillMaxSize(0.62f))
                         }
                     } else {
-                        Box(Modifier.fillMaxSize(0.68f).clip(CircleShape).background(teintesFixes(a, c.sombre).accent))
+                        Box(Modifier.size(pas * 0.70f).clip(CircleShape).background(teintesFixes(a, c.sombre).accent))
                     }
                 }
             }

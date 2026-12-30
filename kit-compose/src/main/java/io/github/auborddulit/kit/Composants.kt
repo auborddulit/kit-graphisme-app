@@ -1,9 +1,12 @@
 package io.github.auborddulit.kit
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,6 +43,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -284,25 +289,45 @@ fun <T> Selecteur(
     modifier: Modifier = Modifier,
 ) {
     val c = Kit.couleurs
+    val cadre = RoundedCornerShape(12.dp)
+    // Tailles de la maquette 02-reglages : un cadre de 40 dp, des cases de 32 dp, un texte de 14 sp.
+    // Le cadre n'est pas rogné (pas de clip), pour que la zone à toucher puisse en dépasser.
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.fond)
-            .border(1.dp, c.separateur, RoundedCornerShape(12.dp)).padding(4.dp).selectableGroup(),
+        modifier.fillMaxWidth().background(c.fond, cadre).border(1.dp, c.separateur, cadre).padding(4.dp).selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         options.forEach { (valeur, libelle) ->
             val oui = valeur == choisi
+            val source = remember { MutableInteractionSource() }
+            // La zone à toucher fait 48 dp de haut (guide, § 11) : elle dépasse de 8 dp au-dessus et en
+            // dessous de la case, sans prendre de place dans l'écran.
             Box(
-                Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(9.dp))
-                    .background(if (oui) c.accent else Color.Transparent)
-                    .selectable(selected = oui, role = Role.RadioButton, onClick = { onChoix(valeur) }),
+                Modifier.weight(1f)
+                    .layout { mesurable, contraintes ->
+                        val depasse = 8.dp.roundToPx()
+                        val place = mesurable.measure(contraintes)
+                        layout(place.width, place.height - 2 * depasse) { place.place(0, -depasse) }
+                    }
+                    .height(48.dp)
+                    .selectable(
+                        selected = oui, interactionSource = source, indication = null,
+                        role = Role.RadioButton, onClick = { onChoix(valeur) },
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(
-                    libelle, color = if (oui) c.surAccent else c.texteSecondaire,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = if (oui) FontWeight.Medium else FontWeight.Normal,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp),
-                )
+                Box(
+                    Modifier.fillMaxWidth().height(32.dp).clip(RoundedCornerShape(9.dp))
+                        .background(if (oui) c.accent else Color.Transparent)
+                        .indication(source, LocalIndication.current),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        libelle, color = if (oui) c.surAccent else c.texteSecondaire,
+                        style = MaterialTheme.typography.labelLarge, fontSize = 14.sp,
+                        fontWeight = if (oui) FontWeight.Medium else FontWeight.Normal,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
             }
         }
     }
