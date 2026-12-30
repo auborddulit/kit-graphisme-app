@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,6 +18,7 @@ import io.github.auborddulit.kit.Accent
 import io.github.auborddulit.kit.BoutonFlottant
 import io.github.auborddulit.kit.Carte
 import io.github.auborddulit.kit.EnTeteAccueil
+import io.github.auborddulit.kit.Kit
 import io.github.auborddulit.kit.KitIcones
 import io.github.auborddulit.kit.KitTheme
 import io.github.auborddulit.kit.LigneInterrupteur
@@ -42,6 +44,11 @@ class MainActivity : ComponentActivity() {
                             LigneInterrupteur("Interrupteur", interrupteur, { interrupteur = it })
                             LigneReglage("Ligne", valeur = "Valeur", onClick = {})
                         }
+                        Carte(accent = Accent.PRUNE) {
+                            Text("Note d'essai", color = Kit.couleurs.texte)
+                            Text("Lecture", color = Kit.teintes(Accent.PRUNE).texteDoux)
+                        }
+                        Carte { Pastille("Jardin", accent = Accent.VERT) }
                         SectionApparence(mode, { mode = it }, accent, { accent = it })
                     }
                 }

@@ -62,7 +62,9 @@ for theme, d in xml.items():
               ("kit_texte_attenue", "kit_carte", 3.0), ("kit_erreur", "kit_fond", 4.5), ("kit_erreur", "kit_carte", 4.5)]
     for a in ACCENTS:
         paires += [(f"kit_{a}", "kit_fond", 4.5), (f"kit_{a}", "kit_carte", 4.5),
-                   (f"kit_{a}_sur_accent", f"kit_{a}", 4.5), (f"kit_{a}_texte_doux", f"kit_{a}_doux", 4.5)]
+                   (f"kit_{a}_sur_accent", f"kit_{a}", 4.5), (f"kit_{a}_texte_doux", f"kit_{a}_doux", 4.5),
+                   # Carte teintée (§ 5) : le texte et le texte secondaire se lisent sur le fond doux.
+                   ("kit_texte", f"kit_{a}_doux", 4.5), ("kit_texte_secondaire", f"kit_{a}_doux", 4.5)]
     for x, y, mini in paires:
         r = contraste(d[x], d[y])
         if r < mini:

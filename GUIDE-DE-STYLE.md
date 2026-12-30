@@ -81,15 +81,21 @@ Les barres du haut et du bas du téléphone sont transparentes, avec des icônes
 
 Valeurs de départ tirées de Tchou, à confirmer par les maquettes du kit :
 - **Cartes** : coins arrondis de 16 dp, sans bordure, sur fond gris (`#F3F3F3`).
+- **Cartes teintées** : une carte peut prendre le fond doux de l'un des 6 accents pour montrer une **catégorie choisie par l'utilisateur** (la catégorie d'une note, d'une tâche…). C'est possible dans toutes les apps, jamais obligatoire.
+  - Le nom de la catégorie est toujours écrit sur la carte, dans la couleur « texte doux » de son accent : jamais la couleur seule (§ 11).
+  - Un élément sans catégorie garde la carte grise.
+  - Une catégorie garde sa couleur quel que soit l'accent de l'app, même « Système ». « Système » n'est pas proposé comme couleur de catégorie : il n'a pas de teinte fixe.
+  - Pas de pastille du même accent sur une carte teintée : elle ne se verrait pas.
+  - Maquette : [`05-tuiles-teintees`](maquettes/05-tuiles-teintees-planche.png).
 - **Bouton principal** : pleine largeur, 56 dp de haut, coins de 16 dp, couleur d'accent. Un seul bouton principal par écran.
 - **Bouton secondaire** : même forme, contour fin, pas de remplissage.
-- **Pastilles** (« aujourd'hui », « en retard ») : forme de gélule, fond d'accent doux, texte d'accent foncé.
+- **Pastilles** (« aujourd'hui », « en retard ») : forme de gélule, fond d'accent doux, texte d'accent foncé. Une pastille peut aussi prendre l'accent d'une catégorie, sur le fond de l'écran ou sur une carte grise (exemple : [`06-lignes-pastilles`](maquettes/06-lignes-pastilles-planche.png)).
 - **Titres de section** : petits, gris, au-dessus des cartes.
 - Tous ces éléments sont fournis par le kit : une app ne les redessine pas.
 
 ## 6. Écrans, navigation et menus
 
-Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, réglages, À propos et réglage d'un widget, en clair et en sombre.
+Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, réglages, À propos et réglage d'un widget, en clair et en sombre. S'y ajoutent deux exemples de catégories en couleur (§ 5) : des tuiles teintées et des pastilles dans une liste.
 
 ### L'écran d'accueil
 - **En haut à gauche, l'icône au trait de l'app et son nom** (en Outfit, voir § 4). L'icône prend la couleur du texte : noire en thème clair, blanche en thème sombre. Une app qui a une mascotte peut la mettre à la place de l'icône.
