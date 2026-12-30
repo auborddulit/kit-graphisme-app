@@ -227,7 +227,11 @@ Pour toute app qui range ses données sur un serveur Nextcloud. Les écrans, les
 - Le nom que l'app annonce au serveur (`User-Agent`) est son nom lisible : c'est lui que Nextcloud montre dans « Appareils et sessions ».
 - L'écran « À propos » dit ce qui part vers le Nextcloud (§ 8).
 
-**Qui fournit quoi** : le kit fournit l'affichage (`kit-compose`) et les textes (`kit-base`). Le mécanisme qui parle au serveur sera lui aussi commun, dans une brique à part, la seule du kit à avoir accès à Internet ; en attendant, chaque app garde le sien. Densitron, qui n'est pas une app Android, reprend les écrans et les règles, avec le vouvoiement (§ 9).
+**Qui fournit quoi** : le kit fournit l'affichage (`kit-compose`), les textes (`kit-base`) et le mécanisme qui parle au serveur (`kit-nextcloud`). Une app ne réécrit rien de tout cela : elle ajoute seulement ce qui lui est propre (quelle app elle attend sur le serveur, ce qu'elle efface à la déconnexion).
+
+`kit-nextcloud` est la seule brique du kit à avoir accès à Internet, et seulement vers le serveur que l'utilisateur a tapé : une app qui ne se connecte à aucun Nextcloud ne la branche pas, et reste sans accès à Internet. La brique applique d'elle-même toutes les règles ci-dessus. Elle garde un compte ou plusieurs, au choix de l'app : Task Norris garde plusieurs comptes, les autres un seul. Elle n'ajoute aucune bibliothèque réseau.
+
+Densitron, qui n'est pas une app Android, reprend les écrans et les règles, avec le vouvoiement (§ 9).
 
 ## 11. Accessibilité
 
@@ -305,7 +309,7 @@ Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il re
 | **The French Tchou** | Passer au kit (fonds blanc et noir purs, Cuivre foncé). Palette : Violet devient Prune, Ocre arrive, Framboise et Ardoise partent. Textes en dur dans le code, français seulement : passer en français et anglais. Versions à la main. « Importer des billets PDF » devient un bouton flottant « + Importer ». Les petits messages (toasts) deviennent des bandeaux. |
 | **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Signature : « Sudo, fais-moi un sandwich. » Les petits messages (toasts) deviennent des bandeaux. |
 | **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. |
-| **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. Connexion Nextcloud : remplacer son assistant d'ajout de compte et son champ de saisie par ceux du kit (§ 10). |
+| **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. Connexion Nextcloud : remplacer son assistant d'ajout de compte et son champ de saisie par ceux du kit, et son mécanisme de connexion par `kit-nextcloud`, en gardant plusieurs comptes (§ 10). Son réglage réseau, qui refuse les certificats installés à la main, est à retirer. |
 | **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |
 | **Data Vador** (ex-Conso 4G) | Brancher `kit-base`. Widget : couleurs du kit, une couleur par ligne (Système, accent ou Perso), plus de couleurs des opérateurs, fond à 3 choix. Réglage du widget au modèle commun. App : accueil avec les deux lignes, l'icône, ⟳ et ⚙ ; réglages séparés (Lignes avec le nom affiché, Alertes, Actualisation, Apparence, Diagnostic, À propos). Tutoiement, français et anglais, textes hors des fichiers d'écran. Maquettes : dans le dépôt de Data Vador (`docs/maquettes/`). |
 | **Paillasson** | Fait : kit, signature « Entre, c'est ouvert. » et Arcticons. Nouveau : le pack d'appoint (Trait d'Union). |
@@ -313,7 +317,7 @@ Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il re
 | **Gust Busters** (ex-AF Wind Widget) | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |
 | **Ticketoscope** | Kit appliqué (demande de fusion n° 1 de son dépôt). Signature : « Ce que ta carte sait. » |
 | **Trait d'Union** | Nouvelle app, faite avec le kit dès le départ. Signature : « Toutes tes apps, d'un seul trait. » |
-| **Indiana Notes** | Connexion Nextcloud : remplacer son écran et son champ de saisie par ceux du kit (§ 10). Rien ne change pour l'utilisateur. |
-| **Harry Popote** | Connexion Nextcloud : remplacer ses écrans de départ et d'attente du navigateur par ceux du kit ; l'écran de connexion à la main disparaît (§ 10). |
-| **Magnum P.A.** | Connexion Nextcloud : partir directement des écrans du kit (§ 10). |
+| **Indiana Notes** | Connexion Nextcloud : remplacer son écran, son champ de saisie et son mécanisme de connexion par ceux du kit (§ 10). L'utilisateur reste connecté ; seule nouveauté pour lui, les certificats installés à la main sont acceptés. |
+| **Harry Popote** | Connexion Nextcloud : remplacer ses écrans de départ et d'attente du navigateur par ceux du kit, et son mécanisme de connexion par `kit-nextcloud` ; l'écran de connexion à la main et les adresses en `http://` disparaissent (§ 10). Son réglage réseau est à retirer. |
+| **Magnum P.A.** | Connexion Nextcloud : partir directement des écrans du kit et de `kit-nextcloud` (§ 10). |
 | **Densitron** | N'emploie pas le kit Android : reprendre les écrans, les textes et les règles de la connexion Nextcloud (§ 10), avec le vouvoiement. |

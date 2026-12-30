@@ -22,6 +22,9 @@ project(":kit-base").projectDir = file("kit-graphisme-app/kit-base")
 // Seulement pour une app en Jetpack Compose :
 include(":kit-compose")
 project(":kit-compose").projectDir = file("kit-graphisme-app/kit-compose")
+// Seulement pour une app qui se connecte à un Nextcloud (voir § 9) :
+include(":kit-nextcloud")
+project(":kit-nextcloud").projectDir = file("kit-graphisme-app/kit-nextcloud")
 ```
 
 Le kit utilise les plugins déjà déclarés par l'app (`com.android.application` avec `apply false` suffit pour `com.android.library`). Pour une app en Compose, le plugin `org.jetbrains.kotlin.plugin.compose` doit être déclaré à la racine, ce qui est déjà le cas des apps Compose.
@@ -31,6 +34,7 @@ Le kit utilise les plugins déjà déclarés par l'app (`com.android.application
 ```kotlin
 dependencies {
     implementation(project(":kit-compose"))   // app en Compose (apporte aussi kit-base)
+    // implementation(project(":kit-nextcloud")) // en plus, pour une app connectée à un Nextcloud
     // ou, pour une app sans Compose :
     // implementation(project(":kit-base"))
 }
@@ -70,7 +74,7 @@ Ensuite, dans les écrans :
 - **Catégorie en couleur** (guide, § 5) : `Carte(accent = Accent.PRUNE) { … }` pour une carte teintée, `Text(nom, color = Kit.teintes(Accent.PRUNE).texteDoux)` pour le nom de la catégorie, `Pastille(nom, accent = Accent.PRUNE)` pour une pastille. L'app enregistre la catégorie avec `accent.cle` et la relit avec `Accent.depuisCle`.
 - **Accueil :** `EnTeteAccueil(icone = painterResource(R.drawable.ic_trait), debutNom = "Sudo ", finNom = "Sandwich", onReglages = …)`.
 - **Écrans secondaires :** `EnTeteSecondaire(titre, onRetour)`.
-- **Connexion à un Nextcloud** (guide, § 10) : `EcranConnexion(…)` pour l'adresse, les erreurs (`EtatConnexion.Saisie(ErreurConnexion.INTROUVABLE)`) et l'attente du navigateur (`EtatConnexion.Attente("cloud.exemple.org")`) ; `CarteReconnexion(onReconnecter = …)` en haut de l'accueil ; `SectionCompte(serveur, utilisateur, onDeconnecter = …)` en tête des réglages ; `BoiteDeconnexion(texte, onDeconnecter = …, onAnnuler = …, enAttente = 3)`. Le kit affiche : l'app garde, pour l'instant, son propre mécanisme de connexion.
+- **Connexion à un Nextcloud** (guide, § 10) : `EcranConnexion(…)` pour l'adresse, les erreurs (`EtatConnexion.Saisie(ErreurConnexion.INTROUVABLE)`) et l'attente du navigateur (`EtatConnexion.Attente("cloud.exemple.org")`) ; `CarteReconnexion(onReconnecter = …)` en haut de l'accueil ; `SectionCompte(serveur, utilisateur, onDeconnecter = …)` en tête des réglages ; `BoiteDeconnexion(texte, onDeconnecter = …, onAnnuler = …, enAttente = 3)`. Le mécanisme qui parle au serveur est dans `kit-nextcloud` (§ 9).
 - **Saisie et confirmation :** `ChampDeSaisie(valeur, onChange, titre = …, exemple = …, erreur = …)`, `BoiteConfirmation(titre, texte, confirmer, onConfirmer, onAnnuler)`, `BoutonTexte("Annuler", onClick = …)`, `CarteEtat(titre, sousTitre = …, action = "Réessayer", onAction = …)`.
 - **Réglages :** les sections propres à l'app (`TitreSection`, `Carte`, `LigneReglage`, `LigneInterrupteur`), puis `SectionApparence(…)`, puis le reste, dans l'ordre du guide (§ 7).
 - **Action principale :** `BoutonFlottant("Recette", onClick = …)` dans le `floatingActionButton` du `Scaffold`.
@@ -148,3 +152,38 @@ versionCode = numeroFabrication            // + un décalage fixe si l'app avait
 versionName = "0.5.$numeroFabrication"     // « 0.5 » : X.Y, décidé à la main
 ```
 
+## 9. Se connecter à un Nextcloud (`kit-nextcloud`)
+
+Seulement pour une app qui range ses données sur un Nextcloud. Les règles sont dans le guide, § 10 ; la brique les applique d'elle-même. Elle apporte la permission d'accès à Internet et accepte les certificats installés à la main sur le téléphone.
+
+**Au lancement de l'app**, une seule fois (dans la classe `Application`, par exemple) :
+
+```kotlin
+val pilote = PiloteConnexion(
+    coffre = Coffre(context),                      // les comptes, chiffrés par le téléphone
+    http = HttpJava("Indiana Notes (Android)"),    // le nom lisible de l'app, montré par Nextcloud
+    portee = porteeDeLApp,                         // une portée qui vit aussi longtemps que l'app
+    unSeulCompte = true,                           // false pour une app à plusieurs comptes
+    verifier = { flux, ident ->                    // l'app attendue est-elle sur le serveur ?
+        if (!flux.capacites(ident).has("notes")) throw EchecConnexion(ErreurConnexion.APP_ABSENTE)
+    },
+    avantDeGarder = { ident, dejaConnu ->          // un autre compte : effacer les données de l'ancien
+        if (!dejaConnu) depot.toutEffacer()
+    },
+)
+```
+
+**Dans les écrans :**
+
+- **Pas encore connecté** (`pilote.comptes` est vide) : `EcranConnexionNextcloud(pilote, icone, debutNom, finNom, phrase, appServeur = "Notes")`. C'est l'écran du kit, déjà relié : rien d'autre à brancher.
+- **Parler au serveur** : `pilote.compte` donne le serveur, le nom d'utilisateur et le mot de passe d'application ; `authBasic(utilisateur, motDePasse)` fabrique l'en-tête à envoyer. L'app garde ses propres appels (avec `HttpJava` ou avec sa bibliothèque réseau).
+- **Le serveur refuse** (réponse 401) : montrer `CarteReconnexion(onReconnecter = { pilote.demarrer(compte.serveur) })`, puis l'écran de connexion. Rien n'est effacé.
+- **Réglages** : `SectionCompte(Adresse.nomAffiche(compte.serveur), compte.utilisateur, onDeconnecter = …)`.
+- **Se déconnecter** : après `BoiteDeconnexion`, appeler `pilote.deconnecter(compte)`, puis effacer les données de l'app.
+- **Plusieurs comptes** (`unSeulCompte = false`) : `pilote.comptes` donne la liste ; une nouvelle connexion s'ajoute aux autres.
+
+**Ce que l'app retire :** son propre mécanisme de connexion, son coffre de mots de passe et, dans `AndroidManifest.xml`, son réglage `android:networkSecurityConfig` s'il existe (sinon la fabrication s'arrête sur un conflit avec celui du kit). La ligne `android:usesCleartextTraffic="false"` peut rester.
+
+**Pour que les utilisateurs restent connectés** quand l'app avait déjà un coffre au même format (Indiana Notes) : lui donner les anciens noms, `Coffre(context, fichier = "coffre", alias = "indiana_coffre")`. Sinon, l'utilisateur se reconnecte une fois après la mise à jour : le dire dans la demande de fusion.
+
+**Essais automatiques de l'app :** `Coffre(rangement, chiffre)` et `PiloteConnexion(…)` acceptent un faux rangement, un faux chiffrement et un faux serveur (`Http`), comme dans les essais du kit (`kit-nextcloud/src/test/`).

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- À qui l'app fait confiance pour reconnaître un serveur : les certificats reconnus d'office par
+     Android, et ceux que l'utilisateur a installés lui-même dans les réglages du téléphone
+     (serveur de maison). Les adresses en http:// restent refusées. -->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- Choix du guide de style (§ 10) : sans cela, un serveur de maison est inutilisable. -->
+            <certificates src="user" tools:ignore="AcceptsUserCertificates" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

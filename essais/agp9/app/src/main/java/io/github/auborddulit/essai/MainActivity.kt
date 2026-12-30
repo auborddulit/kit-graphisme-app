@@ -7,9 +7,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -35,6 +37,12 @@ import io.github.auborddulit.kit.ModeTheme
 import io.github.auborddulit.kit.Pastille
 import io.github.auborddulit.kit.SectionApparence
 import io.github.auborddulit.kit.SectionCompte
+import io.github.auborddulit.kit.nextcloud.Adresse
+import io.github.auborddulit.kit.nextcloud.Coffre
+import io.github.auborddulit.kit.nextcloud.EchecConnexion
+import io.github.auborddulit.kit.nextcloud.EcranConnexionNextcloud
+import io.github.auborddulit.kit.nextcloud.HttpJava
+import io.github.auborddulit.kit.nextcloud.PiloteConnexion
 
 /** Écran d'essai : utilise chaque composant du kit, pour vérifier qu'il compile avec ces outils. */
 class MainActivity : ComponentActivity() {
@@ -46,6 +54,16 @@ class MainActivity : ComponentActivity() {
             var interrupteur by remember { mutableStateOf(true) }
             var adresse by remember { mutableStateOf("") }
             var boite by remember { mutableStateOf(false) }
+            val portee = rememberCoroutineScope()
+            val pilote = remember {
+                PiloteConnexion(
+                    Coffre(applicationContext), HttpJava("Essai du kit (Android)"), portee,
+                    verifier = { flux, ident ->
+                        if (!flux.capacites(ident).has("notes")) throw EchecConnexion(ErreurConnexion.APP_ABSENTE)
+                    },
+                )
+            }
+            val comptes by pilote.comptes.collectAsState()
             KitTheme(mode = mode, accent = accent) {
                 Scaffold(floatingActionButton = { BoutonFlottant("Essai", onClick = {}) }) { marges ->
                     Column(Modifier.padding(marges).padding(horizontal = 16.dp)) {
@@ -72,6 +90,16 @@ class MainActivity : ComponentActivity() {
                             adresse = adresse, onAdresse = { adresse = it },
                             onConnecter = {}, onRouvrir = {}, onAnnuler = {}, signature = "Pour essayer.",
                         )
+                        // La connexion à un Nextcloud, pour de vrai (kit-nextcloud).
+                        val compte = comptes.firstOrNull()
+                        if (compte == null) {
+                            EcranConnexionNextcloud(
+                                pilote, rememberVectorPainter(KitIcones.Palette), "Essai ", "Kit",
+                                phrase = "Essai range tes essais sur ton serveur Nextcloud.", appServeur = "Notes",
+                            )
+                        } else {
+                            SectionCompte(Adresse.nomAffiche(compte.serveur), compte.utilisateur, onDeconnecter = { pilote.deconnecter(compte) })
+                        }
                         if (boite) {
                             BoiteDeconnexion("Tes essais seront effacés de ce téléphone.", { boite = false }, { boite = false }, enAttente = 3)
                         }

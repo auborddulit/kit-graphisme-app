@@ -30,8 +30,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
 
-      - name: Compiler kit-base et kit-compose
-        run: ./gradlew --no-daemon :kit-base:assembleRelease :kit-compose:assembleRelease
+      - name: Compiler kit-base, kit-compose et kit-nextcloud
+        run: ./gradlew --no-daemon :kit-base:assembleRelease :kit-compose:assembleRelease :kit-nextcloud:assembleRelease
+
+      - name: Essais automatiques de la connexion Nextcloud (faux serveur, rien ne sort sur Internet)
+        run: ./gradlew --no-daemon :kit-nextcloud:testDebugUnitTest
 
   essai-agp9:
     name: Essai avec les outils récents (Android Gradle 9, Android 37.2)
