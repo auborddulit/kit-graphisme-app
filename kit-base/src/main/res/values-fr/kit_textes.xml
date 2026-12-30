@@ -6,7 +6,11 @@
     <string name="kit_plus_d_options">Plus d\'options</string>
     <string name="kit_a_propos">À propos</string>
     <string name="kit_annuler">Annuler</string>
+    <!-- « Annuler » d'une boîte de confirmation : fermer sans rien faire (en anglais « Cancel », et non « Undo »). -->
+    <string name="kit_renoncer">Annuler</string>
+    <string name="kit_reessayer">Réessayer</string>
 
+    <string name="kit_section_compte">Compte</string>
     <string name="kit_section_apparence">Apparence</string>
     <string name="kit_section_langue">Langue</string>
     <string name="kit_section_mes_donnees">Mes données</string>
@@ -48,4 +52,31 @@
     <string name="kit_code_source">Code source</string>
     <string name="kit_auteur">Auteur</string>
     <string name="kit_bibliotheques">Bibliothèques</string>
+
+    <!-- Connexion à un Nextcloud (guide, § 10). Mêmes mots dans toutes les apps. -->
+    <string name="kit_connexion_adresse">Adresse du serveur</string>
+    <string name="kit_connexion_exemple">https://cloud.exemple.org</string>
+    <string name="kit_connexion_bouton">Se connecter</string>
+    <string name="kit_connexion_en_cours">Connexion…</string>
+    <string name="kit_connexion_aide">La page de connexion de ton serveur s\'ouvrira dans le navigateur. Ton mot de passe n\'est pas gardé par l\'app.</string>
+    <string name="kit_connexion_attente">Termine la connexion sur la page de ton serveur, dans le navigateur, puis reviens ici.</string>
+    <string name="kit_connexion_rouvrir">Rouvrir la page</string>
+    <string name="kit_connexion_erreur_introuvable">Aucun serveur trouvé à cette adresse. Vérifie l\'adresse et ton réseau.</string>
+    <string name="kit_connexion_erreur_pas_nextcloud">Cette adresse ne répond pas comme un serveur Nextcloud. Vérifie l\'adresse.</string>
+    <string name="kit_connexion_erreur_pas_https">Seules les adresses en https:// sont acceptées. Corrige le début de l\'adresse.</string>
+    <string name="kit_connexion_erreur_refuse">Le serveur a refusé la connexion. Réessaie.</string>
+    <string name="kit_connexion_erreur_app_absente">L\'app %1$s n\'est pas installée sur ce serveur. Demande à la personne qui s\'en occupe de l\'ajouter.</string>
+    <string name="kit_connexion_erreur_delai">Le délai de vingt minutes est passé. Recommence la connexion.</string>
+    <string name="kit_connexion_erreur_certificat">Ton téléphone ne reconnaît pas le certificat de ce serveur. Installe-le dans les réglages du téléphone, puis réessaie.</string>
+    <string name="kit_connexion_refusee">Ton serveur refuse la connexion</string>
+    <string name="kit_connexion_se_reconnecter">Se reconnecter</string>
+
+    <string name="kit_compte_serveur">Serveur Nextcloud</string>
+    <string name="kit_compte_connecte">%1$s · connecté en tant que %2$s</string>
+    <string name="kit_compte_deconnecter">Se déconnecter</string>
+    <string name="kit_deconnexion_titre">Se déconnecter\u00A0?</string>
+    <plurals name="kit_deconnexion_en_attente">
+        <item quantity="one">Attention\u00A0: %1$d changement n\'a pas encore été envoyé et sera perdu.</item>
+        <item quantity="other">Attention\u00A0: %1$d changements n\'ont pas encore été envoyés et seront perdus.</item>
+    </plurals>
 </resources>

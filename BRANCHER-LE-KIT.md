@@ -70,6 +70,8 @@ Ensuite, dans les écrans :
 - **Catégorie en couleur** (guide, § 5) : `Carte(accent = Accent.PRUNE) { … }` pour une carte teintée, `Text(nom, color = Kit.teintes(Accent.PRUNE).texteDoux)` pour le nom de la catégorie, `Pastille(nom, accent = Accent.PRUNE)` pour une pastille. L'app enregistre la catégorie avec `accent.cle` et la relit avec `Accent.depuisCle`.
 - **Accueil :** `EnTeteAccueil(icone = painterResource(R.drawable.ic_trait), debutNom = "Sudo ", finNom = "Sandwich", onReglages = …)`.
 - **Écrans secondaires :** `EnTeteSecondaire(titre, onRetour)`.
+- **Connexion à un Nextcloud** (guide, § 10) : `EcranConnexion(…)` pour l'adresse, les erreurs (`EtatConnexion.Saisie(ErreurConnexion.INTROUVABLE)`) et l'attente du navigateur (`EtatConnexion.Attente("cloud.exemple.org")`) ; `CarteReconnexion(onReconnecter = …)` en haut de l'accueil ; `SectionCompte(serveur, utilisateur, onDeconnecter = …)` en tête des réglages ; `BoiteDeconnexion(texte, onDeconnecter = …, onAnnuler = …, enAttente = 3)`. Le kit affiche : l'app garde, pour l'instant, son propre mécanisme de connexion.
+- **Saisie et confirmation :** `ChampDeSaisie(valeur, onChange, titre = …, exemple = …, erreur = …)`, `BoiteConfirmation(titre, texte, confirmer, onConfirmer, onAnnuler)`, `BoutonTexte("Annuler", onClick = …)`, `CarteEtat(titre, sousTitre = …, action = "Réessayer", onAction = …)`.
 - **Réglages :** les sections propres à l'app (`TitreSection`, `Carte`, `LigneReglage`, `LigneInterrupteur`), puis `SectionApparence(…)`, puis le reste, dans l'ordre du guide (§ 7).
 - **Action principale :** `BoutonFlottant("Recette", onClick = …)` dans le `floatingActionButton` du `Scaffold`.
 - **Textes communs :** `stringResource(io.github.auborddulit.kit.base.R.string.kit_reglages)`…

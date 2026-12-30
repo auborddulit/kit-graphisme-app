@@ -23,6 +23,10 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -34,17 +38,22 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -226,6 +235,17 @@ fun BoutonSecondaire(texte: String, onClick: () -> Unit, modifier: Modifier = Mo
     }
 }
 
+/** Bouton sans fond ni contour, pour une action discrète (« Annuler »). Zone à toucher de 48 dp. */
+@Composable
+fun BoutonTexte(texte: String, onClick: () -> Unit, modifier: Modifier = Modifier, couleur: Color = Kit.couleurs.accent) {
+    TextButton(
+        onClick = onClick, modifier = modifier.heightIn(min = 48.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = couleur),
+    ) {
+        Text(texte, style = MaterialTheme.typography.labelLarge)
+    }
+}
+
 /** L'action principale d'un écran avec liste : bouton flottant en bas à droite, une icône et un verbe (« + Importer »). */
 @Composable
 fun BoutonFlottant(texte: String, onClick: () -> Unit, modifier: Modifier = Modifier, icone: ImageVector = KitIcones.Ajouter) {
@@ -286,6 +306,101 @@ fun <T> Selecteur(
             }
         }
     }
+}
+
+// ----- Saisie et confirmation
+
+/**
+ * Champ de saisie d'une ligne, sur fond de carte : un [titre] gris au-dessus, un [exemple] grisé tant que
+ * le champ est vide, et une [erreur] en rouge dessous (le champ prend alors un contour rouge).
+ * [clavier] et [actionsClavier] règlent le clavier (adresse, chiffres, touche « Aller »…).
+ */
+@Composable
+fun ChampDeSaisie(
+    valeur: String,
+    onChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    titre: String? = null,
+    exemple: String? = null,
+    erreur: String? = null,
+    actif: Boolean = true,
+    clavier: KeyboardOptions = KeyboardOptions.Default,
+    actionsClavier: KeyboardActions = KeyboardActions.Default,
+) {
+    val c = Kit.couleurs
+    val forme = RoundedCornerShape(16.dp)
+    Column(modifier.fillMaxWidth()) {
+        if (titre != null) {
+            Text(
+                titre, style = MaterialTheme.typography.labelMedium, color = c.texteSecondaire,
+                modifier = Modifier.padding(start = 10.dp, bottom = 8.dp),
+            )
+        }
+        BasicTextField(
+            value = valeur, onValueChange = onChange, enabled = actif, singleLine = true,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = if (actif) c.texte else c.texteSecondaire),
+            cursorBrush = SolidColor(c.accent),
+            keyboardOptions = clavier, keyboardActions = actionsClavier,
+            modifier = Modifier.fillMaxWidth().semantics {
+                if (titre != null) contentDescription = titre
+                if (erreur != null) error(erreur)
+            },
+            decorationBox = { champ ->
+                Box(
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(forme).background(c.carte)
+                        .then(if (erreur != null) Modifier.border(1.5.dp, c.erreur, forme) else Modifier)
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    if (valeur.isEmpty() && exemple != null) {
+                        Text(exemple, style = MaterialTheme.typography.bodyLarge, color = c.texteAttenue, maxLines = 1)
+                    }
+                    champ()
+                }
+            },
+        )
+        if (erreur != null) {
+            Text(
+                erreur, style = MaterialTheme.typography.labelMedium, color = c.erreur,
+                modifier = Modifier.padding(start = 10.dp, top = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
+}
+
+/**
+ * Boîte de confirmation (guide, § 9) : une question ([titre]), puis la conséquence ([texte]).
+ * Le bouton [confirmer] reprend le verbe (« Supprimer »), jamais « OK ». [alerte] : une phrase en rouge
+ * pour ce qui serait perdu. [efface] : le bouton s'écrit en rouge quand l'action efface quelque chose.
+ */
+@Composable
+fun BoiteConfirmation(
+    titre: String,
+    texte: String,
+    confirmer: String,
+    onConfirmer: () -> Unit,
+    onAnnuler: () -> Unit,
+    alerte: String? = null,
+    efface: Boolean = false,
+) {
+    val c = Kit.couleurs
+    AlertDialog(
+        onDismissRequest = onAnnuler,
+        confirmButton = { BoutonTexte(confirmer, onConfirmer, couleur = if (efface) c.erreur else c.accent) },
+        dismissButton = { BoutonTexte(stringResource(R.string.kit_renoncer), onAnnuler) },
+        title = { Text(titre, style = MaterialTheme.typography.titleLarge) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(texte, style = MaterialTheme.typography.bodyMedium)
+                if (alerte != null) {
+                    Text(alerte, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = c.erreur)
+                }
+            }
+        },
+        shape = RoundedCornerShape(28.dp),
+        containerColor = c.carte, titleContentColor = c.texte, textContentColor = c.texteSecondaire,
+        tonalElevation = 0.dp,
+    )
 }
 
 // ----- Lignes de réglage

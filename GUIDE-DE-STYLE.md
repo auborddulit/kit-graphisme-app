@@ -91,11 +91,14 @@ Valeurs de départ tirées de Tchou, à confirmer par les maquettes du kit :
 - **Bouton secondaire** : même forme, contour fin, pas de remplissage.
 - **Pastilles** (« aujourd'hui », « en retard ») : forme de gélule, fond d'accent doux, texte d'accent foncé. Une pastille peut aussi prendre l'accent d'une catégorie, sur le fond de l'écran ou sur une carte grise (exemple : [`06-lignes-pastilles`](maquettes/06-lignes-pastilles-planche.png)).
 - **Titres de section** : petits, gris, au-dessus des cartes.
+- **Champ de saisie** : fond de carte, coins de 16 dp, 56 dp de haut. Un titre gris au-dessus, et un exemple grisé tant que le champ est vide. Une erreur s'écrit en rouge sous le champ, qui prend alors un contour rouge.
+- **Boîte de confirmation** : fond de carte, coins de 28 dp. « Annuler » en couleur d'accent ; le bouton qui confirme s'écrit en rouge quand l'action efface quelque chose (§ 9).
+- **Carte d'état**, en haut de l'accueil : ce qui se passe, ce que ça change, et une action (« Réessayer », « Se reconnecter »).
 - Tous ces éléments sont fournis par le kit : une app ne les redessine pas.
 
 ## 6. Écrans, navigation et menus
 
-Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, réglages, À propos et réglage d'un widget, en clair et en sombre. S'y ajoutent deux exemples de catégories en couleur (§ 5) : des tuiles teintées et des pastilles dans une liste.
+Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, réglages, À propos et réglage d'un widget, en clair et en sombre. S'y ajoutent deux exemples de catégories en couleur (§ 5), des tuiles teintées et des pastilles dans une liste, et les six écrans de la connexion à un Nextcloud (§ 10).
 
 ### L'écran d'accueil
 - **En haut à gauche, l'icône au trait de l'app et son nom** (en Outfit, voir § 4). L'icône prend la couleur du texte : noire en thème clair, blanche en thème sombre. Une app qui a une mascotte peut la mettre à la place de l'icône.
@@ -132,12 +135,13 @@ Un appui long, ou le bouton d'un élément, ouvre un **panneau qui monte du bas*
 ## 7. Écrans de réglages
 
 ### Ordre des sections, de haut en bas
-1. Les réglages propres à l'app
-2. **Apparence** : Thème, puis Couleur d'accent
-3. **Langue** : Système · Français · English
-4. **Mes données** : sauvegarder et restaurer (si l'app a des données à elle)
-5. **L'appli** : une ligne « À propos » qui ouvre un écran séparé
-6. Tout en bas, en petit : « Nom de l'app 1.2.3 · licence »
+1. **Compte**, si l'app se connecte à un serveur : le serveur et le nom d'utilisateur, puis « Se déconnecter » (§ 10)
+2. Les réglages propres à l'app
+3. **Apparence** : Thème, puis Couleur d'accent
+4. **Langue** : Système · Français · English
+5. **Mes données** : sauvegarder et restaurer (si l'app a des données à elle)
+6. **L'appli** : une ligne « À propos » qui ouvre un écran séparé
+7. Tout en bas, en petit : « Nom de l'app 1.2.3 · licence »
 
 ### Règles
 - **Mêmes mots partout.** Thème : *Système · Clair · Sombre*, dans cet ordre. Couleur d'accent : *Système* puis les 6 accents.
@@ -169,7 +173,7 @@ Toujours dans cet ordre :
 
 ## 9. Textes
 
-- **Tutoiement partout.**
+- **Tutoiement partout.** Seule exception : Densitron, qui vouvoie.
 - **Français et anglais dans toutes les apps.** L'anglais est la langue par défaut (`values/`) et le français est dans `values-fr/`. **Aucun texte visible écrit en dur dans le code.**
 - **Phrases courtes et sans jargon**, avec un verbe d'action pour les boutons (« Importer », « Ouvrir le PDF d'origine »).
 - **Confirmation** : une question, puis la conséquence. « Supprimer ce billet ? » puis « Le billet et son PDF seront effacés du téléphone. » Le bouton reprend le verbe (« Supprimer »), pas « OK ».
@@ -188,6 +192,42 @@ Toujours dans cet ordre :
 - L'adresse de chaque serveur est définie à un seul endroit. Chaque requête dit qui elle est (`User-Agent` avec le nom et la version de l'app).
 - L'app ménage les serveurs gratuits ou communautaires : peu de requêtes, rien en tâche de fond sans raison, et les gros téléchargements seulement en Wi-Fi quand c'est possible.
 - Une position ou une donnée personnelle ne part vers un serveur que si l'écran le dit au moment où elle part.
+
+### Connexion à un Nextcloud
+
+Pour toute app qui range ses données sur un serveur Nextcloud. Les écrans, les textes et le champ de saisie viennent du kit : une app ne les redessine pas, et les mots sont les mêmes partout.
+
+**Les écrans** (maquettes [`07`](maquettes/07-connexion-adresse-planche.png) à [`12`](maquettes/12-deconnexion-planche.png)) :
+
+1. **L'adresse du serveur** : un seul champ, vide, avec `https://cloud.exemple.org` en exemple grisé, une phrase qui dit ce que l'app range sur le serveur, un seul bouton « Se connecter » et une phrase d'aide.
+2. **L'attente du navigateur** : « Termine la connexion sur la page de ton serveur, dans le navigateur, puis reviens ici », avec « Rouvrir la page » et « Annuler ».
+3. **Les erreurs**, en rouge sous le champ (tableau ci-dessous).
+4. **La reconnexion** : quand le serveur n'accepte plus l'app, une carte « Ton serveur refuse la connexion » en haut de l'accueil, avec « Se reconnecter ». Rien n'est effacé.
+5. **La section « Compte »**, en tête des réglages (§ 7) : « Serveur Nextcloud », avec le serveur et le nom d'utilisateur, puis « Se déconnecter ».
+6. **La boîte « Se déconnecter ? »** : ce qui est effacé du téléphone, ce qui reste sur le serveur et, en rouge, le nombre de changements pas encore envoyés.
+
+| Ce qui s'est passé | Message |
+|---|---|
+| Pas de réseau, ou adresse inconnue | « Aucun serveur trouvé à cette adresse. Vérifie l'adresse et ton réseau. » |
+| Ce n'est pas un Nextcloud | « Cette adresse ne répond pas comme un serveur Nextcloud. Vérifie l'adresse. » |
+| L'adresse n'est pas en `https://` | « Seules les adresses en https:// sont acceptées. Corrige le début de l'adresse. » |
+| Le serveur refuse | « Le serveur a refusé la connexion. Réessaie. » |
+| L'app attendue (Notes, Tâches, Cookbook…) n'est pas sur le serveur | « L'app Notes n'est pas installée sur ce serveur. Demande à la personne qui s'en occupe de l'ajouter. » |
+| Le délai est passé | « Le délai de vingt minutes est passé. Recommence la connexion. » |
+| Le certificat du serveur n'est pas reconnu | « Ton téléphone ne reconnaît pas le certificat de ce serveur. Installe-le dans les réglages du téléphone, puis réessaie. » |
+
+**Les règles** :
+
+- **Une seule façon de se connecter** : la page du serveur, ouverte dans le navigateur (le « Login Flow v2 » de Nextcloud). L'app ne voit jamais le vrai mot de passe : elle reçoit un mot de passe d'application. Pas de saisie d'un identifiant et d'un mot de passe dans l'app.
+- **Seulement en `https://`**, ajouté tout seul si l'utilisateur ne le tape pas.
+- **Les certificats installés à la main sur le téléphone sont acceptés**, pour les serveurs de maison.
+- Le mot de passe d'application est gardé chiffré par le téléphone (le « Keystore » d'Android). Il n'apparaît dans aucun journal.
+- L'app attend jusqu'à vingt minutes que l'utilisateur termine dans le navigateur, et la connexion en cours reprend si Android ferme l'app entre-temps.
+- À la déconnexion, l'app demande au serveur de retirer son mot de passe d'application.
+- Le nom que l'app annonce au serveur (`User-Agent`) est son nom lisible : c'est lui que Nextcloud montre dans « Appareils et sessions ».
+- L'écran « À propos » dit ce qui part vers le Nextcloud (§ 8).
+
+**Qui fournit quoi** : le kit fournit l'affichage (`kit-compose`) et les textes (`kit-base`). Le mécanisme qui parle au serveur sera lui aussi commun, dans une brique à part, la seule du kit à avoir accès à Internet ; en attendant, chaque app garde le sien. Densitron, qui n'est pas une app Android, reprend les écrans et les règles, avec le vouvoiement (§ 9).
 
 ## 11. Accessibilité
 
@@ -265,7 +305,7 @@ Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il re
 | **The French Tchou** | Passer au kit (fonds blanc et noir purs, Cuivre foncé). Palette : Violet devient Prune, Ocre arrive, Framboise et Ardoise partent. Textes en dur dans le code, français seulement : passer en français et anglais. Versions à la main. « Importer des billets PDF » devient un bouton flottant « + Importer ». Les petits messages (toasts) deviennent des bandeaux. |
 | **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Signature : « Sudo, fais-moi un sandwich. » Les petits messages (toasts) deviennent des bandeaux. |
 | **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. |
-| **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. |
+| **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. Connexion Nextcloud : remplacer son assistant d'ajout de compte et son champ de saisie par ceux du kit (§ 10). |
 | **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |
 | **Data Vador** (ex-Conso 4G) | Brancher `kit-base`. Widget : couleurs du kit, une couleur par ligne (Système, accent ou Perso), plus de couleurs des opérateurs, fond à 3 choix. Réglage du widget au modèle commun. App : accueil avec les deux lignes, l'icône, ⟳ et ⚙ ; réglages séparés (Lignes avec le nom affiché, Alertes, Actualisation, Apparence, Diagnostic, À propos). Tutoiement, français et anglais, textes hors des fichiers d'écran. Maquettes : dans le dépôt de Data Vador (`docs/maquettes/`). |
 | **Paillasson** | Fait : kit, signature « Entre, c'est ouvert. » et Arcticons. Nouveau : le pack d'appoint (Trait d'Union). |
@@ -273,3 +313,7 @@ Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il re
 | **Gust Busters** (ex-AF Wind Widget) | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |
 | **Ticketoscope** | Kit appliqué (demande de fusion n° 1 de son dépôt). Signature : « Ce que ta carte sait. » |
 | **Trait d'Union** | Nouvelle app, faite avec le kit dès le départ. Signature : « Toutes tes apps, d'un seul trait. » |
+| **Indiana Notes** | Connexion Nextcloud : remplacer son écran et son champ de saisie par ceux du kit (§ 10). Rien ne change pour l'utilisateur. |
+| **Harry Popote** | Connexion Nextcloud : remplacer ses écrans de départ et d'attente du navigateur par ceux du kit ; l'écran de connexion à la main disparaît (§ 10). |
+| **Magnum P.A.** | Connexion Nextcloud : partir directement des écrans du kit (§ 10). |
+| **Densitron** | N'emploie pas le kit Android : reprendre les écrans, les textes et les règles de la connexion Nextcloud (§ 10), avec le vouvoiement. |

@@ -6,7 +6,11 @@
     <string name="kit_plus_d_options">More options</string>
     <string name="kit_a_propos">About</string>
     <string name="kit_annuler">Undo</string>
+    <!-- "Annuler" in a confirmation dialog: close without doing anything. -->
+    <string name="kit_renoncer">Cancel</string>
+    <string name="kit_reessayer">Try again</string>
 
+    <string name="kit_section_compte">Account</string>
     <string name="kit_section_apparence">Appearance</string>
     <string name="kit_section_langue">Language</string>
     <string name="kit_section_mes_donnees">My data</string>
@@ -48,4 +52,31 @@
     <string name="kit_code_source">Source code</string>
     <string name="kit_auteur">Author</string>
     <string name="kit_bibliotheques">Libraries</string>
+
+    <!-- Logging in to a Nextcloud server (style guide, § 10). Same words in every app. -->
+    <string name="kit_connexion_adresse">Server address</string>
+    <string name="kit_connexion_exemple">https://cloud.example.org</string>
+    <string name="kit_connexion_bouton">Log in</string>
+    <string name="kit_connexion_en_cours">Logging in…</string>
+    <string name="kit_connexion_aide">Your server\'s login page will open in the browser. The app does not keep your password.</string>
+    <string name="kit_connexion_attente">Finish logging in on your server\'s page, in the browser, then come back here.</string>
+    <string name="kit_connexion_rouvrir">Reopen the page</string>
+    <string name="kit_connexion_erreur_introuvable">No server found at this address. Check the address and your network.</string>
+    <string name="kit_connexion_erreur_pas_nextcloud">This address does not answer like a Nextcloud server. Check the address.</string>
+    <string name="kit_connexion_erreur_pas_https">Only https:// addresses are accepted. Fix the start of the address.</string>
+    <string name="kit_connexion_erreur_refuse">The server refused the login. Try again.</string>
+    <string name="kit_connexion_erreur_app_absente">The %1$s app is not installed on this server. Ask the person who looks after it to add it.</string>
+    <string name="kit_connexion_erreur_delai">The twenty-minute limit has passed. Start logging in again.</string>
+    <string name="kit_connexion_erreur_certificat">Your phone does not recognise this server\'s certificate. Install it in the phone\'s settings, then try again.</string>
+    <string name="kit_connexion_refusee">Your server refuses the connection</string>
+    <string name="kit_connexion_se_reconnecter">Log in again</string>
+
+    <string name="kit_compte_serveur">Nextcloud server</string>
+    <string name="kit_compte_connecte">%1$s · logged in as %2$s</string>
+    <string name="kit_compte_deconnecter">Log out</string>
+    <string name="kit_deconnexion_titre">Log out?</string>
+    <plurals name="kit_deconnexion_en_attente">
+        <item quantity="one">Warning: %1$d change has not been sent yet and will be lost.</item>
+        <item quantity="other">Warning: %1$d changes have not been sent yet and will be lost.</item>
+    </plurals>
 </resources>
