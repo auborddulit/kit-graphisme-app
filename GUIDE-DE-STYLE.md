@@ -147,6 +147,8 @@ Un appui long, ou le bouton d'un élément, ouvre un **panneau qui monte du bas*
 - **Mêmes mots partout.** Thème : *Système · Clair · Sombre*, dans cet ordre. Couleur d'accent : *Système* puis les 6 accents.
 - **Un changement s'applique tout de suite**, sans bouton « Enregistrer ». Deux exceptions : ce qui doit être testé (un compte, une clé), avec un bouton « Enregistrer et tester », et l'ajout d'un widget, avec un bouton « Ajouter le widget ».
 - **La commande dépend du nombre de choix** : un sélecteur à cases pour 2 ou 3 choix, un interrupteur pour oui ou non, une ligne qui ouvre une liste pour 4 choix ou plus.
+- **Taille du sélecteur à cases** : un cadre de 40 dp de haut, des cases de 32 dp, un texte de 14. La zone à toucher de chaque case fait quand même 48 dp : elle dépasse un peu au-dessus et en dessous du cadre (§ 11).
+- **Pastilles de couleur d'accent** : serrées à gauche, une tous les 46 dp, la première alignée sur le texte de la carte.
 - **Une phrase d'explication en gris** sous chaque réglage qui n'est pas évident (« « Système » suit le mode clair ou sombre du téléphone. »).
 
 ### Réglages d'un widget
