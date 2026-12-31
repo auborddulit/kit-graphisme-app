@@ -2,7 +2,7 @@
 
 Ce guide dit à quoi ressemblent et comment se comportent toutes mes apps Android. Il vaut pour les nouvelles apps, et pour les anciennes au fur et à mesure qu'elles sont reprises (voir « Écarts à corriger » à la fin).
 
-Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, Inspector Widget (ex-The Fridge Door) et Gust Busters (ex-AF Wind Widget). Ticketoscope et Trait d'Union l'ont suivi ensuite.
+Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi, Task Norris, Sudo Sandwich, All Your Tank, Data Vador (ex-Conso 4G), Paillasson, Inspector Widget (ex-The Fridge Door) et Gust Busters (ex-AF Wind Widget). Hannibal Lecteur (ex-Ticketoscope) et Mister Trait (ex-Trait d'Union) l'ont suivi ensuite.
 
 **Pour Claude Code :** chaque dépôt d'app renvoie à ce guide dans son `CLAUDE.md`. En cas de contradiction, le cahier des charges de l'app passe avant ce guide, et ce guide passe avant les habitudes. Signale toujours une contradiction au lieu de trancher seul.
 
@@ -24,7 +24,7 @@ Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi,
 
 ### Icônes
 - Chaque app a **son icône**, sous forme d'icône adaptative Android avec un **calque monochrome** (pour les icônes à thème d'Android 13 et plus).
-- **Un seul dessin par app** : le dessin Arcticons ci-dessous sert pour l'icône de l'app, le calque monochrome et le pack Trait d'Union. L'outil `outils/icones.py` fabrique les fichiers Android ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 10) : ils ne se modifient jamais à la main.
+- **Un seul dessin par app** : le dessin Arcticons ci-dessous sert pour l'icône de l'app, le calque monochrome et le pack Mister Trait. L'outil `outils/icones.py` fabrique les fichiers Android ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 10) : ils ne se modifient jamais à la main.
 - **L'icône de l'app** : le dessin au trait encre `#14181A` de 2 dp, sur un fond éclatant propre à l'app (tableau plus bas). Pas de fond transparent, pas de deuxième couleur dans le trait.
 - **Exception** : All Your Tank garde son œil en pixels blancs sur fond noir. Dans le pack, il a un dessin au trait comme les autres.
 - **Obligatoire : une version Arcticons**, rangée dans le dépôt de l'app sous `branding/arcticons/<nom_de_l_app>.svg`. C'est le style « trait blanc fin » que suivent toutes les apps. Consignes de dessin :
@@ -39,7 +39,7 @@ Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi,
   - moins de 3 % d'écart : on n'y touche pas ;
   - exception : la croix de Data Vador, qui remplit tous ses coins, vise 32,6 au lieu de 37.
 - **Taille dans l'icône de l'app** : le dessin est agrandi 1,25 fois. Exception : Mairie Poppins, 1,40 fois, parce que ses détails paraissaient trop petits.
-- **Le pack Trait d'Union** ([dépôt](https://github.com/auborddulit/trait-d-union)) rassemble ces dessins en un pack d'icônes, à utiliser comme pack d'appoint de Paillasson à côté d'Arcticons. Il les récupère seul dans chaque dépôt, à chaque fabrication et chaque semaine. Pour une **nouvelle app**, ajouter une ligne dans son `sources.json` : le dépôt, le nom du dessin, l'identifiant de l'app et son activité de lancement.
+- **Le pack Mister Trait** ([dépôt](https://github.com/auborddulit/trait-d-union)) rassemble ces dessins en un pack d'icônes, à utiliser comme pack d'appoint de Paillasson à côté d'Arcticons. Il les récupère seul dans chaque dépôt, à chaque fabrication et chaque semaine. Pour une **nouvelle app**, ajouter une ligne dans son `sources.json` : le dépôt, le nom du dessin, l'identifiant de l'app et son activité de lancement.
 - La licence des dessins Arcticons est **CC BY-SA 4.0**, celle d'Arcticons, pour pouvoir les y proposer.
 - Quand l'icône de l'app est déjà dans ce style, le même dessin peut servir de premier plan et de calque monochrome.
 
@@ -49,7 +49,7 @@ Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi,
 |---|---|
 | The French Tchou | `#FF7AA8` |
 | Dirty Hurry | `#FFC21A` |
-| Ticketoscope | `#6FA8FF` |
+| Hannibal Lecteur | `#6FA8FF` |
 | Task Norris | `#FF6B5E` |
 | Mardi McFly | `#1FD6B5` |
 | Indiana Notes | `#D9A066` |
@@ -63,7 +63,7 @@ Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi,
 | Mairie Poppins | `#D9B8FF` |
 | Paillasson | `#FF9233` |
 | Inspector Widget | `#B4E62E` |
-| Trait d'Union | `#4FE07A` |
+| Mister Trait | `#4FE07A` |
 
 Ces couleurs ne servent qu'à l'icône : dans l'app, on garde les accents du § 3. Une nouvelle app prend une couleur qui se distingue des autres, ajoutée ici et dans `outils/icones.json`. GitHub Actions vérifie que les deux disent la même chose et que le trait se lit (au moins 4,5:1).
 
@@ -307,7 +307,7 @@ Toutes les apps utilisent **la même fabrication**, rangée dans le kit : [`.git
 - **Chaque demande de fusion** : les essais, puis un **APK d'essai** à télécharger dans l'onglet *Actions* (artefact `apk-essai`). Il est fabriqué sans la vraie clé : il ne remplace pas l'app installée.
 - **Chaque fusion dans la branche principale** : un APK signé, publié en **version numérotée `vX.Y.N`** et sous l'étiquette fixe **`latest`**. Le lien `…/releases/latest/download/NomDeLApp.apk` mène donc toujours à la dernière version.
 - **Numéro de version** : je décide `X.Y` (0.1, 0.2, 1.0…) dans le `build.gradle` de l'app (`versionName = "0.1"`). `N` est le numéro de fabrication (`GITHUB_RUN_NUMBER`), ajouté à chaque fusion. Le `versionCode` est ce même numéro, plus un décalage fixe si l'app en avait déjà un plus grand. La fabrication refuse une version qui n'a pas la forme `X.Y.N`.
-- **Nom du fichier** : le nom de l'app sans espace ni apostrophe, `NomDeLApp.apk` (`DataVador.apk`, `TraitDUnion.apk`). Chaque version a aussi `NomDeLApp.apk.sha256`, pour vérifier le fichier téléchargé.
+- **Nom du fichier** : le nom de l'app sans espace ni apostrophe, `NomDeLApp.apk` (`DataVador.apk`, `MisterTrait.apk`). Chaque version a aussi `NomDeLApp.apk.sha256`, pour vérifier le fichier téléchargé.
 - **Notes de version** : la première partie de `CHANGELOG.md`, puis la liste des changements depuis la version précédente. `CHANGELOG.md` est en français et en anglais (`## version — date`, puis `### Français` et `### English`) et sert aussi d'écran « Quoi de neuf ».
 - **Signature** : la clé et ses mots de passe vivent dans les Secrets GitHub, jamais dans le dépôt. Chaque app garde les noms de secrets qu'elle a déjà ; son workflow les passe à la fabrication commune. Sans clé, rien n'est publié. Un APK qui ne serait pas signé avec cette clé n'est pas publié non plus.
 - **Dans le code de l'app** : la version, la signature, la copie du journal et le contrôle des traductions viennent d'un seul fichier du kit, [`gradle/commun/app.gradle`](gradle/commun/app.gradle) ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 4). Une app ne les réécrit pas.
@@ -362,11 +362,11 @@ Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il re
 | **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. Connexion Nextcloud : remplacer son assistant d'ajout de compte et son champ de saisie par ceux du kit, et son mécanisme de connexion par `kit-nextcloud`, en gardant plusieurs comptes (§ 10). Son réglage réseau, qui refuse les certificats installés à la main, est à retirer. |
 | **All Your Tank** | Mettre à jour les outils de fabrication avant tout. « Téléphone » devient « Système », « Neutre » disparaît, accents du kit. Passer en français et anglais. L'identifiant `fr.allyourtank.app` reste. En haut de l'accueil, l'icône et le nom de l'app à la place de « Brasserie ». |
 | **Data Vador** (ex-Conso 4G) | Brancher `kit-base`. Widget : couleurs du kit, une couleur par ligne (Système, accent ou Perso), plus de couleurs des opérateurs, fond à 3 choix. Réglage du widget au modèle commun. App : accueil avec les deux lignes, l'icône, ⟳ et ⚙ ; réglages séparés (Lignes avec le nom affiché, Alertes, Actualisation, Apparence, Diagnostic, À propos). Tutoiement, français et anglais, textes hors des fichiers d'écran. Maquettes : dans le dépôt de Data Vador (`docs/maquettes/`). |
-| **Paillasson** | Fait : kit, signature « Entre, c'est ouvert. » et Arcticons. Nouveau : le pack d'appoint (Trait d'Union). |
+| **Paillasson** | Fait : kit, signature « Entre, c'est ouvert. » et Arcticons. Nouveau : le pack d'appoint (Mister Trait). |
 | **Inspector Widget** (ex-The Fridge Door) | Réglages du widget : enregistrement immédiat et modèle commun (aujourd'hui « Annuler / Enregistrer »). |
 | **Gust Busters** (ex-AF Wind Widget) | Fork en anglais seulement : ajouter le français. **Sortir la clé de signature du dépôt public** et la mettre dans les Secrets GitHub. Priorité basse pour le reste. |
-| **Ticketoscope** | Kit appliqué (demande de fusion n° 1 de son dépôt). Signature : « Ce que ta carte sait. » |
-| **Trait d'Union** | Nouvelle app, faite avec le kit dès le départ. Signature : « Toutes tes apps, d'un seul trait. » |
+| **Hannibal Lecteur** (ex-Ticketoscope) | Kit appliqué (demande de fusion n° 1 de son dépôt). Signature : « Le silence des portillons. » |
+| **Mister Trait** (ex-Trait d'Union) | Nouvelle app, faite avec le kit dès le départ. Signature : « J'ai pitié des icônes en couleur. » |
 | **Indiana Notes** | Connexion Nextcloud : remplacer son écran, son champ de saisie et son mécanisme de connexion par ceux du kit (§ 10). L'utilisateur reste connecté ; seule nouveauté pour lui, les certificats installés à la main sont acceptés. |
 | **Harry Popote** | Connexion Nextcloud : remplacer ses écrans de départ et d'attente du navigateur par ceux du kit, et son mécanisme de connexion par `kit-nextcloud` ; l'écran de connexion à la main et les adresses en `http://` disparaissent (§ 10). Son réglage réseau est à retirer. |
 | **Magnum P.A.** | Connexion Nextcloud : partir directement des écrans du kit et de `kit-nextcloud` (§ 10). |

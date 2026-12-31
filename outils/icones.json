@@ -4,7 +4,7 @@
   "apps": {
     "the_french_tchou": {"nom": "The French Tchou", "fond": "#FF7AA8"},
     "dirty_hurry": {"nom": "Dirty Hurry", "fond": "#FFC21A"},
-    "ticketoscope": {"nom": "Ticketoscope", "fond": "#6FA8FF"},
+    "hannibal_lecteur": {"nom": "Hannibal Lecteur", "fond": "#6FA8FF"},
     "task_norris": {"nom": "Task Norris", "fond": "#FF6B5E"},
     "mardi_mcfly": {"nom": "Mardi McFly", "fond": "#1FD6B5"},
     "indiana_notes": {"nom": "Indiana Notes", "fond": "#D9A066"},
@@ -18,6 +18,6 @@
     "mairie_poppins": {"nom": "Mairie Poppins", "fond": "#D9B8FF", "agrandissement": 1.4},
     "paillasson": {"nom": "Paillasson", "fond": "#FF9233"},
     "inspector_widget": {"nom": "Inspector Widget", "fond": "#B4E62E"},
-    "trait_d_union": {"nom": "Trait d'Union", "fond": "#4FE07A"}
+    "mister_trait": {"nom": "Mister Trait", "fond": "#4FE07A"}
   }
 }

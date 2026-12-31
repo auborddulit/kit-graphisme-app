@@ -9,7 +9,7 @@
 - [ ] **Clé de signature** : le propriétaire en crée une, propre à cette app, et en garde une copie. Deux secrets dans GitHub (*Settings → Secrets and variables → Actions*) : `KEYSTORE_BASE64` et `KEYSTORE_PASSWORD`. Sans eux, rien n'est publié.
 - [ ] **Empreinte de la clé** : après la première publication, la noter dans `fabrication.yml`.
 - [ ] **Couleur de l'icône** (@@FOND@@) : fusionner son ajout dans le kit.
-- [ ] **Pack Trait d'Union** : ajouter l'app dans son `sources.json`, une fois le vrai dessin fait.
+- [ ] **Pack Mister Trait** : ajouter l'app dans son `sources.json`, une fois le vrai dessin fait.
 - [ ] Première fonction : à décider.
 
 ## Décisions
