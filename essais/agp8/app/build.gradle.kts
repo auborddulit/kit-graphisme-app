@@ -19,5 +19,5 @@ android {
 }
 
 dependencies {
-    implementation(project(":kit-base"))
+    implementation(project(":kit-code"))
 }

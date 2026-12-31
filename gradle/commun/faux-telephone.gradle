@@ -1,0 +1,31 @@
+// Les essais d'écran sur un faux téléphone (Robolectric), pour le kit et pour les apps qui en ont :
+//
+//     apply(from = rootProject.file("kit-graphisme-app/gradle/commun/faux-telephone.gradle"))
+//     dependencies { testImplementation("org.robolectric:robolectric:4.14.1") }
+//
+// Le faux Android est téléchargé par Gradle, qui réessaie et garde une copie : le téléchargement fait par
+// Robolectric échouait souvent. Les deux versions ci-dessous (Android 15 et 12) sont liées à celle de
+// Robolectric : les changer ensemble. Dans src/test/resources/robolectric.properties : sdk=35.
+
+// Une configuration par version : dans une seule, Gradle ne garderait que la plus récente.
+configurations {
+    fauxAndroid15 { transitive = false }
+    fauxAndroid12 { transitive = false }
+}
+dependencies {
+    fauxAndroid15 'org.robolectric:android-all-instrumented:15-robolectric-12650502-i7'
+    fauxAndroid12 'org.robolectric:android-all-instrumented:12-robolectric-7732740-i7'
+}
+
+def dossier = layout.buildDirectory.dir('faux-telephone')
+tasks.register('preparerFauxTelephone', Sync) {
+    from configurations.fauxAndroid15, configurations.fauxAndroid12
+    into dossier
+}
+
+android.testOptions.unitTests.includeAndroidResources = true
+tasks.withType(Test).configureEach {
+    dependsOn 'preparerFauxTelephone'
+    systemProperty 'robolectric.offline', 'true'
+    systemProperty 'robolectric.dependency.dir', dossier.get().asFile.path
+}

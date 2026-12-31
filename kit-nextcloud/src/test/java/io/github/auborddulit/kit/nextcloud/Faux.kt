@@ -1,12 +1,14 @@
 package io.github.auborddulit.kit.nextcloud
 
+import io.github.auborddulit.kit.code.Chiffre
+import io.github.auborddulit.kit.code.Rangement
 import java.io.IOException
 
 /** Un chiffrement d'essai : le texte à l'envers avec une marque devant. Le vrai (Android Keystore) n'existe que sur un téléphone. */
 class ChiffreDEssai : Chiffre {
     var enPanne = false
-    override fun chiffrer(clair: String): String? = if (enPanne) null else "chiffré:" + clair.reversed()
-    override fun dechiffrer(chiffre: String): String? =
+    override fun chiffrer(clair: String, nom: String): String? = if (enPanne) null else "chiffré:" + clair.reversed()
+    override fun dechiffrer(chiffre: String, nom: String): String? =
         if (enPanne || !chiffre.startsWith("chiffré:")) null else chiffre.removePrefix("chiffré:").reversed()
 }
 

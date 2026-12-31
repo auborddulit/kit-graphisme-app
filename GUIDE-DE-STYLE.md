@@ -296,6 +296,8 @@ Discrètes et courtes. Elles accompagnent, elles n'apportent jamais une informat
 - **Nouvelle app** : Kotlin, Jetpack Compose, Material 3, avec le kit `kit-graphisme-app` pour le thème et les composants.
 - **Identifiant** : `io.github.auborddulit.<nom>` pour toute nouvelle app. Les apps existantes gardent le leur, car le changer oblige à réinstaller l'app et fait perdre ses données.
 - **Licence** : GPL-3.0 ou ultérieure. AGPL-3.0 ou ultérieure si l'app dépend d'un serveur à moi. Un fork garde la licence et le copyright d'origine. Le kit graphisme, lui, est sous MIT pour pouvoir aller dans toutes les apps.
+- **Code commun** : les dates (« hier à 18 h 40 »), la recherche sans accents, les secrets chiffrés, les notifications et les règles de sauvegarde viennent du kit ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 12). Une app ne les réécrit pas.
+- **Sauvegardes d'Android** : un secret n'y va jamais. Une app qui retrouve ses données sur un serveur n'y met rien (`@xml/kit_sauvegarde_aucune`).
 - **Prête pour F-Droid** : pas de bloc de dépendances chiffré par Google (`dependenciesInfo` désactivé), uniquement des bibliothèques libres.
 
 ### Fabrication et publication des APK
