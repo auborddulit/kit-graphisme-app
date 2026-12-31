@@ -14,4 +14,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "kit-graphisme-app"
-include(":kit-base", ":kit-compose", ":kit-nextcloud")
+include(":kit-base", ":kit-code", ":kit-compose", ":kit-nextcloud")

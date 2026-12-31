@@ -87,4 +87,16 @@
         <item quantity="one">Warning: %1$d change has not been sent yet and will be lost.</item>
         <item quantity="other">Warning: %1$d changes have not been sent yet and will be lost.</item>
     </plurals>
+
+    <!-- Dates, written by kit-code (Dates.kt). -->
+    <string name="kit_aujourdhui">today</string>
+    <string name="kit_hier">yesterday</string>
+    <string name="kit_demain">tomorrow</string>
+    <string name="kit_quand_aujourdhui">today at %1$s</string>
+    <string name="kit_quand_hier">yesterday at %1$s</string>
+    <string name="kit_quand_demain">tomorrow at %1$s</string>
+    <string name="kit_quand_jour">%1$s at %2$s</string>
+    <string name="kit_a_l_instant">just now</string>
+    <string name="kit_il_y_a_min">%1$d min ago</string>
+    <string name="kit_il_y_a_h">%1$d h ago</string>
 </resources>

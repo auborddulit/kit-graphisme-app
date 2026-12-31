@@ -19,6 +19,8 @@ git add .gitmodules kit-graphisme-app
 ```kotlin
 include(":kit-base")
 project(":kit-base").projectDir = file("kit-graphisme-app/kit-base")
+include(":kit-code")
+project(":kit-code").projectDir = file("kit-graphisme-app/kit-code")
 // Seulement pour une app en Jetpack Compose :
 include(":kit-compose")
 project(":kit-compose").projectDir = file("kit-graphisme-app/kit-compose")
@@ -33,10 +35,10 @@ Le kit utilise les plugins déjà déclarés par l'app (`com.android.application
 
 ```kotlin
 dependencies {
-    implementation(project(":kit-compose"))   // app en Compose (apporte aussi kit-base)
+    implementation(project(":kit-compose"))   // app en Compose (apporte aussi kit-base et kit-code)
     // implementation(project(":kit-nextcloud")) // en plus, pour une app connectée à un Nextcloud
     // ou, pour une app sans Compose :
-    // implementation(project(":kit-base"))
+    // implementation(project(":kit-code"))   // dates, recherche, secrets… (apporte aussi kit-base)
 }
 ```
 
@@ -275,3 +277,51 @@ portee.launch {
 **Filtres** — `RangeeFiltres(listOf(Filtre(cle, nom, accent), …), choisi, onChoix)`, sans marge autour : la rangée va d'un bord à l'autre de l'écran. Un filtre peut avoir un appui long (`libelleAppuiLong`, `onAppuiLong`), par exemple pour modifier une catégorie.
 
 **Écran vide** — `EcranVide(icone, titre, texte = …)`, avec `action` et `onAction` si l'écran n'a pas de bouton flottant.
+
+## 12. Le code commun (`kit-code`)
+
+Sans écran et sans Internet : pour toutes les apps, avec ou sans Compose. À reprendre au lieu de réécrire.
+
+**Dates** (Android 8 et plus) — dans la langue des textes de l'app :
+
+| Appel | Donne |
+|---|---|
+| `Dates.jour(contexte, jour)` | « aujourd'hui », « hier », « demain », « jeudi », « 4 janv. » |
+| `Dates.jour(…, nomDuJour = false, majuscule = true)` | « 4 janv. » même dans la semaine ; « Demain » en tête de liste |
+| `Dates.jourCourt(…)`, `Dates.jourLong(…)` | « 15 janv. », « vendredi 15 janvier » (avec l'année si elle est différente) |
+| `Dates.heure(contexte, heure)` | « 18 h 40 » en français, l'heure du téléphone en anglais |
+| `Dates.quand(contexte, millisecondes)` | « hier à 18 h 40 », « le 23 déc. à 9 h » |
+| `Dates.ilYA(contexte, millisecondes)` | « à l'instant », « il y a 5 min », « il y a 2 h », puis comme `quand` |
+
+Pour une phrase propre à l'app (« Modifiée hier à… »), partir de `Dates.proximite(jour)`.
+
+**Recherche** — `Recherche.mots(saisie)` puis `Recherche.correspond(mots, titre, lieu)` : sans majuscules ni accents, tous les mots, dans n'importe quel ordre. `Recherche.passages(texte, mots)` donne ce qu'il faut surligner.
+
+**Secrets** — une clé d'accès, un jeton, un mot de passe : `Secrets(contexte).ecrire(nom, secret)`, `lire(nom)`, `effacer(nom)`. Rien n'est écrit en clair, et la clé de chiffrement ne sort pas du téléphone. `illisible(nom)` dit qu'il faut redemander le secret (après une restauration, par exemple). Un compte Nextcloud passe par `Coffre` (§ 9). Une app qui a déjà des secrets sous un autre format les relit une fois avec son ancien code, puis les range ici : **l'utilisateur ne doit pas avoir à les retaper**.
+
+**Notifications** — l'app déclare la permission `POST_NOTIFICATIONS` et écrit sa notification. Le kit fait le reste :
+
+```kotlin
+Notifications.canal(contexte, "rappels", nom, description)   // avant chaque notification
+if (Notifications.autorisees(contexte, "rappels")) …         // autorisation, app et canal
+
+// Dans un écran Compose, quand l'utilisateur active « Me prévenir » :
+val demander = rememberDemandeNotifications { oui -> reglages.prevenir = oui }
+```
+
+La demande gère la question d'Android, un refus, et un refus définitif (elle ouvre alors les réglages du téléphone).
+
+**Sauvegardes d'Android** — pour une app qui ne doit rien laisser sortir du téléphone (un compte, des secrets, des données relues sur un serveur), dans `AndroidManifest.xml` :
+
+```xml
+<application
+    android:allowBackup="false"
+    android:dataExtractionRules="@xml/kit_sauvegarde_aucune"
+    android:fullBackupContent="false">
+```
+
+`allowBackup="false"` seul ne suffit pas : depuis Android 12, il n'empêche plus la copie vers un nouveau téléphone. Une app qui a des réglages à garder écrit ses propres règles, et en exclut ses secrets.
+
+**Essais sur un faux téléphone** (Robolectric) — `apply(from = rootProject.file("kit-graphisme-app/gradle/commun/faux-telephone.gradle"))` rend leur téléchargement fiable.
+
+**Une app qui branchait le kit avant `kit-code`** ajoute les deux lignes de `settings.gradle.kts` (§ 2). `Chiffre`, `ChiffreAndroid`, `Rangement` et `RangementPrefs` sont passés de `kit.nextcloud` à `kit.code` : seules les importations changent.

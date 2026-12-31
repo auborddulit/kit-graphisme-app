@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
 import io.github.auborddulit.kit.Accent
 import io.github.auborddulit.kit.ActionPanneau
+import io.github.auborddulit.kit.Aide
 import io.github.auborddulit.kit.Bibliotheque
 import io.github.auborddulit.kit.BoiteConfirmation
 import io.github.auborddulit.kit.BoiteDeconnexion
@@ -54,7 +55,9 @@ import io.github.auborddulit.kit.RangeeFiltres
 import io.github.auborddulit.kit.SectionApparence
 import io.github.auborddulit.kit.SectionCompte
 import io.github.auborddulit.kit.SectionLangue
+import io.github.auborddulit.kit.code.Dates
 import io.github.auborddulit.kit.montrer
+import io.github.auborddulit.kit.rememberDemandeNotifications
 import io.github.auborddulit.kit.nextcloud.Adresse
 import io.github.auborddulit.kit.nextcloud.Coffre
 import io.github.auborddulit.kit.nextcloud.EchecConnexion
@@ -154,6 +157,8 @@ class MainActivity : ComponentActivity() {
                                 onRetour = { adresse = "" }, onQuoiDeNeuf = { adresse = "nouveautes" },
                             )
                         }
+                        BoutonTexte("Me prévenir", rememberDemandeNotifications { interrupteur = it })
+                        Aide(Dates.ilYA(applicationContext, System.currentTimeMillis()))
                         SectionLangue()
                         SectionApparence(mode, { mode = it }, accent, { accent = it })
                     }

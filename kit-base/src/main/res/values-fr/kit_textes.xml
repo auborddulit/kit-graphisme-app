@@ -85,4 +85,16 @@
         <item quantity="one">Attention\u00A0: %1$d changement n\'a pas encore été envoyé et sera perdu.</item>
         <item quantity="other">Attention\u00A0: %1$d changements n\'ont pas encore été envoyés et seront perdus.</item>
     </plurals>
+
+    <!-- Dates, écrites par kit-code (Dates.kt). -->
+    <string name="kit_aujourdhui">aujourd\'hui</string>
+    <string name="kit_hier">hier</string>
+    <string name="kit_demain">demain</string>
+    <string name="kit_quand_aujourdhui">aujourd\'hui à %1$s</string>
+    <string name="kit_quand_hier">hier à %1$s</string>
+    <string name="kit_quand_demain">demain à %1$s</string>
+    <string name="kit_quand_jour">le %1$s à %2$s</string>
+    <string name="kit_a_l_instant">à l\'instant</string>
+    <string name="kit_il_y_a_min">il y a %1$d\u00A0min</string>
+    <string name="kit_il_y_a_h">il y a %1$d\u00A0h</string>
 </resources>

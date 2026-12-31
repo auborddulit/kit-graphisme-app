@@ -1,92 +1,12 @@
 package io.github.auborddulit.kit.nextcloud
 
 import android.content.Context
-import android.content.SharedPreferences
-import android.security.keystore.KeyGenParameterSpec
-import android.security.keystore.KeyProperties
-import android.util.Base64
-import java.security.KeyStore
-import javax.crypto.Cipher
-import javax.crypto.KeyGenerator
-import javax.crypto.SecretKey
-import javax.crypto.spec.GCMParameterSpec
+import io.github.auborddulit.kit.code.Chiffre
+import io.github.auborddulit.kit.code.ChiffreAndroid
+import io.github.auborddulit.kit.code.Rangement
+import io.github.auborddulit.kit.code.RangementPrefs
 import org.json.JSONArray
 import org.json.JSONObject
-
-/** Ce qui chiffre et déchiffre. Séparé du [Coffre] pour pouvoir l'essayer sans téléphone. */
-interface Chiffre {
-    /** Rend le texte chiffré, ou null si le téléphone ne peut pas chiffrer. */
-    fun chiffrer(clair: String): String?
-
-    /** Rend le texte d'origine, ou null s'il est illisible (clé perdue, texte abîmé). */
-    fun dechiffrer(chiffre: String): String?
-}
-
-/**
- * Chiffrement AES-GCM avec une clé gardée par Android (« Android Keystore ») : la clé ne sort
- * jamais du téléphone et l'app elle-même ne peut pas la lire, seulement s'en servir.
- * [alias] : le nom de la clé dans le téléphone.
- */
-class ChiffreAndroid(private val alias: String) : Chiffre {
-
-    private fun cle(): SecretKey {
-        val magasin = KeyStore.getInstance(MAGASIN).apply { load(null) }
-        (magasin.getKey(alias, null) as? SecretKey)?.let { return it }
-        val generateur = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, MAGASIN)
-        generateur.init(
-            KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .setKeySize(256)
-                .build(),
-        )
-        return generateur.generateKey()
-    }
-
-    @Synchronized
-    override fun chiffrer(clair: String): String? = try {
-        val chiffreur = Cipher.getInstance(TRANSFORMATION)
-        chiffreur.init(Cipher.ENCRYPT_MODE, cle())
-        val vecteur = chiffreur.iv
-        val donnees = chiffreur.doFinal(clair.toByteArray(Charsets.UTF_8))
-        // Le vecteur d'initialisation (pas secret) est rangé devant le texte chiffré.
-        Base64.encodeToString(byteArrayOf(vecteur.size.toByte()) + vecteur + donnees, Base64.NO_WRAP)
-    } catch (e: Exception) {
-        null
-    }
-
-    @Synchronized
-    override fun dechiffrer(chiffre: String): String? = try {
-        val tout = Base64.decode(chiffre, Base64.NO_WRAP)
-        val taille = tout[0].toInt()
-        val chiffreur = Cipher.getInstance(TRANSFORMATION)
-        chiffreur.init(Cipher.DECRYPT_MODE, cle(), GCMParameterSpec(128, tout, 1, taille))
-        String(chiffreur.doFinal(tout, 1 + taille, tout.size - 1 - taille), Charsets.UTF_8)
-    } catch (e: Exception) {
-        null
-    }
-
-    private companion object {
-        const val MAGASIN = "AndroidKeyStore"
-        const val TRANSFORMATION = "AES/GCM/NoPadding"
-    }
-}
-
-/** Là où le coffre écrit ses textes chiffrés. Séparé pour pouvoir l'essayer sans téléphone. */
-interface Rangement {
-    fun lire(cle: String): String?
-
-    /** Écrit [valeur], ou efface [cle] si [valeur] est null. */
-    fun ecrire(cle: String, valeur: String?)
-}
-
-/** Le rangement d'un téléphone : un fichier de préférences privé à l'app. */
-class RangementPrefs(private val prefs: SharedPreferences) : Rangement {
-    override fun lire(cle: String): String? = prefs.getString(cle, null)
-    override fun ecrire(cle: String, valeur: String?) {
-        if (valeur == null) prefs.edit().remove(cle).apply() else prefs.edit().putString(cle, valeur).apply()
-    }
-}
 
 /**
  * Ce qui doit rester secret : les comptes (adresse du serveur, nom d'utilisateur, mot de passe

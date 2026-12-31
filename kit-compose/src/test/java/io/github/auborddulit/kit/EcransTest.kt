@@ -1,9 +1,12 @@
 package io.github.auborddulit.kit
 
+import android.Manifest
 import android.app.Application
+import android.app.NotificationManager
 import android.content.ComponentName
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.provider.Settings
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
@@ -259,6 +262,28 @@ class EcransTest {
         LangueAppli.garder(app, Langue.ANGLAIS)
         assertEquals(Langue.ANGLAIS, LangueAppli.actuelle(app))
         assertEquals("Settings", LangueAppli.habiller(app).getString(io.github.auborddulit.kit.base.R.string.kit_reglages))
+    }
+
+    // ----- Autorisation des notifications
+
+    @Test fun `des notifications deja autorisees repondent tout de suite`() {
+        shadowOf(ApplicationProvider.getApplicationContext<Application>()).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        val reponses = ArrayList<Boolean>()
+        afficher { BoutonTexte("Me prévenir", rememberDemandeNotifications { reponses += it }) }
+        regle.onNodeWithText("Me prévenir").performClick()
+        regle.waitForIdle()
+        assertEquals(listOf(true), reponses)
+    }
+
+    @Test @Config(sdk = [31]) fun `coupees dans le telephone, la page des reglages s'ouvre`() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        shadowOf(app.getSystemService(NotificationManager::class.java)).setNotificationsEnabled(false)
+        val reponses = ArrayList<Boolean>()
+        afficher { BoutonTexte("Me prévenir", rememberDemandeNotifications { reponses += it }) }
+        regle.onNodeWithText("Me prévenir").performClick()
+        regle.waitForIdle()
+        assertEquals(listOf(false), reponses)
+        assertEquals(Settings.ACTION_APP_NOTIFICATION_SETTINGS, shadowOf(app).nextStartedActivity.action)
     }
 
     @Test fun `ecran vide avec une action`() {

@@ -18,3 +18,5 @@ rootProject.name = "essai-agp8"
 include(":app")
 include(":kit-base")
 project(":kit-base").projectDir = file("../../kit-base")
+include(":kit-code")
+project(":kit-code").projectDir = file("../../kit-code")
