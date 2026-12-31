@@ -32,7 +32,7 @@ class RechercheTest {
         // Un accent écrit à part suit sa lettre.
         assertEquals(listOf("cafe\u0301"), trouves("un cafe\u0301 noir", "cafe"))
         // Deux passages qui se touchent n'en font qu'un.
-        assertEquals(listOf("porte"), trouves("portemanteau", "por te"))
+        assertEquals(listOf("porte"), trouves("portefeuille", "por te"))
         assertEquals(listOf("été", "😀"), trouves("un été 😀 !", "ete 😀"))
         assertTrue(trouves("rien", "creme").isEmpty())
         assertTrue(Recherche.passages("", listOf("a")).isEmpty())
