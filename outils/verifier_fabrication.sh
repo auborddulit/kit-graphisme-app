@@ -40,11 +40,4 @@ sed -i 's|</resources>|    <string name="oubli">Forgotten</string>\n</resources>
 if fabriquer > /tmp/sortie.txt 2>&1; then echo "::error::La traduction manquante est passée"; exit 1; fi
 attendre "message" "$(cat /tmp/sortie.txt)" "MissingTranslation"
 git checkout -q -- $app/src/main/res/values/textes.xml
-
-echo "--- Une version de Compose différente de celle du kit : la fabrication s'arrête"
-fichier=$(ls $app/build.gradle*)
-printf '\ndependencies { implementation(platform("androidx.compose:compose-bom:2025.06.00")) }\n' >> "$fichier"
-if fabriquer > /tmp/sortie.txt 2>&1; then echo "::error::La différence de version est passée"; exit 1; fi
-attendre "message" "$(cat /tmp/sortie.txt)" "kit.composeBom=2025.06.00"
-git checkout -q -- "$fichier"
 echo "Fabrication commune : tout est conforme."

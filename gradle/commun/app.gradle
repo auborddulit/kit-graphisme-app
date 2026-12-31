@@ -104,7 +104,7 @@ abstract class VerifierCompose extends DefaultTask {
             c.dependencies.each { if (it instanceof org.gradle.api.artifacts.result.ResolvedDependencyResult) aVoir.add(it.selected) }
         }
         if (kit && bom != null && bom != bomDuKit.get()) {
-            throw new GradleException("L'app utilise Compose ${bom} et le kit ${bomDuKit.get()}. Écris kit.composeBom=${bom} dans gradle.properties (BRANCHER-LE-KIT.md, § 2).")
+            throw new GradleException("L'app utilise Compose ${bom} et le kit ${bomDuKit.get()}. Écris kit.composeBom=${bom} dans gradle.properties (BRANCHER-LE-KIT.md, § 3).")
         }
     }
 }
