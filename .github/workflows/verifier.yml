@@ -40,6 +40,9 @@ jobs:
       - name: Contrôler les textes et les ressources
         run: ./gradlew --no-daemon :kit-base:lintRelease :kit-compose:lintRelease :kit-nextcloud:lintRelease
 
+      - name: Essais automatiques des écrans communs (faux téléphone)
+        run: ./gradlew --no-daemon :kit-compose:testDebugUnitTest
+
       - name: Essais automatiques de la connexion Nextcloud (faux serveur, rien ne sort sur Internet)
         run: ./gradlew --no-daemon :kit-nextcloud:testDebugUnitTest
 

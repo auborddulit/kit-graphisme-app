@@ -28,6 +28,14 @@ object KitIcones {
             cercle(7.5f, 11f, 1f), cercle(10f, 7f, 1f), cercle(14.5f, 7f, 1f))
     }
     val Crayon: ImageVector by lazy { icone("Crayon", "M4 20h4L19 9l-4-4L4 16z") }
+    val Bas: ImageVector by lazy { icone("Bas", "M6 9l6 6 6-6") }
+    val Haut: ImageVector by lazy { icone("Haut", "M6 15l6-6 6 6") }
+    val Etiquette: ImageVector by lazy { icone("Etiquette", "M3.5 12.5V4.5h8l9 9-8 8z", cercle(7.8f, 8.8f, 1.2f)) }
+    val Etoile: ImageVector by lazy {
+        icone("Etoile", "M12 4l2.4 5 5.4.7-4 3.8 1 5.5-4.8-2.7-4.8 2.7 1-5.5-4-3.8 5.4-.7z")
+    }
+    val Partager: ImageVector by lazy { icone("Partager", "M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13") }
+    val Supprimer: ImageVector by lazy { icone("Supprimer", "M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9L17.5 7M10 11v5M14 11v5") }
     val PlusDOptions: ImageVector by lazy {
         // Trois points pleins (menu ⋮).
         ImageVector.Builder("PlusDOptions", 24.dp, 24.dp, 24f, 24f).apply {

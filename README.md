@@ -7,9 +7,9 @@ Le look commun de mes apps Android : couleurs, police, composants, écrans de r�
 ## Ce qu'il contient
 
 - [`GUIDE-DE-STYLE.md`](GUIDE-DE-STYLE.md) : les règles de style communes (l'esprit, l'identité, les couleurs, les écrans, les menus, les textes, la façon de travailler), et la liste de ce qui reste à corriger dans chaque app.
-- [`maquettes/`](maquettes) : les écrans types validés (accueil, réglages, À propos, réglage d'un widget) deux exemples de catégories en couleur (tuiles teintées, pastilles) et les écrans de la connexion à un Nextcloud, en clair et en sombre. Les fichiers `-planche.png` montrent les deux côte à côte.
+- [`maquettes/`](maquettes) : les écrans types validés (accueil, réglages, À propos, réglage d'un widget) deux exemples de catégories en couleur (tuiles teintées, pastilles) les écrans de la connexion à un Nextcloud et les écrans communs (À propos, Quoi de neuf, bandeau, panneau, écran vide, filtres), en clair et en sombre. Les fichiers `-planche.png` montrent les deux côte à côte.
 - [`kit-base/`](kit-base) : couleurs, police Outfit et textes communs (français et anglais), pour toutes les apps et leurs widgets.
-- [`kit-compose/`](kit-compose) : le thème et les composants Jetpack Compose (en-têtes, cartes, boutons, réglages…).
+- [`kit-compose/`](kit-compose) : le thème et les composants Jetpack Compose (en-têtes, cartes, boutons, réglages, À propos, Quoi de neuf, langue, bandeau, panneau, filtres…).
 - [`kit-nextcloud/`](kit-nextcloud) : la connexion à un serveur Nextcloud, pour les apps qui en ont besoin. C'est la seule brique qui a accès à Internet.
 - [`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md) : comment brancher le kit dans une app (sous-module Git).
 
