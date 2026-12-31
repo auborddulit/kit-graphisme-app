@@ -33,8 +33,17 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Un filtre d'une [RangeeFiltres]. [accent] : la couleur de sa catégorie, s'il en a une. */
-class Filtre<T>(val valeur: T, val nom: String, val accent: Accent? = null)
+/**
+ * Un filtre d'une [RangeeFiltres]. [accent] : la couleur de sa catégorie, s'il en a une.
+ * [onAppuiLong] : par exemple pour modifier la catégorie ; [libelleAppuiLong] le dit au lecteur d'écran.
+ */
+class Filtre<T>(
+    val valeur: T,
+    val nom: String,
+    val accent: Accent? = null,
+    val libelleAppuiLong: String? = null,
+    val onAppuiLong: (() -> Unit)? = null,
+)
 
 /**
  * Une rangée de filtres en pastilles, qui défile de côté : « Toutes », « Favoris », puis les catégories.
@@ -42,7 +51,6 @@ class Filtre<T>(val valeur: T, val nom: String, val accent: Accent? = null)
  * si elle n'en a pas ; les autres sont grises, avec un point de la couleur de leur catégorie (guide, § 5).
  *
  * La rangée va d'un bord à l'autre de l'écran : [marge] est l'espace avant la première pastille.
- * [onAppuiLong] : par exemple pour modifier la catégorie, avec [libelleAppuiLong] pour le lecteur d'écran.
  */
 @Composable
 fun <T> RangeeFiltres(
@@ -51,8 +59,6 @@ fun <T> RangeeFiltres(
     onChoix: (T) -> Unit,
     modifier: Modifier = Modifier,
     marge: Dp = 16.dp,
-    libelleAppuiLong: String? = null,
-    onAppuiLong: ((T) -> Unit)? = null,
 ) {
     Row(
         modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = marge).selectableGroup(),
@@ -61,7 +67,7 @@ fun <T> RangeeFiltres(
         filtres.forEach { f ->
             PastilleFiltre(
                 f.nom, f.valeur == choisi, { onChoix(f.valeur) }, accent = f.accent,
-                libelleAppuiLong = libelleAppuiLong, onAppuiLong = onAppuiLong?.let { { it(f.valeur) } },
+                libelleAppuiLong = f.libelleAppuiLong, onAppuiLong = f.onAppuiLong,
             )
         }
     }

@@ -10,8 +10,13 @@ import android.os.LocaleList
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import io.github.auborddulit.kit.base.R
 import java.util.Locale
@@ -82,7 +87,18 @@ object LangueAppli {
 @Composable
 fun SectionLangue(modifier: Modifier = Modifier) {
     val contexte = LocalContext.current
-    SectionLangue(LangueAppli.actuelle(contexte), { langue -> contexte.activite()?.let { LangueAppli.choisir(it, langue) } }, modifier)
+    // Relue quand l'app revient au premier plan : elle a pu changer dans les réglages d'Android.
+    val devant = LocalWindowInfo.current.isWindowFocused
+    var choisie by remember(contexte, devant) { mutableStateOf(LangueAppli.actuelle(contexte)) }
+    SectionLangue(
+        choisie,
+        { langue ->
+            // Cochée tout de suite : l'écran ne se redessine pas si le téléphone est déjà dans cette langue.
+            choisie = langue
+            contexte.activite()?.let { LangueAppli.choisir(it, langue) }
+        },
+        modifier,
+    )
 }
 
 /** La même section, pour une app qui garde la langue à sa façon (AppCompat, par exemple). */

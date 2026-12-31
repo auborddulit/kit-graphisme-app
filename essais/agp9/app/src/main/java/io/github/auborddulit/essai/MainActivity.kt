@@ -133,8 +133,7 @@ class MainActivity : ComponentActivity() {
                             BoiteConfirmation("Supprimer cet essai ?", "Il sera effacé du téléphone.", "Supprimer", {}, {}, efface = true)
                         }
                         RangeeFiltres(
-                            listOf(Filtre("toutes", "Toutes"), Filtre("jardin", "Jardin", Accent.SAPIN)), filtre, { filtre = it },
-                            onAppuiLong = { adresse = "panneau" }, libelleAppuiLong = "Modifier",
+                            listOf(Filtre("toutes", "Toutes"), Filtre("jardin", "Jardin", Accent.SAPIN, "Modifier") { adresse = "panneau" }), filtre, { filtre = it },
                         )
                         EcranVide(rememberVectorPainter(KitIcones.Crayon), "Aucun essai", texte = "Tes essais s'afficheront ici.", action = "Ajouter")
                         if (adresse == "panneau") {
