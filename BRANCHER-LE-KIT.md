@@ -363,6 +363,6 @@ Dans un dépôt Git, la commande branche aussi le kit (sous-module). Première d
 python3 outils/nouvelle_app.py inscrire --nom "Indiana Notes" --fond "#D9A066"
 ```
 
-**5. Suivre `SUIVI.md`** : le vrai dessin de l'icône (§ 10, et `outils/icones.py entete` pour `ic_trait.xml`), la clé de signature que le propriétaire crée et range lui-même dans les Secrets, le pack Trait d'Union.
+**5. Suivre `SUIVI.md`** : le vrai dessin de l'icône (§ 10, et `outils/icones.py entete` pour `ic_trait.xml`), la clé de signature que le propriétaire crée et range lui-même dans les Secrets, le pack Mister Trait.
 
 L'app de départ n'a **pas accès à Internet**. Pour lui en donner un : la permission dans le manifeste, chaque connexion dans `FICHE` (`Ecrans.kt`) et dans le README. Un essai échoue si « À propos » ne dit pas vrai. Pour une app connectée à un Nextcloud : § 9.
