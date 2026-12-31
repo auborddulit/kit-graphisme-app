@@ -55,6 +55,8 @@
     <string name="kit_licence">License</string>
     <string name="kit_code_source">Source code</string>
     <string name="kit_auteur">Author</string>
+    <string name="kit_confidentialite">Privacy policy</string>
+    <string name="kit_signaler">Report a problem</string>
     <string name="kit_bibliotheques">Libraries</string>
     <string name="kit_outfit">Outfit (font)</string>
     <string name="kit_merci">Thanks to</string>

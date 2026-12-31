@@ -231,6 +231,16 @@ class EcransTest {
         assertTrue(!present("Rien d'autre ne sort de ton téléphone.") && !present("Quoi de neuf"))
     }
 
+    @Test fun `A propos montre la confidentialite et Signaler un probleme seulement si l'app les donne`() {
+        val source = "https://github.com/auborddulit/essai"
+        var fiche by mutableStateOf(FicheAPropos("0.1.1", "MIT", source, emptyList()))
+        afficher { EcranAPropos(rememberVectorPainter(KitIcones.Crayon), "Data ", "Vador", "Essai.", fiche, {}) }
+        assertTrue(!present("Politique de confidentialité") && !present("Signaler un problème"))
+        fiche = FicheAPropos("0.1.1", "MIT", source, emptyList(), confidentialite = "$source/blob/HEAD/PRIVACY.md", signaler = "$source/issues")
+        regle.waitForIdle()
+        assertTrue(present("Politique de confidentialité") && present("Signaler un problème"))
+    }
+
     @Test fun `Quoi de neuf, avec et sans journal`() {
         var versions by mutableStateOf(listOf(VersionDuJournal("0.1 · décembre 2026", listOf("Première version."))))
         afficher { EcranQuoiDeNeuf(versions, {}) }

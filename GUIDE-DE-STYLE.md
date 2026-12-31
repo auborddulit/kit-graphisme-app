@@ -213,8 +213,8 @@ Précisions :
 L'écran est fourni par le kit : l'app ne donne que ses textes (maquettes [`14`](maquettes/14-a-propos-planche.png) et [`15`](maquettes/15-a-propos-variante-planche.png)). Toujours dans cet ordre :
 1. Icône, nom et signature, puis un encadré pour une app non officielle
 2. **Version**, et une ligne « Quoi de neuf », qui ouvre le journal des changements : une carte par version, dans la langue de l'app (maquette [`16`](maquettes/16-quoi-de-neuf-planche.png))
-3. **Ce que l'app envoie sur Internet** : chaque connexion, vers quel service et pourquoi. Ou bien « Rien : l'app n'a pas accès à Internet. »
-4. **Licence**, **code source** (lien vers le dépôt) et **auteur**
+3. **Ce que l'app envoie sur Internet** : chaque connexion, vers quel service et pourquoi. Ou bien « Rien : l'app n'a pas accès à Internet. » Puis la politique de confidentialité, si l'app en a une
+4. **Licence**, **code source** (lien vers le dépôt), « Signaler un problème » (facultatif) et **auteur**
 5. **Bibliothèques utilisées**, chacune avec sa licence (repliées, elles se déplient sur place)
 6. Les crédits éventuels (données, cartes, police, app d'origine pour un fork)
 

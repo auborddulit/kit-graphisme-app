@@ -78,6 +78,10 @@ class FicheAPropos(
     val auteur: String = "auborddulit",
     /** Le texte de la licence ; par défaut, le fichier `LICENSE` du dépôt. */
     val adresseLicence: String = "$codeSource/blob/HEAD/LICENSE",
+    /** La page de la politique de confidentialité, si l'app en a une. */
+    val confidentialite: String? = null,
+    /** La page où signaler un problème : en général `$codeSource/issues`. Null : pas de ligne. */
+    val signaler: String? = null,
 )
 
 /** Les bibliothèques de l'app, puis celles que le kit apporte et que l'app n'a pas déjà citées. */
@@ -141,6 +145,10 @@ fun EcranAPropos(
                     if (i > 0) Separateur()
                     LigneReglage(envoi.vers, sousTitre = envoi.pourquoi)
                 }
+                if (fiche.confidentialite != null) {
+                    Separateur()
+                    LigneReglage(stringResource(R.string.kit_confidentialite), onClick = { ouvrir(fiche.confidentialite) })
+                }
             }
             if (fiche.envois.isNotEmpty()) Aide(stringResource(R.string.kit_rien_d_autre), Modifier.padding(start = 10.dp, top = 8.dp))
             Spacer(Modifier.height(20.dp))
@@ -152,6 +160,10 @@ fun EcranAPropos(
                     stringResource(R.string.kit_code_source), onClick = { ouvrir(fiche.codeSource) },
                     valeur = if (fiche.codeSource.startsWith("https://github.com/")) "GitHub" else fiche.codeSource.substringAfter("://").substringBefore('/'),
                 )
+                if (fiche.signaler != null) {
+                    Separateur()
+                    LigneReglage(stringResource(R.string.kit_signaler), onClick = { ouvrir(fiche.signaler) })
+                }
                 Separateur()
                 LigneReglage(stringResource(R.string.kit_auteur), valeur = fiche.auteur)
                 Separateur()

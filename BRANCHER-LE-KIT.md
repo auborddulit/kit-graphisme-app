@@ -243,6 +243,8 @@ EcranAPropos(
         bibliotheques = listOf(Bibliotheque("kotlinx.serialization", "Apache 2.0")),
         credits = listOf(Credit("Nextcloud Notes", stringResource(R.string.credit_notes), "https://github.com/nextcloud/notes-android")),
         encadre = null,   // Encadre(titre, texte) pour une app non officielle
+        // Facultatifs : une ligne chacun.
+        signaler = "https://github.com/auborddulit/indiana-notes/issues", confidentialite = null,
     ),
     onRetour = …, onQuoiDeNeuf = …,
 )
