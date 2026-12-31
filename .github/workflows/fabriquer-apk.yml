@@ -70,8 +70,13 @@ on:
         description: |
           Variables d'environnement que le build.gradle de l'app lit pour signer, une par ligne :
           NOM=fichier, NOM=mot-de-passe, NOM=alias ou NOM=mot-de-passe-cle.
+          Par défaut, celles que lit gradle/commun/app.gradle (rien à écrire dans l'app).
         type: string
-        default: ""
+        default: |
+          KEYSTORE_FILE=fichier
+          KEYSTORE_PASSWORD=mot-de-passe
+          KEY_ALIAS=alias
+          KEY_PASSWORD=mot-de-passe-cle
       empreinte-certificat:
         description: "Empreinte SHA-256 attendue du certificat (facultatif). Si elle diffère, rien n'est publié."
         type: string
@@ -250,6 +255,9 @@ jobs:
           if [ -z "$KEY_ALIAS" ] || ! keytool -list -keystore "$cle" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" > /dev/null 2>&1; then
             KEY_ALIAS="$alias_lu"
           fi
+          # Empreintes des certificats du fichier (publiques), pour vérifier l'APK une fois signé.
+          attendues=$(keytool -list -v -keystore "$cle" -storepass:env KEYSTORE_PASSWORD 2>/dev/null | sed -n 's/.*SHA256: *\([0-9A-Fa-f:]*\).*/\1/p' | tr -d ':' | tr 'A-F' 'a-f' | tr '\n' ' ')
+          echo "CERTIFICATS_DE_LA_CLE=$attendues" >> "$GITHUB_ENV"
           # Donne au build.gradle de l'app les variables qu'il attend, sous ses propres noms.
           printf '%s\n' "$SIGNATURE" | while IFS='=' read -r nom role; do
             nom=$(printf '%s' "$nom" | tr -d ' \r'); role=$(printf '%s' "$role" | tr -d ' \r')
@@ -293,6 +301,11 @@ jobs:
             exit 1
           fi
           echo "Empreinte du certificat : $empreinte"
+          # Une app qui n'aurait pas trouvé la clé se signerait avec une clé d'essai, publique.
+          case " $CERTIFICATS_DE_LA_CLE " in
+            *" $empreinte "*) ;;
+            *) echo "::error::L'APK n'est pas signé avec la clé des Secrets : rien n'est publié. Vérifier le réglage « signature »."; exit 1 ;;
+          esac
           attendue=$(printf '%s' "$ATTENDUE" | tr -d ': ' | tr 'A-F' 'a-f')
           if [ -n "$attendue" ] && [ "$empreinte" != "$attendue" ]; then
             echo "::error::Le certificat n'est pas celui attendu : rien n'est publié."

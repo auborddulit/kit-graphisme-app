@@ -3,8 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
-// Version façon commune (guide § 13) : X.Y décidé ici, N = numéro de fabrication.
-val numeroFabrication = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+// La fabrication commune : version, signature, journal, traductions.
+apply(from = rootProject.file("../../gradle/commun/app.gradle"))
 
 android {
     namespace = "io.github.auborddulit.essai"
@@ -17,15 +17,7 @@ android {
         applicationId = "io.github.auborddulit.essai"
         minSdk = 29
         targetSdk = 37
-        versionCode = numeroFabrication
-        versionName = "0.1.$numeroFabrication"
-    }
-    buildFeatures {
-        compose = true
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        versionName = "0.1"
     }
 }
 
