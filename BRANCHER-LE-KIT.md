@@ -276,6 +276,6 @@ portee.launch {
 
 **Panneau du bas** — `PanneauActions(titre, listOf(ActionPanneau(supprimer, KitIcones.Supprimer, efface = true) { … }, …), onFermer = …)` pour les actions d'un élément (ce qui efface passe tout seul en dernier), `PanneauChoix(titre, options, choisi, onChoix, onFermer)` pour 4 choix ou plus, `Panneau(titre, onFermer) { refermer -> … }` pour un contenu libre.
 
-**Filtres** — `RangeeFiltres(listOf(Filtre(cle, nom, accent), …), choisi, onChoix)`, sans marge autour : la rangée va d'un bord à l'autre de l'écran.
+**Filtres** — `RangeeFiltres(listOf(Filtre(cle, nom, accent), …), choisi, onChoix)`, sans marge autour : la rangée va d'un bord à l'autre de l'écran. Un filtre peut avoir un appui long (`libelleAppuiLong`, `onAppuiLong`), par exemple pour modifier une catégorie.
 
 **Écran vide** — `EcranVide(icone, titre, texte = …)`, avec `action` et `onAction` si l'écran n'a pas de bouton flottant.

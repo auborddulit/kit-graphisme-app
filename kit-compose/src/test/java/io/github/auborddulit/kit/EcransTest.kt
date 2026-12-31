@@ -142,8 +142,7 @@ class EcransTest {
         var appuiLong = ""
         afficher {
             RangeeFiltres(
-                listOf(Filtre("toutes", "Toutes"), Filtre("jardin", "Jardin", Accent.SAPIN)), choisi, { choisi = it },
-                libelleAppuiLong = "Modifier", onAppuiLong = { appuiLong = it },
+                listOf(Filtre("toutes", "Toutes"), Filtre("jardin", "Jardin", Accent.SAPIN, "Modifier") { appuiLong = "jardin" }), choisi, { choisi = it },
             )
         }
         regle.onNodeWithText("Toutes").assertIsSelected()
@@ -244,6 +243,11 @@ class EcransTest {
         assertEquals(Langue.SYSTEME, LangueAppli.actuelle(app))
         afficher { Column(Modifier.padding()) { SectionLangue() } }
         regle.onNodeWithText("Système").assertIsSelected()
+        // Déjà la langue du téléphone : l'écran ne change pas, mais le choix se coche.
+        regle.onNodeWithText("Français").performClick()
+        regle.waitForIdle()
+        regle.onNodeWithText("Français").assertIsSelected()
+        assertEquals(Langue.FRANCAIS, LangueAppli.actuelle(app))
         regle.onNodeWithText("English").performClick()
         regle.waitForIdle()
         assertEquals(Langue.ANGLAIS, LangueAppli.actuelle(app))

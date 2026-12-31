@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
@@ -66,7 +67,7 @@ fun Panneau(
     ) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp).padding(bottom = 16.dp)) {
             Text(
-                titre, style = MaterialTheme.typography.titleLarge, color = c.texte,
+                titre, style = MaterialTheme.typography.titleLarge, color = c.texte, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(horizontal = 16.dp).semantics { heading() },
             )
             if (sousTitre != null) Aide(sousTitre, Modifier.padding(horizontal = 16.dp).padding(top = 2.dp))
