@@ -71,7 +71,7 @@ KitTheme(mode = ModeTheme.depuisCle(prefs.theme), accent = Accent.depuisCle(pref
 Ensuite, dans les écrans :
 
 - **Couleurs :** `Kit.couleurs.accent`, `Kit.couleurs.texteSecondaire`… Jamais de code couleur dans un écran.
-- **Catégorie en couleur** (guide, § 5) : `Carte(accent = Accent.PRUNE) { … }` pour une carte teintée, `Text(nom, color = Kit.teintes(Accent.PRUNE).texteDoux)` pour le nom de la catégorie, `Pastille(nom, accent = Accent.PRUNE)` pour une pastille. L'app enregistre la catégorie avec `accent.cle` et la relit avec `Accent.depuisCle`.
+- **Catégorie en couleur** (guide, § 5) : `Carte(accent = Accent.GENTIANE) { … }` pour une carte teintée, `Text(nom, color = Kit.teintes(Accent.GENTIANE).texteDoux)` pour le nom de la catégorie, `Pastille(nom, accent = Accent.GENTIANE)` pour une pastille. L'app enregistre la catégorie avec `accent.cle` et la relit avec `Accent.depuisCle`.
 - **Accueil :** `EnTeteAccueil(icone = painterResource(R.drawable.ic_trait), debutNom = "Sudo ", finNom = "Sandwich", onReglages = …)`.
 - **Écrans secondaires :** `EnTeteSecondaire(titre, onRetour)`.
 - **Connexion à un Nextcloud** (guide, § 10) : `EcranConnexion(…)` pour l'adresse, les erreurs (`EtatConnexion.Saisie(ErreurConnexion.INTROUVABLE)`) et l'attente du navigateur (`EtatConnexion.Attente("cloud.exemple.org")`) ; `CarteReconnexion(onReconnecter = …)` en haut de l'accueil ; `SectionCompte(serveur, utilisateur, onDeconnecter = …)` en tête des réglages ; `BoiteDeconnexion(texte, onDeconnecter = …, onAnnuler = …, enAttente = 3)`. Le mécanisme qui parle au serveur est dans `kit-nextcloud` (§ 9).

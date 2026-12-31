@@ -73,11 +73,11 @@ class MainActivity : ComponentActivity() {
                             LigneInterrupteur("Interrupteur", interrupteur, { interrupteur = it })
                             LigneReglage("Ligne", valeur = "Valeur", onClick = {})
                         }
-                        Carte(accent = Accent.PRUNE) {
+                        Carte(accent = Accent.GENTIANE) {
                             Text("Note d'essai", color = Kit.couleurs.texte)
-                            Text("Lecture", color = Kit.teintes(Accent.PRUNE).texteDoux)
+                            Text("Lecture", color = Kit.teintes(Accent.GENTIANE).texteDoux)
                         }
-                        Carte { Pastille("Jardin", accent = Accent.VERT) }
+                        Carte { Pastille("Jardin", accent = Accent.SAPIN) }
                         CarteReconnexion(onReconnecter = {}, sousTitre = "Tes notes restent modifiables")
                         SectionCompte("cloud.exemple.org", "camille", onDeconnecter = { boite = true })
                         ChampDeSaisie(adresse, { adresse = it }, titre = "Essai", exemple = "Exemple")

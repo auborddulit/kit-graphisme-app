@@ -10,22 +10,22 @@ import androidx.compose.ui.graphics.Color
 @Immutable
 data class Teintes(val accent: Color, val doux: Color, val texteDoux: Color, val surAccent: Color)
 
-/** Teintes fixes d'un accent. Système n'a pas de teintes fixes : il reçoit celles de Sarcelle. */
+/** Teintes fixes d'un accent. Système n'a pas de teintes fixes : il reçoit celles de Torrent. */
 fun teintesFixes(accent: Accent, sombre: Boolean): Teintes {
     fun t(a: Long, d: Long, td: Long, s: Long) = Teintes(Color(a), Color(d), Color(td), Color(s))
     return when (accent) {
-        Accent.SYSTEME, Accent.SARCELLE ->
-            if (sombre) t(0xFF4FD1C1, 0xFF123230, 0xFF7EE3D6, 0xFF06201D) else t(0xFF0F6E66, 0xFFE2F0EE, 0xFF0B5750, 0xFFFFFFFF)
-        Accent.BLEU ->
-            if (sombre) t(0xFF8AB4F8, 0xFF1A2A44, 0xFFAFCBFA, 0xFF0A1F44) else t(0xFF1D5FC2, 0xFFE3ECFA, 0xFF164A98, 0xFFFFFFFF)
-        Accent.PRUNE ->
-            if (sombre) t(0xFFD0BCFF, 0xFF2B2340, 0xFFE0D2FF, 0xFF21005D) else t(0xFF6750A4, 0xFFEDE7F6, 0xFF4F378B, 0xFFFFFFFF)
-        Accent.CUIVRE ->
-            if (sombre) t(0xFFF0A060, 0xFF3A2614, 0xFFFFC896, 0xFF3A1A00) else t(0xFFA3520F, 0xFFFBEBDC, 0xFF7A3A08, 0xFFFFFFFF)
-        Accent.OCRE ->
-            if (sombre) t(0xFFE8B02E, 0xFF3A2C08, 0xFFF5CF6E, 0xFF2B1D00) else t(0xFF8A6400, 0xFFF8EDD2, 0xFF5C4300, 0xFFFFFFFF)
-        Accent.VERT ->
-            if (sombre) t(0xFF8FD694, 0xFF1B3020, 0xFFB0E5B3, 0xFF0A2E0F) else t(0xFF2E7D32, 0xFFE4F2E5, 0xFF22602A, 0xFFFFFFFF)
+        Accent.SYSTEME, Accent.TORRENT ->
+            if (sombre) t(0xFF77D2F5, 0xFF11303B, 0xFFA9E5FE, 0xFF001924) else t(0xFF027493, 0xFFDDF1F9, 0xFF00566E, 0xFFFFFFFF)
+        Accent.GRENAT ->
+            if (sombre) t(0xFFF58CA6, 0xFF402028, 0xFFFBAFBF, 0xFF280B13) else t(0xFF9C144A, 0xFFFFE6EA, 0xFF8F2448, 0xFFFFFFFF)
+        Accent.ABRICOT ->
+            if (sombre) t(0xFFFFA571, 0xFF3F2313, 0xFFFFC6A7, 0xFF270E01) else t(0xFFB25200, 0xFFFEE8DB, 0xFF813900, 0xFFFFFFFF)
+        Accent.GENET ->
+            if (sombre) t(0xFFF8D14F, 0xFF342A09, 0xFFFFE79C, 0xFF1D1500) else t(0xFF806704, 0xFFF3EDDA, 0xFF604C01, 0xFFFFFFFF)
+        Accent.SAPIN ->
+            if (sombre) t(0xFF75D5A0, 0xFF123322, 0xFFA5E6BF, 0xFF001C0D) else t(0xFF09633D, 0xFFE2F1E8, 0xFF185A3A, 0xFFFFFFFF)
+        Accent.GENTIANE ->
+            if (sombre) t(0xFF9BA1FB, 0xFF262844, 0xFFB5BBFB, 0xFF12132C) else t(0xFF4A38C8, 0xFFE9EBFF, 0xFF463CB1, 0xFFFFFFFF)
     }
 }
 

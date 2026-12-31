@@ -9,36 +9,36 @@
     <color name="kit_texte_attenue">#6F7A7E</color>
     <color name="kit_separateur">#2A3134</color>
     <color name="kit_erreur">#F2B8B5</color>
-    <!-- Texte sur l'accent par défaut (Sarcelle). -->
-    <color name="kit_sur_accent">#06201D</color>
+    <!-- Texte sur l'accent par défaut (Torrent). -->
+    <color name="kit_sur_accent">#001924</color>
 
-    <color name="kit_sarcelle">#4FD1C1</color>
-    <color name="kit_sarcelle_doux">#123230</color>
-    <color name="kit_sarcelle_texte_doux">#7EE3D6</color>
-    <color name="kit_sarcelle_sur_accent">#06201D</color>
+    <color name="kit_grenat">#F58CA6</color>
+    <color name="kit_grenat_doux">#402028</color>
+    <color name="kit_grenat_texte_doux">#FBAFBF</color>
+    <color name="kit_grenat_sur_accent">#280B13</color>
 
-    <color name="kit_bleu">#8AB4F8</color>
-    <color name="kit_bleu_doux">#1A2A44</color>
-    <color name="kit_bleu_texte_doux">#AFCBFA</color>
-    <color name="kit_bleu_sur_accent">#0A1F44</color>
+    <color name="kit_abricot">#FFA571</color>
+    <color name="kit_abricot_doux">#3F2313</color>
+    <color name="kit_abricot_texte_doux">#FFC6A7</color>
+    <color name="kit_abricot_sur_accent">#270E01</color>
 
-    <color name="kit_prune">#D0BCFF</color>
-    <color name="kit_prune_doux">#2B2340</color>
-    <color name="kit_prune_texte_doux">#E0D2FF</color>
-    <color name="kit_prune_sur_accent">#21005D</color>
+    <color name="kit_genet">#F8D14F</color>
+    <color name="kit_genet_doux">#342A09</color>
+    <color name="kit_genet_texte_doux">#FFE79C</color>
+    <color name="kit_genet_sur_accent">#1D1500</color>
 
-    <color name="kit_cuivre">#F0A060</color>
-    <color name="kit_cuivre_doux">#3A2614</color>
-    <color name="kit_cuivre_texte_doux">#FFC896</color>
-    <color name="kit_cuivre_sur_accent">#3A1A00</color>
+    <color name="kit_sapin">#75D5A0</color>
+    <color name="kit_sapin_doux">#123322</color>
+    <color name="kit_sapin_texte_doux">#A5E6BF</color>
+    <color name="kit_sapin_sur_accent">#001C0D</color>
 
-    <color name="kit_ocre">#E8B02E</color>
-    <color name="kit_ocre_doux">#3A2C08</color>
-    <color name="kit_ocre_texte_doux">#F5CF6E</color>
-    <color name="kit_ocre_sur_accent">#2B1D00</color>
+    <color name="kit_torrent">#77D2F5</color>
+    <color name="kit_torrent_doux">#11303B</color>
+    <color name="kit_torrent_texte_doux">#A9E5FE</color>
+    <color name="kit_torrent_sur_accent">#001924</color>
 
-    <color name="kit_vert">#8FD694</color>
-    <color name="kit_vert_doux">#1B3020</color>
-    <color name="kit_vert_texte_doux">#B0E5B3</color>
-    <color name="kit_vert_sur_accent">#0A2E0F</color>
+    <color name="kit_gentiane">#9BA1FB</color>
+    <color name="kit_gentiane_doux">#262844</color>
+    <color name="kit_gentiane_texte_doux">#B5BBFB</color>
+    <color name="kit_gentiane_sur_accent">#12132C</color>
 </resources>

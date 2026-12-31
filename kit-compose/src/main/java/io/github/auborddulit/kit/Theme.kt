@@ -36,7 +36,7 @@ val Outfit = FontFamily(
 val couleurSystemeDisponible: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 private val LocalKitCouleurs = staticCompositionLocalOf {
-    kitCouleurs(teintesFixes(Accent.SARCELLE, sombre = false), sombre = false)
+    kitCouleurs(teintesFixes(Accent.TORRENT, sombre = false), sombre = false)
 }
 
 /** Accès aux couleurs du kit dans un écran : `Kit.couleurs.accent`, `Kit.couleurs.texteSecondaire`… */
