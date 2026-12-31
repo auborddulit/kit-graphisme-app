@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes en anglais, la langue par défaut. Le français est dans values-fr. Les textes communs sont dans le kit (kit_…). -->
+<resources>
+    <string name="app_name" translatable="false">@@NOM_XML@@</string>
+    <!-- Le nom en deux parties : fin et gris, puis gras et en couleur. -->
+    <string name="nom_debut" translatable="false">"@@DEBUT_XML@@"</string>
+    <string name="nom_fin" translatable="false">@@FIN_XML@@</string>
+    <string name="signature">@@SIGNATURE_EN_XML@@</string>
+    <string name="pied">%1$s %2$s · %3$s</string>
+
+    <string name="vide_titre">Nothing here yet</string>
+    <string name="vide_texte">This screen is waiting for its first feature.</string>
+</resources>

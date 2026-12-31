@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- La fenêtre avant que Compose dessine. Les couleurs des écrans viennent du kit (KitTheme). -->
+    <style name="Theme.App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/kit_fond</item>
+    </style>
+</resources>

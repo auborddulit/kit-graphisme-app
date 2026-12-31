@@ -325,3 +325,36 @@ La demande gère la question d'Android, un refus, et un refus définitif (elle o
 **Essais sur un faux téléphone** (Robolectric) — `apply(from = rootProject.file("kit-graphisme-app/gradle/commun/faux-telephone.gradle"))` rend leur téléchargement fiable.
 
 **Une app qui branchait le kit avant `kit-code`** ajoute les deux lignes de `settings.gradle.kts` (§ 2). `Chiffre`, `ChiffreAndroid`, `Rangement` et `RangementPrefs` sont passés de `kit.nextcloud` à `kit.code` : seules les importations changent.
+
+## 13. Créer une nouvelle app
+
+La commande fabrique une app complète, prête à être essayée : accueil vide, réglages (thème, couleur, langue), « À propos », « Quoi de neuf », icône provisoire, essais, fabrication, README, `CLAUDE.md`, `SUIVI.md` et modèles de tickets. Le modèle est dans [`modele/`](modele) : il est fabriqué et essayé à chaque changement du kit.
+
+**1. Demander au propriétaire**, avec des choix cliquables :
+
+- le **nom** (un jeu de mots) et où il se coupe : début fin et gris, fin en gras ;
+- la **signature**, en français et en anglais ;
+- en une phrase, **ce que fait l'app** ;
+- la **couleur de l'icône** : montrer celles que propose `python3 outils/nouvelle_app.py couleurs`, en image, à côté des icônes existantes.
+
+**2. Créer le dépôt** sur GitHub, public et vide, au nom de l'app (`indiana-notes`), puis le cloner. C'est le propriétaire qui le crée, ou qui dit de le faire.
+
+**3. Fabriquer l'app**, depuis un clone à jour du kit :
+
+```bash
+python3 outils/nouvelle_app.py creer ../indiana-notes --debut "Indiana " --fin "Notes" --fond "#D9A066" \
+  --signature "Sa place est dans un carnet !" --signature-en "It belongs in a notebook!" \
+  --phrase "Des notes rangées sur ton Nextcloud." --phrase-en "Notes kept on your Nextcloud."
+```
+
+Dans un dépôt Git, la commande branche aussi le kit (sous-module). Première demande de fusion : l'app telle quelle, avec la fabrication verte.
+
+**4. Inscrire la couleur dans le kit**, dans une demande de fusion à part :
+
+```bash
+python3 outils/nouvelle_app.py inscrire --nom "Indiana Notes" --fond "#D9A066"
+```
+
+**5. Suivre `SUIVI.md`** : le vrai dessin de l'icône (§ 10, et `outils/icones.py entete` pour `ic_trait.xml`), la clé de signature que le propriétaire crée et range lui-même dans les Secrets, le pack Trait d'Union.
+
+L'app de départ n'a **pas accès à Internet**. Pour lui en donner un : la permission dans le manifeste, chaque connexion dans `FICHE` (`Ecrans.kt`) et dans le README. Un essai échoue si « À propos » ne dit pas vrai. Pour une app connectée à un Nextcloud : § 9.

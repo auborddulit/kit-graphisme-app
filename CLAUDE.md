@@ -12,6 +12,12 @@ Je ne suis pas développeur. Je travaille depuis le navigateur, sans Android Stu
 - Un petit pas à la fois. À la fin de chaque étape : un résumé de 3 lignes maximum, puis la suite proposée.
 - Si quelque chose échoue, dis-le franchement et propose une solution sans rien tenter avant mon accord.
 
+## « Nouvelle app »
+
+Quand je demande une nouvelle app, suis `BRANCHER-LE-KIT.md`, § 13 : pose-moi les questions (nom, signature, ce qu'elle fait, couleur), puis lance `outils/nouvelle_app.py`. N'écris pas une app à partir de rien.
+
+Le modèle est dans `modele/`. Quand une règle du guide ou un écran du kit change, vérifie qu'il suit toujours.
+
 ## Règles
 
 - Une demande de fusion par changement, en français, avec ce qui a été vérifié et ce qui ne l'a pas été.

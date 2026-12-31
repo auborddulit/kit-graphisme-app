@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes en français (tutoiement). -->
+<resources>
+    <string name="signature">@@SIGNATURE_XML@@</string>
+    <string name="pied">%1$s %2$s · %3$s</string>
+
+    <string name="vide_titre">Rien ici pour l\'instant</string>
+    <string name="vide_texte">Cet écran attend sa première fonction.</string>
+</resources>

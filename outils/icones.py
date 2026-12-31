@@ -4,6 +4,7 @@
   python3 outils/icones.py mesurer DESSIN.svg…           dit si chaque dessin suit la règle (échoue sinon)
   python3 outils/icones.py harmoniser DESSIN.svg…        agrandit, réduit ou recentre les dessins, sur place
   python3 outils/icones.py fabriquer APP DESSIN.svg RES  écrit l'icône de l'app dans son dossier res/
+  python3 outils/icones.py entete DESSIN.svg RES         écrit drawable/ic_trait.xml, le dessin des en-têtes de l'app
   python3 outils/icones.py verifier                      vérifie icones.json, le guide et l'outil lui-même
 
 APP est une clé de icones.json (par exemple data_vador). Aucune bibliothèque à installer.
@@ -326,6 +327,29 @@ def fabriquer(cle, dessin, res):
         print(f"écrit : {p}")
 
 
+def entete(dessin, res):
+    """Le même dessin, seul, pour les en-têtes et les écrans vides : l'écran lui donne sa couleur."""
+    chemins = "\n".join(f'''    <path
+        android:pathData="{" ".join(c + (" " if a else "") + " ".join(nb(v) for v in a) for c, a in t)}"
+        android:strokeColor="#000000"
+        android:strokeWidth="1.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />''' for t in formes(Path(dessin).read_text("utf-8")))
+    p = Path(res) / "drawable" / "ic_trait.xml"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(f'''<?xml version="1.0" encoding="utf-8"?>
+<!-- Fabriqué par kit-graphisme-app/outils/icones.py : ne pas modifier à la main. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+{chemins}
+</vector>
+''', "utf-8")
+    print(f"écrit : {p}")
+
+
 # ----- Contrôles
 
 def lum(h):
@@ -366,9 +390,9 @@ def main(args):
         erreurs = verifier()
         print("\n".join(erreurs) or f"Icônes : {len(CONFIG['apps'])} couleurs vérifiées, outil en ordre.")
         return 1 if erreurs else 0
-    if len(args) == 4 and args[0] == "fabriquer":
+    if (len(args) == 4 and args[0] == "fabriquer") or (len(args) == 3 and args[0] == "entete"):
         try:
-            fabriquer(*args[1:])
+            fabriquer(*args[1:]) if args[0] == "fabriquer" else entete(*args[1:])
         except Refus as e:
             print(f"{args[1]} : {e}")
             return 1
