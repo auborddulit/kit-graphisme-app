@@ -81,6 +81,42 @@ if (plugins.hasPlugin('org.jetbrains.kotlin.android')) {
     }
 }
 
+// ----- Compose : le kit doit être compilé avec la même version que l'app, sinon elle peut planter à l'usage
+// (le panneau du bas, par exemple) alors que la fabrication réussit.
+abstract class VerifierCompose extends DefaultTask {
+    @Input
+    abstract Property<org.gradle.api.artifacts.result.ResolvedComponentResult> getRacine()
+
+    @Input
+    abstract Property<String> getBomDuKit()
+
+    @TaskAction
+    void verifier() {
+        def vus = new HashSet()
+        def aVoir = new ArrayDeque([racine.get()])
+        def kit = false
+        String bom = null
+        while (!aVoir.isEmpty()) {
+            def c = aVoir.poll()
+            if (!vus.add(c.id)) continue
+            if (c.moduleVersion?.group == 'androidx.compose' && c.moduleVersion.name == 'compose-bom') bom = c.moduleVersion.version
+            if (c.id instanceof org.gradle.api.artifacts.component.ProjectComponentIdentifier && c.id.projectName == 'kit-compose') kit = true
+            c.dependencies.each { if (it instanceof org.gradle.api.artifacts.result.ResolvedDependencyResult) aVoir.add(it.selected) }
+        }
+        if (kit && bom != null && bom != bomDuKit.get()) {
+            throw new GradleException("L'app utilise Compose ${bom} et le kit ${bomDuKit.get()}. Écris kit.composeBom=${bom} dans gradle.properties (BRANCHER-LE-KIT.md, § 3).")
+        }
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variante ->
+    def verification = tasks.register("verifierCompose${variante.name.capitalize()}", VerifierCompose) {
+        it.racine.set(variante.runtimeConfiguration.incoming.resolutionResult.rootComponent)
+        it.bomDuKit.set(providers.gradleProperty('kit.composeBom').orElse('2025.05.01'))
+    }
+    tasks.matching { it.name == "pre${variante.name.capitalize()}Build" }.configureEach { it.dependsOn(verification) }
+}
+
 // ----- « Quoi de neuf » : CHANGELOG.md (à la racine du projet) est copié dans l'APK, où l'écran du kit le lit.
 abstract class CopierJournal extends DefaultTask {
     @InputFile

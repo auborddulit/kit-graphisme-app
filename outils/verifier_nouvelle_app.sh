@@ -32,4 +32,9 @@ outils=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort
 grep -qF "application-label:'L'Étoile à \\\"Moi\\\" & Co'" /tmp/badge.txt || { echo "::error::Nom de l'app mal écrit"; exit 1; }
 if grep -q "application-label-de" /tmp/badge.txt; then echo "::error::L'app ne doit contenir que le français et l'anglais"; exit 1; fi
 if grep -q "android.permission.INTERNET" /tmp/badge.txt; then echo "::error::L'app de départ ne doit pas avoir accès à Internet"; exit 1; fi
+
+# Sans kit.composeBom, le kit se compilerait avec une autre version de Compose que l'app : refusé.
+sed -i '/^kit.composeBom=/d' gradle.properties
+if ./gradlew --no-daemon -q :app:assembleRelease > /tmp/sortie.txt 2>&1; then echo "::error::Deux versions de Compose différentes sont passées"; exit 1; fi
+grep -F "Écris kit.composeBom=" /tmp/sortie.txt || { cat /tmp/sortie.txt; echo "::error::Le message attendu manque"; exit 1; }
 echo "Nouvelle app : fabriquée et essayée."
