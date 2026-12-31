@@ -36,6 +36,10 @@ jobs:
       - name: Compiler kit-base, kit-compose et kit-nextcloud
         run: ./gradlew --no-daemon :kit-base:assembleRelease :kit-compose:assembleRelease :kit-nextcloud:assembleRelease
 
+      # Le même contrôle que celui des apps (lint) : par exemple un texte anglais sans sa version française.
+      - name: Contrôler les textes et les ressources
+        run: ./gradlew --no-daemon :kit-base:lintRelease :kit-compose:lintRelease :kit-nextcloud:lintRelease
+
       - name: Essais automatiques de la connexion Nextcloud (faux serveur, rien ne sort sur Internet)
         run: ./gradlew --no-daemon :kit-nextcloud:testDebugUnitTest
 
