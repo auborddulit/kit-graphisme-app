@@ -60,6 +60,9 @@ androidComponents.finalizeDsl { android ->
     android.buildFeatures.buildConfig = true // BuildConfig.VERSION_NAME, pour « À propos »
     if (plugins.hasPlugin('org.jetbrains.kotlin.plugin.compose')) android.buildFeatures.compose = true
 
+    // Les bibliothèques apportent des dizaines de langues : l'app n'en a que deux.
+    if (android.androidResources.hasProperty('localeFilters')) android.androidResources.localeFilters.addAll(['en', 'fr'])
+
     // Prête pour F-Droid : pas de bloc de dépendances chiffré par Google.
     android.dependenciesInfo.includeInApk = false
     android.dependenciesInfo.includeInBundle = false

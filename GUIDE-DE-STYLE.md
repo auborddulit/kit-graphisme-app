@@ -293,7 +293,7 @@ Discrètes et courtes. Elles accompagnent, elles n'apportent jamais une informat
 
 ## 13. Technique et publication
 
-- **Nouvelle app** : Kotlin, Jetpack Compose, Material 3, avec le kit `kit-graphisme-app` pour le thème et les composants.
+- **Nouvelle app** : fabriquée avec la commande du kit ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 13), en Kotlin, Jetpack Compose et Material 3.
 - **Identifiant** : `io.github.auborddulit.<nom>` pour toute nouvelle app. Les apps existantes gardent le leur, car le changer oblige à réinstaller l'app et fait perdre ses données.
 - **Licence** : GPL-3.0 ou ultérieure. AGPL-3.0 ou ultérieure si l'app dépend d'un serveur à moi. Un fork garde la licence et le copyright d'origine. Le kit graphisme, lui, est sous MIT pour pouvoir aller dans toutes les apps.
 - **Code commun** : les dates (« hier à 18 h 40 »), la recherche sans accents, les secrets chiffrés, les notifications et les règles de sauvegarde viennent du kit ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 12). Une app ne les réécrit pas.

@@ -1,0 +1,34 @@
+# La fabrication commune du kit graphisme (guide de style, § 13).
+# - Demande de fusion : essais + APK d'essai (artefact « apk-essai »), une app à part (« ….dev »), sans la vraie clé.
+# - Fusion dans main : APK signé, publié en vX.Y.N et sous « latest », dès que la clé est dans les Secrets.
+# Le nom de ce fichier ne doit pas changer : le numéro de fabrication en dépend.
+name: Fabrication
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: fabrication-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    permissions:
+      contents: write # seul le travail « Publication » écrit, sans voir la clé
+    uses: auborddulit/kit-graphisme-app/.github/workflows/fabriquer-apk.yml@main
+    with:
+      nom: @@NOM_YAML@@
+      fichier: @@FICHIER@@.apk
+      essais: testDebugUnitTest
+      java: "21"
+      # Après la première publication, noter ici l'empreinte de la clé, affichée par « Vérifier la signature » :
+      # empreinte-certificat: "…"
+    secrets:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
