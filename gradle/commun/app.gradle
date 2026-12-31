@@ -1,0 +1,102 @@
+// La fabrication commune des apps (guide de style, § 13 ; mode d'emploi : BRANCHER-LE-KIT.md, § 4).
+//
+// Dans app/build.gradle.kts, juste après le bloc « plugins » :
+//
+//     apply(from = rootProject.file("kit-graphisme-app/gradle/commun/app.gradle"))
+//
+//     android {
+//         defaultConfig {
+//             versionName = "0.1"   // X.Y décidé ici ; le numéro de fabrication s'ajoute tout seul
+//         }
+//     }
+//
+// L'app reçoit alors : sa version X.Y.N, sa signature, son journal « Quoi de neuf », le contrôle des
+// traductions, et les réglages identiques partout (Java 17, prête pour F-Droid).
+//
+// Fichier en Groovy, sans nommer de classe d'Android : il fonctionne avec l'Android Gradle Plugin 8 comme 9.
+
+def dossierDuKit = buildscript.sourceFile.parentFile
+
+// ----- Version : X.Y.N, où N est le numéro de fabrication donné par GitHub (1 hors de GitHub).
+def numero = providers.environmentVariable('GITHUB_RUN_NUMBER').getOrElse('1').toInteger()
+
+// ----- Signature : la vraie clé n'existe que si la fabrication commune la donne, dans ces quatre variables.
+def variable = { nom -> providers.environmentVariable(nom).getOrNull()?.trim() ?: null }
+def fichierCle = variable('KEYSTORE_FILE')
+if (fichierCle != null && !file(fichierCle).exists()) {
+    // Mieux vaut s'arrêter que signer en silence avec la clé d'essai.
+    throw new GradleException("KEYSTORE_FILE désigne un fichier de clé qui n'existe pas.")
+}
+
+androidComponents.finalizeDsl { android ->
+    def base = android.defaultConfig
+    if (!(base.versionName ==~ /\d+\.\d+/)) {
+        throw new GradleException("versionName doit être de la forme « X.Y » (par exemple « 0.1 ») : le numéro de fabrication s'ajoute tout seul. Lu : « ${base.versionName} ».")
+    }
+    base.versionName = "${base.versionName}.${numero}".toString()
+    // Un versionCode écrit dans l'app est un décalage, pour une app qui en avait déjà un plus grand.
+    base.versionCode = (base.versionCode ?: 0) + numero
+
+    def cle = android.signingConfigs.create('kit')
+    if (fichierCle != null) {
+        cle.storeFile = file(fichierCle)
+        cle.storePassword = variable('KEYSTORE_PASSWORD')
+        cle.keyAlias = variable('KEY_ALIAS')
+        cle.keyPassword = variable('KEY_PASSWORD') ?: variable('KEYSTORE_PASSWORD')
+    } else {
+        // Sans la vraie clé, c'est une autre app (« ….dev »), qui s'installe à côté : la clé d'essai est
+        // publique, elle ne doit jamais pouvoir remplacer la vraie app.
+        cle.storeFile = new File(dossierDuKit, 'essai.keystore')
+        cle.storePassword = 'essai-public'
+        cle.keyAlias = 'essai'
+        cle.keyPassword = 'essai-public'
+        base.applicationIdSuffix = "${base.applicationIdSuffix ?: ''}.dev".toString()
+        base.versionNameSuffix = "${base.versionNameSuffix ?: ''}-dev".toString()
+    }
+    android.buildTypes.each { it.signingConfig = cle }
+
+    android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+    android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
+    android.buildFeatures.buildConfig = true // BuildConfig.VERSION_NAME, pour « À propos »
+    if (plugins.hasPlugin('org.jetbrains.kotlin.plugin.compose')) android.buildFeatures.compose = true
+
+    // Prête pour F-Droid : pas de bloc de dépendances chiffré par Google.
+    android.dependenciesInfo.includeInApk = false
+    android.dependenciesInfo.includeInBundle = false
+
+    // Un texte qui n'existe que dans une langue arrête la fabrication (contrôle fait par assembleRelease).
+    android.lint.fatal.addAll(['MissingTranslation', 'ExtraTranslation'])
+}
+
+// Avec l'Android Gradle Plugin 8, le Kotlin doit viser la même version de Java ; la version 9 les aligne elle-même.
+if (plugins.hasPlugin('org.jetbrains.kotlin.android')) {
+    tasks.configureEach { t ->
+        if (t.class.name.contains('KotlinCompile') && t.hasProperty('compilerOptions')) {
+            def cible = t.compilerOptions.jvmTarget
+            cible.set(Enum.valueOf(cible.get().declaringClass, 'JVM_17'))
+        }
+    }
+}
+
+// ----- « Quoi de neuf » : CHANGELOG.md (à la racine du projet) est copié dans l'APK, où l'écran du kit le lit.
+abstract class CopierJournal extends DefaultTask {
+    @InputFile
+    @PathSensitive(PathSensitivity.NONE)
+    abstract RegularFileProperty getJournal()
+
+    @OutputDirectory
+    abstract DirectoryProperty getSortie()
+
+    @TaskAction
+    void copier() {
+        new File(sortie.get().asFile, 'CHANGELOG.md').bytes = journal.get().asFile.bytes
+    }
+}
+
+def journalDuDepot = rootProject.file('CHANGELOG.md')
+if (journalDuDepot.exists()) {
+    androidComponents.onVariants(androidComponents.selector().all()) { variante ->
+        def copie = tasks.register("copierJournal${variante.name.capitalize()}", CopierJournal) { it.journal.set(journalDuDepot) }
+        variante.sources.assets?.addGeneratedSourceDirectory(copie) { it.sortie }
+    }
+}

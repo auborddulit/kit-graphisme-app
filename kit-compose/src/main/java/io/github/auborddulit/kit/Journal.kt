@@ -120,7 +120,7 @@ object Journal {
 
 /**
  * L'écran « Quoi de neuf » : une carte par version, dans la langue de l'app. Il lit le `CHANGELOG.md` que la
- * fabrication copie dans l'APK (BRANCHER-LE-KIT.md, § 11), sans Internet.
+ * fabrication copie dans l'APK (BRANCHER-LE-KIT.md, § 4), sans Internet.
  */
 @Composable
 fun EcranQuoiDeNeuf(onRetour: () -> Unit, modifier: Modifier = Modifier) {

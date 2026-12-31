@@ -44,19 +44,38 @@ Le kit compile par défaut avec Android 36. Si l'app compile avec une autre vers
 - `kit.compileSdk=35` pour Android 35 ;
 - `kit.compileSdk=37.2` pour Android 37 en version mineure 2 (`compileSdk { version = release(37) { minorApiLevel = 2 } }`). Cela demande l'Android Gradle Plugin 9.
 
-Le kit fonctionne avec l'Android Gradle Plugin 8 (avec le plugin Kotlin) comme avec la version 9 (Kotlin intégré). Les deux cas sont vérifiés par GitHub Actions à chaque changement du kit (`essais/agp9/` pour la version 9).
+Le kit fonctionne avec l'Android Gradle Plugin 8 (avec le plugin Kotlin) comme avec la version 9 (Kotlin intégré). Les deux cas sont vérifiés par GitHub Actions à chaque changement du kit (`essais/agp9/` et `essais/agp8/`).
 
-## 4. Fabrication GitHub Actions
+## 4. Régler la fabrication de l'app
 
-Dans chaque workflow qui compile l'app, faire récupérer le sous-module :
+Dans `app/build.gradle.kts`, juste après le bloc `plugins` :
 
-```yaml
-- uses: actions/checkout@…
-  with:
-    submodules: true
+```kotlin
+apply(from = rootProject.file("kit-graphisme-app/gradle/commun/app.gradle"))
+
+android {
+    namespace = "io.github.auborddulit.nouvelleapp"
+    compileSdk = 36
+    defaultConfig {
+        applicationId = "io.github.auborddulit.nouvelleapp"
+        minSdk = 26
+        targetSdk = 36
+        versionName = "0.1"   // X.Y, décidé à la main
+    }
+}
 ```
 
-Sans cela, la fabrication échoue avec « Project directory … kit-base does not exist ».
+Ce fichier s'occupe de tout ce qui est pareil dans toutes les apps :
+
+- **Version** : ajoute le numéro de fabrication (`0.1` devient `0.1.42`). Pour une app qui avait déjà un `versionCode` plus grand, écrire le décalage dans l'app : `versionCode = 1000`.
+- **Signature** : avec la clé que donne la fabrication commune (§ 8). Sans elle, l'app devient une app d'essai (`….dev`, version `-dev`), signée avec une clé publique : elle s'installe à côté de la vraie et ne peut pas la remplacer.
+- **« Quoi de neuf »** : copie dans l'APK le `CHANGELOG.md` qui est à la racine du projet Gradle.
+- **Traductions** : un texte qui n'existe que dans une langue arrête `assembleRelease`. Un texte à ne pas traduire porte `translatable="false"`.
+- **Réglages** : Java 17, `BuildConfig`, Compose si son plugin est là, prête pour F-Droid.
+
+Dans une app qui a déjà tout cela : retirer ses blocs `signingConfigs`, `compileOptions`, `kotlinOptions`, `buildFeatures`, `dependenciesInfo`, sa copie du journal, son calcul de version et sa clé d'essai, puis le réglage `signature` de son workflow (§ 8). **La vraie clé ne change pas** : mettre d'abord son empreinte dans `empreinte-certificat`, pour que rien ne soit publié en cas d'erreur.
+
+Dans chaque workflow qui compile l'app sans passer par la fabrication commune, faire récupérer le sous-module (`submodules: true` dans `actions/checkout`). Sans cela, la fabrication échoue avec « Project directory … kit-base does not exist ».
 
 ## 5. Utiliser le kit
 
@@ -125,12 +144,6 @@ jobs:
       nom: Paillasson             # titre des versions
       fichier: Paillasson.apk     # NomDeLApp.apk
       essais: testReleaseUnitTest # tâches Gradle lancées avant la fabrication
-      # Variables que le build.gradle de l'app lit pour signer, sous ses propres noms :
-      signature: |
-        KEYSTORE_FILE=fichier
-        KEYSTORE_PASSWORD=mot-de-passe
-        KEY_ALIAS=alias
-        KEY_PASSWORD=mot-de-passe-cle
     # Sans KEY_ALIAS valable, la fabrication prend la première clé du fichier ;
     # sans KEY_PASSWORD, le mot de passe du fichier.
     secrets:
@@ -143,14 +156,17 @@ jobs:
 
 Autres réglages, si besoin : `dossier` (projet Gradle ailleurs qu'à la racine), `tache` et `sortie` (autre tâche ou autre APK, par exemple une variante), `tache-essai` et `sortie-essai` (un autre APK pour les demandes de fusion, par exemple celui de debug), `joindre` (d'autres fichiers à joindre à la version, comme `mapping.txt`), `java` (17 par défaut), `empreinte-certificat` (refuser de publier si le certificat n'est pas le bon), `empreinte-contenu` (pour un passage programmé : ne publier que si le contenu a changé).
 
-Dans le `build.gradle` de l'app, la version a la forme `X.Y.N` :
+Une app qui signe à sa façon (sans `gradle/commun/app.gradle`) dit sous quels noms elle lit la clé, avec `signature` :
 
-```kotlin
-val numeroFabrication = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
-// …
-versionCode = numeroFabrication            // + un décalage fixe si l'app avait déjà un versionCode plus grand
-versionName = "0.5.$numeroFabrication"     // « 0.5 » : X.Y, décidé à la main
+```yaml
+      signature: |
+        MON_FICHIER=fichier
+        MON_MOT_DE_PASSE=mot-de-passe
+        MON_ALIAS=alias
+        MON_MOT_DE_PASSE_CLE=mot-de-passe-cle
 ```
+
+Avant de publier, la fabrication vérifie que l'APK est bien signé avec la clé des Secrets.
 
 ## 9. Se connecter à un Nextcloud (`kit-nextcloud`)
 
@@ -230,27 +246,7 @@ EcranAPropos(
 )
 ```
 
-**Quoi de neuf** — `EcranQuoiDeNeuf(onRetour = …)` lit le `CHANGELOG.md` du dépôt, que la fabrication doit copier dans l'APK. Dans `app/build.gradle.kts` :
-
-```kotlin
-abstract class CopierJournal : DefaultTask() {
-    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val journal: RegularFileProperty
-    @get:OutputDirectory abstract val sortie: DirectoryProperty
-
-    @TaskAction fun copier() {
-        journal.get().asFile.copyTo(sortie.get().asFile.resolve("CHANGELOG.md"), overwrite = true)
-    }
-}
-
-androidComponents {
-    onVariants { variant ->
-        val copie = tasks.register<CopierJournal>("copierJournal${variant.name.replaceFirstChar { it.uppercase() }}") {
-            journal.set(rootProject.layout.projectDirectory.file("CHANGELOG.md"))
-        }
-        variant.sources.assets?.addGeneratedSourceDirectory(copie, CopierJournal::sortie)
-    }
-}
-```
+**Quoi de neuf** — `EcranQuoiDeNeuf(onRetour = …)` lit le `CHANGELOG.md` du dépôt, que `gradle/commun/app.gradle` copie dans l'APK (§ 4).
 
 **Langue** — `SectionLangue()` dans les réglages, après `SectionApparence`. Rien à enregistrer : Android 13 et plus garde le choix, le kit s'en charge avant. Pour une app qui accepte Android 12 ou plus ancien, ajouter dans son activité :
 

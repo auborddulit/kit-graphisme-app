@@ -11,6 +11,7 @@ Le look commun de mes apps Android : couleurs, police, composants, écrans de r�
 - [`kit-base/`](kit-base) : couleurs, police Outfit et textes communs (français et anglais), pour toutes les apps et leurs widgets.
 - [`kit-compose/`](kit-compose) : le thème et les composants Jetpack Compose (en-têtes, cartes, boutons, réglages, À propos, Quoi de neuf, langue, bandeau, panneau, filtres…).
 - [`kit-nextcloud/`](kit-nextcloud) : la connexion à un serveur Nextcloud, pour les apps qui en ont besoin. C'est la seule brique qui a accès à Internet.
+- [`gradle/commun/`](gradle/commun) : la fabrication commune des apps (version, signature, journal, contrôle des traductions). `essai.keystore` est une clé d'essai publique : elle ne signe que des apps d'essai.
 - [`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md) : comment brancher le kit dans une app (sous-module Git).
 
 ## Apps concernées
