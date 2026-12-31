@@ -1,0 +1,23 @@
+{
+  "_lisezmoi": "La couleur de fond de l'icône de chaque app (guide de style, § 2). La clé est le nom du dessin : branding/arcticons/<clé>.svg. « cible » : taille visée d'un dessin compact, quand la taille commune (36) ne convient pas. « pixels » : l'icône de l'app n'est pas au trait, l'outil ne la fabrique pas.",
+  "trait": "#14181A",
+  "apps": {
+    "the_french_tchou": {"nom": "The French Tchou", "fond": "#FF7AA8"},
+    "dirty_hurry": {"nom": "Dirty Hurry", "fond": "#FFC21A"},
+    "ticketoscope": {"nom": "Ticketoscope", "fond": "#6FA8FF"},
+    "task_norris": {"nom": "Task Norris", "fond": "#FF6B5E"},
+    "mardi_mcfly": {"nom": "Mardi McFly", "fond": "#1FD6B5"},
+    "indiana_notes": {"nom": "Indiana Notes", "fond": "#D9A066"},
+    "magnum_pa": {"nom": "Magnum P.A.", "fond": "#FF8AE2"},
+    "mailgyver": {"nom": "MailGyver", "fond": "#9D92FF"},
+    "john_mcclean": {"nom": "John McClean", "fond": "#B4C6D0"},
+    "harry_popote": {"nom": "Harry Popote", "fond": "#C77DFF"},
+    "all_your_tank": {"nom": "All Your Tank", "fond": "#000000", "pixels": true},
+    "data_vador": {"nom": "Data Vador", "fond": "#F4F1E8", "cible": 31.6},
+    "gust_busters": {"nom": "Gust Busters", "fond": "#35CFFF"},
+    "mairie_poppins": {"nom": "Mairie Poppins", "fond": "#D9B8FF"},
+    "paillasson": {"nom": "Paillasson", "fond": "#FF9233"},
+    "inspector_widget": {"nom": "Inspector Widget", "fond": "#B4E62E"},
+    "trait_d_union": {"nom": "Trait d'Union", "fond": "#4FE07A"}
+  }
+}

@@ -187,3 +187,23 @@ val pilote = PiloteConnexion(
 **Pour que les utilisateurs restent connectés** quand l'app avait déjà un coffre au même format (Indiana Notes) : lui donner les anciens noms, `Coffre(context, fichier = "coffre", alias = "indiana_coffre")`. Sinon, l'utilisateur se reconnecte une fois après la mise à jour : le dire dans la demande de fusion.
 
 **Essais automatiques de l'app :** `Coffre(rangement, chiffre)` et `PiloteConnexion(…)` acceptent un faux rangement, un faux chiffrement et un faux serveur (`Http`), comme dans les essais du kit (`kit-nextcloud/src/test/`).
+
+## 10. Fabriquer l'icône de l'app
+
+Les règles sont dans le guide, § 2. La couleur de fond de chaque app est dans `outils/icones.json` du kit : une nouvelle app s'y ajoute d'abord, ainsi que dans le tableau du guide.
+
+À la racine de l'app, avec `data_vador` comme exemple :
+
+```bash
+python3 kit-graphisme-app/outils/icones.py harmoniser branding/arcticons/data_vador.svg
+python3 kit-graphisme-app/outils/icones.py fabriquer data_vador branding/arcticons/data_vador.svg app/src/main/res
+```
+
+L'outil écrit `drawable/ic_launcher_foreground.xml`, `values/icone_fond.xml` et `mipmap-anydpi-v26/ic_launcher.xml`. Ensuite :
+
+- **retirer les anciens fichiers d'icône** : les autres `ic_launcher*` (`mipmap-anydpi`, `mipmap-anydpi-v33`, `ic_launcher_round`, `ic_launcher_monochrome`, `ic_launcher_background`…) et l'ancienne couleur de fond. Attention, un `mipmap-anydpi-v33` oublié passerait devant la nouvelle icône. Garder les images PNG si l'app accepte Android 7 ou plus ancien, et les refaire ;
+- dans `AndroidManifest.xml`, `android:icon` et `android:roundIcon` valent tous deux `@mipmap/ic_launcher` ;
+- vérifier que rien d'autre dans l'app n'emploie les fichiers retirés (notification, écran de démarrage, en-tête) ;
+- refaire `docs/icon.png`.
+
+**Mardi McFly** : harmoniser aussi ses 31 dessins du jour (`branding/arcticons/mardi_mcfly_*.svg`).
