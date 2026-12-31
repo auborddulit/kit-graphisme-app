@@ -177,7 +177,7 @@ val pilote = PiloteConnexion(
 
 - **Pas encore connecté** (`pilote.comptes` est vide) : `EcranConnexionNextcloud(pilote, icone, debutNom, finNom, phrase, appServeur = "Notes")`. C'est l'écran du kit, déjà relié : rien d'autre à brancher.
 - **Parler au serveur** : `pilote.compte` donne le serveur, le nom d'utilisateur et le mot de passe d'application ; `authBasic(utilisateur, motDePasse)` fabrique l'en-tête à envoyer. L'app garde ses propres appels (avec `HttpJava` ou avec sa bibliothèque réseau).
-- **Le serveur refuse** (réponse 401) : montrer `CarteReconnexion(onReconnecter = { pilote.demarrer(compte.serveur) })`, puis l'écran de connexion. Rien n'est effacé.
+- **Le serveur refuse** (réponse 401) : montrer `CarteReconnexion(onReconnecter = { pilote.demarrer(compte.serveur) })`, puis l'écran de connexion tant que `pilote.etat` n'est pas revenu à `EtatConnexion.Saisie()`, avec `adresseDeDepart = compte.serveur` et `onFermer = {}` : le bouton « Annuler » ramène alors à l'app. Rien n'est effacé.
 - **Réglages** : `SectionCompte(Adresse.nomAffiche(compte.serveur), compte.utilisateur, onDeconnecter = …)`.
 - **Se déconnecter** : après `BoiteDeconnexion`, appeler `pilote.deconnecter(compte)`, puis effacer les données de l'app.
 - **Plusieurs comptes** (`unSeulCompte = false`) : `pilote.comptes` donne la liste ; une nouvelle connexion s'ajoute aux autres.

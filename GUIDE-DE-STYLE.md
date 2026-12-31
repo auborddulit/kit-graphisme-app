@@ -240,7 +240,7 @@ Pour toute app qui range ses données sur un serveur Nextcloud. Les écrans, les
 1. **L'adresse du serveur** : un seul champ, vide, avec `https://cloud.exemple.org` en exemple grisé, une phrase qui dit ce que l'app range sur le serveur, un seul bouton « Se connecter » et une phrase d'aide.
 2. **L'attente du navigateur** : « Termine la connexion sur la page de ton serveur, dans le navigateur, puis reviens ici », avec « Rouvrir la page » et « Annuler ».
 3. **Les erreurs**, en rouge sous le champ (tableau ci-dessous).
-4. **La reconnexion** : quand le serveur n'accepte plus l'app, une carte « Ton serveur refuse la connexion » en haut de l'accueil, avec « Se reconnecter ». Rien n'est effacé.
+4. **La reconnexion** : quand le serveur n'accepte plus l'app, une carte « Ton serveur refuse la connexion » en haut de l'accueil, avec « Se reconnecter ». Rien n'est effacé. Si la reconnexion échoue, l'écran de l'adresse a en plus un bouton « Annuler », qui ramène à l'app.
 5. **La section « Compte »**, en tête des réglages (§ 7) : « Serveur Nextcloud », avec le serveur et le nom d'utilisateur, puis « Se déconnecter ».
 6. **La boîte « Se déconnecter ? »** : ce qui est effacé du téléphone, ce qui reste sur le serveur et, en rouge, le nombre de changements pas encore envoyés.
 
