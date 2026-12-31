@@ -36,7 +36,7 @@ val Outfit = FontFamily(
 val couleurSystemeDisponible: Boolean get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 private val LocalKitCouleurs = staticCompositionLocalOf {
-    kitCouleurs(teintesFixes(Accent.TORRENT, sombre = false), sombre = false)
+    kitCouleurs(teintesFixes(Accent.TORRENT, sombre = false), teintesFixes(Accent.TORRENT, sombre = true).accent, sombre = false)
 }
 
 /** Accès aux couleurs du kit dans un écran : `Kit.couleurs.accent`, `Kit.couleurs.texteSecondaire`… */
@@ -93,12 +93,14 @@ fun KitTheme(
         ModeTheme.SOMBRE -> true
     }
     var teintes = teintesFixes(accent, sombre)
+    var accentInverse = teintesFixes(accent, !sombre).accent
     if (accent == Accent.SYSTEME && couleurSystemeDisponible) {
         val ctx = LocalContext.current
         val dyn: ColorScheme = if (sombre) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
         teintes = Teintes(dyn.primary, dyn.primaryContainer, dyn.onPrimaryContainer, dyn.onPrimary)
+        accentInverse = (if (sombre) dynamicLightColorScheme(ctx) else dynamicDarkColorScheme(ctx)).primary
     }
-    val c = kitCouleurs(teintes, sombre)
+    val c = kitCouleurs(teintes, accentInverse, sombre)
 
     val base = if (sombre) darkColorScheme() else lightColorScheme()
     val schema = base.copy(
@@ -117,7 +119,7 @@ fun KitTheme(
         surfaceContainerHigh = c.carte, surfaceContainerHighest = c.carte,
         outline = c.texteAttenue, outlineVariant = c.separateur,
         error = c.erreur, onError = c.fond,
-        inversePrimary = c.accent,
+        inverseSurface = c.fondInverse, inverseOnSurface = c.texteInverse, inversePrimary = c.accentInverse,
     )
 
     val view = LocalView.current

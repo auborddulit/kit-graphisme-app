@@ -18,7 +18,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,19 +28,10 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import io.github.auborddulit.kit.base.R
 
 // Connexion à un Nextcloud (guide, § 10) : l'affichage commun à toutes les apps.
@@ -106,22 +96,7 @@ fun EcranConnexion(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(56.dp))
-        Icon(icone, contentDescription = null, tint = c.texte, modifier = Modifier.size(64.dp))
-        Spacer(Modifier.height(20.dp))
-        Text(
-            buildAnnotatedString {
-                withStyle(SpanStyle(fontFamily = Outfit, fontWeight = FontWeight.Light, color = c.texteSecondaire)) { append(debutNom) }
-                withStyle(SpanStyle(fontFamily = Outfit, fontWeight = FontWeight.Bold, color = c.accent)) { append(finNom) }
-            },
-            fontSize = 28.sp, textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { contentDescription = debutNom + finNom; heading() },
-        )
-        if (signature != null) {
-            Text(
-                signature, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic,
-                color = c.texteSecondaire, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp),
-            )
-        }
+        Blason(icone, debutNom, finNom, signature = signature)
         Spacer(Modifier.height(40.dp))
 
         if (etat is EtatConnexion.Attente) {

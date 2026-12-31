@@ -35,6 +35,8 @@
     <string name="kit_accent_aide_sans_systeme">Système · torrent, ton téléphone ne donne pas de couleur</string>
 
     <string name="kit_langue_systeme">Système</string>
+    <!-- La langue de ces textes, pour choisir celle du journal des versions. -->
+    <string name="kit_code_langue">fr</string>
 
     <string name="kit_fond">Fond</string>
     <string name="kit_fond_opaque">Opaque</string>
@@ -52,6 +54,10 @@
     <string name="kit_code_source">Code source</string>
     <string name="kit_auteur">Auteur</string>
     <string name="kit_bibliotheques">Bibliothèques</string>
+    <string name="kit_outfit">Outfit (police)</string>
+    <string name="kit_merci">Merci à</string>
+    <string name="kit_rien_d_autre">Rien d\'autre ne sort de ton téléphone.</string>
+    <string name="kit_quoi_de_neuf_vide">Le journal des versions est vide.</string>
 
     <!-- Connexion à un Nextcloud (guide, § 10). Mêmes mots dans toutes les apps. -->
     <string name="kit_connexion_adresse">Adresse du serveur</string>

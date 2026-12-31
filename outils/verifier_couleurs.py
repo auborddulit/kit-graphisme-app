@@ -70,6 +70,17 @@ for theme, d in xml.items():
         if r < mini:
             erreurs.append(f"{theme} : {x} sur {y} = {r:.2f}:1, il faut au moins {mini}:1")
 
+# Bandeau du bas : couleurs inversées, et l'accent de l'autre thème pour l'action.
+for theme, partie, autre in (("sombre", parties[-2], "clair"), ("clair", parties[-1], "sombre")):
+    fond, texte = (re.search(nom + r" = Color\(0xFF(\w{6})\)", partie) for nom in ("fondInverse", "texteInverse"))
+    if not fond or not texte:
+        erreurs.append(f"{theme} : couleurs inversées introuvables dans Couleurs.kt")
+        continue
+    for nom, valeur in [("texteInverse", texte.group(1))] + [(f"kit_{a} ({autre})", xml[autre][f"kit_{a}"]) for a in ACCENTS]:
+        r = contraste(valeur, fond.group(1))
+        if r < 4.5:
+            erreurs.append(f"{theme} : {nom} sur fondInverse = {r:.2f}:1, il faut au moins 4.5:1")
+
 if erreurs:
     print("Couleurs : problèmes trouvés")
     for e in erreurs:

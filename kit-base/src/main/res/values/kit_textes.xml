@@ -35,6 +35,10 @@
     <string name="kit_accent_aide_sans_systeme">System · torrent, your phone has no wallpaper color</string>
 
     <string name="kit_langue_systeme">System</string>
+    <string name="kit_langue_francais" translatable="false">Français</string>
+    <string name="kit_langue_anglais" translatable="false">English</string>
+    <!-- The language of these texts, used to pick the one of the changelog. -->
+    <string name="kit_code_langue">en</string>
 
     <string name="kit_fond">Background</string>
     <string name="kit_fond_opaque">Opaque</string>
@@ -52,6 +56,10 @@
     <string name="kit_code_source">Source code</string>
     <string name="kit_auteur">Author</string>
     <string name="kit_bibliotheques">Libraries</string>
+    <string name="kit_outfit">Outfit (font)</string>
+    <string name="kit_merci">Thanks to</string>
+    <string name="kit_rien_d_autre">Nothing else leaves your phone.</string>
+    <string name="kit_quoi_de_neuf_vide">The changelog is empty.</string>
 
     <!-- Logging in to a Nextcloud server (style guide, § 10). Same words in every app. -->
     <string name="kit_connexion_adresse">Server address</string>

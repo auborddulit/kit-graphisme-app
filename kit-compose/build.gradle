@@ -40,6 +40,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    testOptions {
+        // Les essais d'écran (Robolectric) lisent les textes et les couleurs du kit.
+        unitTests.includeAndroidResources = true
+    }
 }
 
 // Avant la version 9, le Kotlin doit viser la même version de Java que le reste.
@@ -62,4 +66,10 @@ dependencies {
     api 'androidx.compose.ui:ui'
     implementation 'androidx.compose.foundation:foundation'
     implementation 'androidx.core:core-ktx:1.13.1'
+
+    // Essais des écrans sur un faux téléphone, sans rien ajouter aux apps.
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'androidx.test:core:1.6.1'
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
 }

@@ -84,6 +84,11 @@ class Screen:
             "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
             "palette": '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-2-.5-1.2.3-2.4 1.6-2.4H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="14.5" cy="7" r="1"/>',
             "pen": '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+            "trash": '<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9L17.5 7M10 11v5M14 11v5"/>',
+            "share": '<path d="M12 15V4M8 8l4-4 4 4M5 13v6.5h14V13"/>',
+            "star": '<path d="M12 4l2.4 5 5.4.7-4 3.8 1 5.5-4.8-2.7-4.8 2.7 1-5.5-4-3.8 5.4-.7z"/>',
+            "down": '<path d="M6 9l6 6 6-6"/>',
+            "up": '<path d="M6 15l6-6 6 6"/>',
             "sandwich": '<path d="M3.5 9.5C3.5 6 7 4 12 4s8.5 2 8.5 5.5v1H3.5z"/><path d="M3 13.5c2 1.3 3.5-1 5.5 0s3.5-1 5.5 0 3.5-1 5.5 0"/><path d="M3.5 17h17v1.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/>',
         }[name]
         self.add(g + p + "</g>")
@@ -505,12 +510,170 @@ def deconnexion(th):
     return s
 
 
+def blason(s, y, leger, gras, signature, icone="pen"):
+    c = s.c
+    s.icon(icone, 174, y, c.text, 64, 1.2)
+    s.add(f'<text x="206" y="{y + 100}" font-family="Outfit" font-size="28" text-anchor="middle" xml:space="preserve">'
+          f'<tspan font-weight="300" fill="{c.muted}">{escape(leger)}</tspan><tspan font-weight="700" fill="{c.accent}">{escape(gras)}</tspan></text>')
+    s.add(t(206, y + 126, signature, 15, c.muted, 400, "middle", italic=True))
+
+
+def a_propos_commun(th):
+    """À propos, fourni par le kit : l'app ne donne que ses textes."""
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("À propos")
+    blason(s, 108, "Indiana ", "Notes", "Sa place est dans un carnet !")
+    s.rect(16, 264, 380, 113, 16, c.card)
+    s.row(264, 56, "Version", value="0.1.14", chevron=False); s.sep(320); s.row(321, 56, "Quoi de neuf")
+    s.section(406, "Ce que l'appli envoie sur Internet")
+    s.rect(16, 418, 380, 76, 16, c.card)
+    s.row(418, 76, "Ton serveur Nextcloud", "cloud.exemple.org · pour lire et ranger tes notes.", chevron=False)
+    s.add(t(26, 514, "Rien d'autre ne sort de ton téléphone.", 12.5, c.muted))
+    s.rect(16, 534, 380, 227, 16, c.card)
+    for i, (n, v, ch) in enumerate([("Licence", "GPL-3.0", True), ("Code source", "GitHub", True), ("Auteur", "auborddulit", False), ("Bibliothèques", "8", False)]):
+        if i: s.sep(534 + i * 57 - 1)
+        s.row(534 + i * 57, 56, n, value=v if n != "Bibliothèques" else None, chevron=ch)
+    s.add(t(352, 738, "8", 14, c.muted, 400, "end")); s.icon("down", 360, 721, c.faded)
+    s.section(792, "Merci à")
+    s.rect(16, 804, 380, 60, 16, c.card)
+    s.row(804, 60, "Nextcloud Notes", "L'app d'origine, GPL-3.0")
+    s.navpill()
+    return s
+
+
+def a_propos_variante(th):
+    """Les parties facultatives : l'encadré, et les bibliothèques dépliées."""
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("À propos")
+    blason(s, 108, "Mairie ", "Poppins", "Ta commune, sans prise de tête.", "home")
+    s.rect(16, 260, 380, 88, 16, c.soft)
+    s.add(t(32, 290, "Une appli non officielle", 16, c.softText, 500))
+    s.add(t(32, 312, "Elle n'est faite ni par ta mairie ni par l'État. En cas", 13, c.softText))
+    s.add(t(32, 330, "de danger, suis les consignes officielles.", 13, c.softText))
+    s.rect(16, 364, 380, 488, 16, c.card)
+    y = 364
+    for n, v in (("Licence", "AGPL-3.0"), ("Code source", "GitHub")):
+        s.row(y, 56, n, value=v); s.sep(y + 56); y += 57
+    s.row(y, 56, "Auteur", value="auborddulit", chevron=False); s.sep(y + 56); y += 57
+    s.row(y, 56, "Bibliothèques", chevron=False); s.add(t(352, y + 33, "5", 14, c.muted, 400, "end")); s.icon("up", 360, y + 16, c.faded); y += 57
+    for n, l in (("Jetpack Compose, AndroidX", "Apache 2.0"), ("Kotlin, coroutines", "Apache 2.0"), ("jsoup", "MIT"), ("Kit graphisme", "MIT"), ("Outfit (police)", "SIL OFL 1.1")):
+        s.add(t(32, y + 22, n, 14.5, c.text)); s.add(t(32, y + 40, l, 12.5, c.muted)); y += 50
+    s.navpill()
+    return s
+
+
+def quoi_de_neuf(th):
+    """Quoi de neuf : le journal CHANGELOG.md, dans la langue de l'app."""
+    s = Screen(th); c = s.c
+    s.statusbar(); s.sub_header("Quoi de neuf")
+    y = 128
+    for titre, lignes_ in (("0.3 · janvier 2027", [["Les notes s'ouvrent plus vite."], ["Un appui long sur une note ouvre", "ses actions."]]),
+                           ("0.2 · décembre 2026", [["Nouvelle connexion à ton serveur, avec", "des messages plus précis."], ["Tu peux revenir à tes notes si la", "reconnexion échoue."], ["Nouvelle icône, sur fond sable."]]),
+                           ("0.1 · décembre 2026", [["Première version : tes notes rangées", "sur ton serveur Nextcloud."], ["Un éditeur de texte riche, sans", "symboles."], ["Tout marche hors ligne."]])):
+        h = 24 + sum(len(l) * 21 + 10 for l in lignes_) - 2
+        s.section(y, titre); s.rect(16, y + 12, 380, h, 16, c.card)
+        yy = y + 12 + 31
+        for l in lignes_:
+            s.add(t(32, yy, "•", 15, c.muted))
+            for m in l: s.add(t(48, yy, m, 15, c.text)); yy += 21
+            yy += 10
+        y += h + 40
+    s.navpill()
+    return s
+
+
+# Les accents pleins (kit-base), pour les points et la pastille choisie d'une catégorie.
+PLEIN = {
+    "clair": {"grenat": "#9C144A", "abricot": "#B25200", "genet": "#806704", "sapin": "#09633D", "torrent": "#027493", "gentiane": "#4A38C8"},
+    "sombre": {"grenat": "#F58CA6", "abricot": "#FFA571", "genet": "#F8D14F", "sapin": "#75D5A0", "torrent": "#77D2F5", "gentiane": "#9BA1FB"},
+}
+FILTRES = (("Toutes", None, 76), ("Favoris", None, 81), ("Maison", "torrent", 98), ("Travail", "gentiane", 96), ("Lecture", "grenat", 98),
+           ("Cuisine", "abricot", 100), ("Famille", "genet", 98), ("Jardin", "sapin", 93))
+
+
+def filtres(s, y=184, choisi="Toutes", liste=FILTRES):
+    """La rangée de filtres, qui défile de côté. La pastille choisie prend la couleur de sa catégorie, sinon l'accent de l'app."""
+    c = s.c; x = 16
+    for n, acc, l in liste:
+        plein = PLEIN[s.th][acc] if acc else c.accent
+        s.rect(x, y, l, 40, 20, plein if n == choisi else c.card)
+        if acc and n != choisi: s.add(f'<circle cx="{x + 21}" cy="{y + 20}" r="5" fill="{plein}"/>')
+        tx = x + l / 2 if n == choisi else x + (34 if acc else 16)
+        s.add(t(tx, y + 25, n, 14, c.on if n == choisi else c.text, 500, "middle" if n == choisi else "start")); x += l + 8
+
+
+def filtre_categorie(th):
+    """Une catégorie choisie : la pastille prend sa couleur."""
+    s = Screen(th)
+    entete_notes(s)
+    s.section(200, "« Toutes » : l'accent de l'app"); filtres(s, 214)
+    s.section(290, "Une catégorie : sa couleur")
+    for i, n in enumerate(("Maison", "Travail", "Lecture", "Cuisine", "Famille", "Jardin")):
+        k = next(j for j, f in enumerate(FILTRES) if f[0] == n)
+        filtres(s, 304 + i * 56, n, FILTRES[:2] + FILTRES[k:] + FILTRES[2:k])
+    s.section(664, "Une catégorie sans couleur : l'accent de l'app")
+    filtres(s, 678, "Divers", FILTRES[:2] + (("Divers", None, 76),) + FILTRES[2:])
+    s.navpill()
+    return s
+
+
+def liste_notes(s, notes):
+    filtres(s)
+    for i, (titre, lignes_, cat, acc) in enumerate(notes):
+        x = 16 + (i % 2) * 196; y = 240 + (i // 2) * 152
+        doux, texte = DOUX[s.th][acc] if acc else (s.c.card, None)
+        s.rect(x, y, 184, 140, 16, doux); s.add(t(x + 14, y + 32, titre, 16, s.c.text, 500))
+        for j, l in enumerate(lignes_): s.add(t(x + 14, y + 56 + j * 18, l, 13, s.c.muted))
+        if cat: s.add(t(x + 14, y + 120, cat, 12.5, texte, 500))
+
+
+def bandeau(th):
+    """Le bandeau du bas : couleurs inversées, action dans l'accent de l'autre thème."""
+    s = Screen(th); c = s.c
+    entete_notes(s); liste_notes(s, NOTES[1:7])
+    fond, texte, action = ("#1E1E1E", "#FFFFFF", THEMES["sombre"]["accent"]) if th == "clair" else ("#F3F3F3", "#14181A", THEMES["clair"]["accent"])
+    s.fab("Écrire", 396, 748)
+    s.rect(16, 820, 380, 56, 14, fond)
+    s.add(t(32, 853, "Note supprimée", 15, texte)); s.add(t(380, 853, "Annuler", 15, action, 500, "end"))
+    s.navpill()
+    return s
+
+
+def panneau(th):
+    """Le panneau qui monte du bas : les actions d'un élément, « Supprimer » en dernier et en rouge."""
+    s = Screen(th); c = s.c
+    entete_notes(s); liste_notes(s, NOTES[:8])
+    s.add(f'<rect width="{W}" height="{H}" fill="#000000" opacity="{0.45 if th == "clair" else 0.6}"/>')
+    haut = 490; s.rect(0, haut, W, H - haut + 30, 24, c.bg if th == "clair" else c.card)
+    s.rect(190, haut + 12, 32, 4, 2, c.faded)
+    s.add(t(24, haut + 50, "Liste de courses", 18, c.text, 500)); s.add(t(24, haut + 72, "Maison · modifiée hier", 13, c.muted))
+    for i, (ic, n) in enumerate((("pen", "Modifier"), ("star", "Mettre en favori"), ("tag", "Changer de catégorie"), ("share", "Partager"), ("trash", "Supprimer"))):
+        y = haut + 92 + i * 60; col = c.danger if n == "Supprimer" else c.text
+        if i: s.sep(y, 24, 364)
+        s.icon(ic, 24, y + 18, col if n == "Supprimer" else c.muted); s.add(t(64, y + 35, n, 16, col))
+    s.navpill()
+    return s
+
+
+def ecran_vide(th):
+    """Rien à montrer : dire pourquoi, et quoi faire."""
+    s = Screen(th); c = s.c
+    entete_notes(s)
+    s.rect(158, 360, 96, 96, 48, c.soft); s.icon("pen", 184, 386, c.softText, 44, 1.4)
+    s.add(t(206, 496, "Aucune note pour l'instant", 18, c.text, 500, "middle"))
+    centre(s, 524, ["Tes notes s'afficheront ici, sur ton téléphone", "et sur ton serveur."], 14.5, c.muted, 21)
+    s.fab("Écrire", 396, 812); s.navpill()
+    return s
+
+
 def main():
     SCREENS = [("01-accueil", accueil), ("02-reglages", reglages), ("03-a-propos", apropos), ("04-reglage-widget", widget),
                ("05-tuiles-teintees", tuiles), ("06-lignes-pastilles", lignes),
                ("07-connexion-adresse", connexion_adresse), ("08-connexion-attente", connexion_attente),
                ("09-connexion-erreur", connexion_erreur), ("10-reconnexion", reconnexion),
-               ("11-reglages-compte", reglages_compte), ("12-deconnexion", deconnexion)]
+               ("11-reglages-compte", reglages_compte), ("12-deconnexion", deconnexion),
+               ("14-a-propos", a_propos_commun), ("15-a-propos-variante", a_propos_variante), ("16-quoi-de-neuf", quoi_de_neuf),
+               ("17-bandeau", bandeau), ("18-panneau", panneau), ("19-ecran-vide", ecran_vide), ("20-filtres", filtre_categorie)]
     for name, fn in SCREENS:
         svgs = []
         for th in THEMES:

@@ -52,20 +52,29 @@ data class KitCouleurs(
     /** Erreur, retard, suppression : ne change jamais avec l'accent. */
     val erreur: Color,
     val sombre: Boolean,
+    /** Fond du bandeau du bas : sombre en thème clair, clair en thème sombre. */
+    val fondInverse: Color = texte,
+    /** Texte posé sur [fondInverse]. */
+    val texteInverse: Color = fond,
+    /** L'accent de l'autre thème, pour l'action (« Annuler ») posée sur [fondInverse]. */
+    val accentInverse: Color = fond,
 )
 
-internal fun kitCouleurs(t: Teintes, sombre: Boolean): KitCouleurs = if (sombre) {
+/** [accentInverse] : le même accent, dans l'autre thème. */
+internal fun kitCouleurs(t: Teintes, accentInverse: Color, sombre: Boolean): KitCouleurs = if (sombre) {
     KitCouleurs(
         fond = Color(0xFF000000), carte = Color(0xFF161616), texte = Color(0xFFECEFEE),
         texteSecondaire = Color(0xFFA3ADB0), texteAttenue = Color(0xFF6F7A7E), separateur = Color(0xFF2A3134),
         accent = t.accent, accentDoux = t.doux, texteAccentDoux = t.texteDoux, surAccent = t.surAccent,
-        erreur = Color(0xFFF2B8B5), sombre = true,
+        erreur = Color(0xFFF2B8B5),
+        fondInverse = Color(0xFFF3F3F3), texteInverse = Color(0xFF14181A), accentInverse = accentInverse, sombre = true,
     )
 } else {
     KitCouleurs(
         fond = Color(0xFFFFFFFF), carte = Color(0xFFF3F3F3), texte = Color(0xFF14181A),
         texteSecondaire = Color(0xFF566064), texteAttenue = Color(0xFF798286), separateur = Color(0xFFDFE3E1),
         accent = t.accent, accentDoux = t.doux, texteAccentDoux = t.texteDoux, surAccent = t.surAccent,
-        erreur = Color(0xFFB3261E), sombre = false,
+        erreur = Color(0xFFB3261E),
+        fondInverse = Color(0xFF1E1E1E), texteInverse = Color(0xFFFFFFFF), accentInverse = accentInverse, sombre = false,
     )
 }
