@@ -2,6 +2,9 @@ package io.github.auborddulit.kit
 
 import android.app.Application
 import android.content.ComponentName
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -14,15 +17,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -60,8 +63,13 @@ class EcransTest {
     @get:Rule(order = 1)
     val regle = createComposeRule()
 
+    private lateinit var vue: View
+
     private fun afficher(sombre: Boolean = false, contenu: @Composable () -> Unit) {
-        regle.setContent { KitTheme(if (sombre) ModeTheme.SOMBRE else ModeTheme.CLAIR, Accent.TORRENT) { contenu() } }
+        regle.setContent {
+            vue = LocalView.current
+            KitTheme(if (sombre) ModeTheme.SOMBRE else ModeTheme.CLAIR, Accent.TORRENT) { contenu() }
+        }
         regle.waitForIdle()
     }
 
@@ -93,16 +101,16 @@ class EcransTest {
 
     @Test fun `avec Annuler, 8 secondes, et le bouton remonte au-dessus`() {
         ecranAvecBandeau()
-        val avant = regle.onNodeWithText("Écrire").getUnclippedBoundsInRoot()
+        val avant = regle.onNodeWithContentDescription("Écrire").getUnclippedBoundsInRoot()
         regle.runOnUiThread { portee.launch { bandeau.montrer("Note supprimée", action = "Annuler") } }
         regle.mainClock.advanceTimeBy(7_000)
         val message = regle.onNodeWithText("Note supprimée").getUnclippedBoundsInRoot()
-        val bouton = regle.onNodeWithText("Écrire").getUnclippedBoundsInRoot()
+        val bouton = regle.onNodeWithContentDescription("Écrire").getUnclippedBoundsInRoot()
         assertTrue("le bouton remonte", bouton.bottom < avant.bottom)
         assertTrue("le bouton est au-dessus du bandeau", bouton.bottom < message.top)
         regle.mainClock.advanceTimeBy(2_500)
         assertTrue(!present("Note supprimée"))
-        assertEquals(avant.bottom.value, regle.onNodeWithText("Écrire").getUnclippedBoundsInRoot().bottom.value, 1f)
+        assertEquals(avant.bottom.value, regle.onNodeWithContentDescription("Écrire").getUnclippedBoundsInRoot().bottom.value, 1f)
     }
 
     @Test fun `Annuler rend vrai, un nouveau message remplace l'ancien`() {
@@ -147,11 +155,13 @@ class EcransTest {
         assertEquals("jardin", appuiLong)
     }
 
-    /** La couleur de la pastille, juste avant le texte. */
+    /** La couleur de la pastille, juste au-dessus du texte. */
     private fun fondDe(nom: String): Color {
         regle.waitForIdle()
-        val image = regle.onNodeWithText(nom).captureToImage().asAndroidBitmap()
-        return Color(image.getPixel(image.width / 2, image.height / 2 - 34))
+        val place = regle.onNodeWithText(nom).fetchSemanticsNode().boundsInRoot
+        val image = Bitmap.createBitmap(vue.width, vue.height, Bitmap.Config.ARGB_8888)
+        regle.runOnUiThread { vue.draw(Canvas(image)) }
+        return Color(image.getPixel(place.center.x.toInt(), place.center.y.toInt() - 34))
     }
 
     // ----- Panneau

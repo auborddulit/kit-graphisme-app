@@ -259,7 +259,8 @@ fun BoutonFlottant(texte: String, onClick: () -> Unit, modifier: Modifier = Modi
         onClick = onClick, modifier = modifier,
         shape = RoundedCornerShape(18.dp),
         containerColor = c.accent, contentColor = c.surAccent,
-        icon = { Icon(icone, contentDescription = null) },
+        // Material cache le texte de ce bouton au lecteur d'écran : c'est l'icône qui le porte.
+        icon = { Icon(icone, contentDescription = texte) },
         text = { Text(texte, style = MaterialTheme.typography.labelLarge) },
     )
 }
