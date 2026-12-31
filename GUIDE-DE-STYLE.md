@@ -38,6 +38,7 @@ Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi,
   - le trait reste à 1 px, même quand le dessin est agrandi ;
   - moins de 3 % d'écart : on n'y touche pas ;
   - exception : la croix de Data Vador, qui remplit tous ses coins, vise 32,6 au lieu de 37.
+- **Taille dans l'icône de l'app** : le dessin est agrandi 1,25 fois. Exception : Mairie Poppins, 1,40 fois, parce que ses détails paraissaient trop petits.
 - **Le pack Trait d'Union** ([dépôt](https://github.com/auborddulit/trait-d-union)) rassemble ces dessins en un pack d'icônes, à utiliser comme pack d'appoint de Paillasson à côté d'Arcticons. Il les récupère seul dans chaque dépôt, à chaque fabrication et chaque semaine. Pour une **nouvelle app**, ajouter une ligne dans son `sources.json` : le dépôt, le nom du dessin, l'identifiant de l'app et son activité de lancement.
 - La licence des dessins Arcticons est **CC BY-SA 4.0**, celle d'Arcticons, pour pouvoir les y proposer.
 - Quand l'icône de l'app est déjà dans ce style, le même dessin peut servir de premier plan et de calque monochrome.

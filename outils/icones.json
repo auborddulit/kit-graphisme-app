@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "La couleur de fond de l'icône de chaque app (guide de style, § 2). La clé est le nom du dessin : branding/arcticons/<clé>.svg. « cible » : taille visée d'un dessin compact, quand la taille commune (36) ne convient pas. « pixels » : l'icône de l'app n'est pas au trait, l'outil ne la fabrique pas.",
+  "_lisezmoi": "La couleur de fond de l'icône de chaque app (guide de style, § 2). La clé est le nom du dessin : branding/arcticons/<clé>.svg. « cible » : taille visée d'un dessin compact, quand la taille commune (36) ne convient pas. « agrandissement » : celui du dessin dans l'icône de l'app, quand 1,25 ne convient pas. « pixels » : l'icône de l'app n'est pas au trait, l'outil ne la fabrique pas.",
   "trait": "#14181A",
   "apps": {
     "the_french_tchou": {"nom": "The French Tchou", "fond": "#FF7AA8"},
@@ -15,7 +15,7 @@
     "all_your_tank": {"nom": "All Your Tank", "fond": "#000000", "pixels": true},
     "data_vador": {"nom": "Data Vador", "fond": "#F4F1E8", "cible": 31.6},
     "gust_busters": {"nom": "Gust Busters", "fond": "#35CFFF"},
-    "mairie_poppins": {"nom": "Mairie Poppins", "fond": "#D9B8FF"},
+    "mairie_poppins": {"nom": "Mairie Poppins", "fond": "#D9B8FF", "agrandissement": 1.4},
     "paillasson": {"nom": "Paillasson", "fond": "#FF9233"},
     "inspector_widget": {"nom": "Inspector Widget", "fond": "#B4E62E"},
     "trait_d_union": {"nom": "Trait d'Union", "fond": "#4FE07A"}
