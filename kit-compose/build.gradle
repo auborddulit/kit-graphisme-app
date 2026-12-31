@@ -43,6 +43,11 @@ android {
     testOptions {
         // Les essais d'écran (Robolectric) lisent les textes et les couleurs du kit.
         unitTests.includeAndroidResources = true
+        unitTests.all { essai ->
+            essai.dependsOn('preparerFauxTelephone')
+            essai.systemProperty('robolectric.offline', 'true')
+            essai.systemProperty('robolectric.dependency.dir', layout.buildDirectory.dir('faux-telephone').get().asFile.path)
+        }
     }
 }
 
@@ -80,4 +85,18 @@ dependencies {
     testImplementation 'org.robolectric:robolectric:4.14.1'
     testImplementation 'androidx.test:core:1.6.1'
     testImplementation 'androidx.compose.ui:ui-test-junit4'
+}
+
+// Le faux Android des essais, téléchargé par Gradle (qui réessaie et garde une copie) et non par
+// Robolectric, dont le téléchargement échouait souvent. Versions liées à celle de Robolectric.
+configurations {
+    fauxTelephone { transitive = false }
+}
+dependencies {
+    fauxTelephone 'org.robolectric:android-all-instrumented:15-robolectric-12650502-i7'
+    fauxTelephone 'org.robolectric:android-all-instrumented:12-robolectric-7732740-i7'
+}
+tasks.register('preparerFauxTelephone', Sync) {
+    from configurations.fauxTelephone
+    into layout.buildDirectory.dir('faux-telephone')
 }
