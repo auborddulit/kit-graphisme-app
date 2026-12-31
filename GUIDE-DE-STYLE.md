@@ -92,7 +92,7 @@ Facultative. Si une app en a une, elle se dessine d'un seul trait d'épaisseur c
 
 Palette « Conflent » : des couleurs du pays. Contrastes vérifiés à chaque envoi par `outils/verifier_couleurs.py` : au moins 4,5:1 sur fond blanc, sur carte grise et sur fond noir. En thème clair, Genêt et Abricot tirent vers le brun : plus clairs, ils ne se liraient plus.
 
-Les anciens accents deviennent : Sarcelle → Torrent, Bleu → Gentiane, Prune → Grenat, Cuivre → Abricot, Ocre → Genêt, Vert → Sapin. Un choix déjà enregistré suit tout seul (`Accent.depuisCle`). Les anciens noms restent utilisables dans le code le temps que chaque app change ; une nouvelle app n'emploie que les nouveaux.
+Les anciens accents deviennent : Sarcelle → Torrent, Bleu → Gentiane, Prune → Grenat, Cuivre → Abricot, Ocre → Genêt, Vert → Sapin. Un choix déjà enregistré suit tout seul (`Accent.depuisCle`). Les anciens noms n'existent plus dans le code.
 
 ### Les fonds (« Tchou épuré »)
 

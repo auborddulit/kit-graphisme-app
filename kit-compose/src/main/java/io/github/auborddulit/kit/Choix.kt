@@ -49,19 +49,5 @@ enum class Accent(val cle: String, @StringRes val nom: Int) {
             "ocre" to GENET,
             "vert" to SAPIN,
         )
-
-        // Anciens noms, gardés pour que les apps qui les citent encore compilent. À retirer quand toutes auront changé.
-        @Deprecated("Remplacé par TORRENT", ReplaceWith("Accent.TORRENT"))
-        val SARCELLE: Accent get() = TORRENT
-        @Deprecated("Remplacé par GENTIANE", ReplaceWith("Accent.GENTIANE"))
-        val BLEU: Accent get() = GENTIANE
-        @Deprecated("Remplacé par GRENAT", ReplaceWith("Accent.GRENAT"))
-        val PRUNE: Accent get() = GRENAT
-        @Deprecated("Remplacé par ABRICOT", ReplaceWith("Accent.ABRICOT"))
-        val CUIVRE: Accent get() = ABRICOT
-        @Deprecated("Remplacé par GENET", ReplaceWith("Accent.GENET"))
-        val OCRE: Accent get() = GENET
-        @Deprecated("Remplacé par SAPIN", ReplaceWith("Accent.SAPIN"))
-        val VERT: Accent get() = SAPIN
     }
 }
