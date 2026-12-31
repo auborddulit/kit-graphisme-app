@@ -24,14 +24,47 @@ Il a été tiré de neuf dépôts : The French Tchou (la référence), Padpermi,
 
 ### Icônes
 - Chaque app a **son icône**, sous forme d'icône adaptative Android avec un **calque monochrome** (pour les icônes à thème d'Android 13 et plus).
+- **Un seul dessin par app** : le dessin Arcticons ci-dessous sert pour l'icône de l'app, le calque monochrome et le pack Trait d'Union. L'outil `outils/icones.py` fabrique les fichiers Android ([`BRANCHER-LE-KIT.md`](BRANCHER-LE-KIT.md), § 10) : ils ne se modifient jamais à la main.
+- **L'icône de l'app** : le dessin au trait encre `#14181A` de 2 dp, sur un fond éclatant propre à l'app (tableau plus bas). Pas de fond transparent, pas de deuxième couleur dans le trait.
+- **Exception** : All Your Tank garde son œil en pixels blancs sur fond noir. Dans le pack, il a un dessin au trait comme les autres.
 - **Obligatoire : une version Arcticons**, rangée dans le dépôt de l'app sous `branding/arcticons/<nom_de_l_app>.svg`. C'est le style « trait blanc fin » que suivent toutes les apps. Consignes de dessin :
   - un SVG de 48 × 48 ;
   - un trait blanc `#FFFFFF` de 1 px, aux bouts et aux angles arrondis ;
   - aucun aplat, aucun dégradé, aucun texte ;
   - seulement des tracés et des formes simples (`path`, `circle`, `rect`, `line`…), sans transformation : c'est ce que sait convertir le pack.
+- **Taille des dessins**, la même impression pour tous (`outils/icones.py harmoniser` s'en charge) :
+  - le dessin tient dans un cadre de 42 × 42, au centre de la grille ;
+  - un dessin compact occupe la surface d'un carré de 37 × 37 ; un dessin très large ou très haut va jusqu'au bord du cadre ;
+  - le trait reste à 1 px, même quand le dessin est agrandi ;
+  - moins de 3 % d'écart : on n'y touche pas ;
+  - exception : la croix de Data Vador, qui remplit tous ses coins, vise 32,6 au lieu de 37.
 - **Le pack Trait d'Union** ([dépôt](https://github.com/auborddulit/trait-d-union)) rassemble ces dessins en un pack d'icônes, à utiliser comme pack d'appoint de Paillasson à côté d'Arcticons. Il les récupère seul dans chaque dépôt, à chaque fabrication et chaque semaine. Pour une **nouvelle app**, ajouter une ligne dans son `sources.json` : le dépôt, le nom du dessin, l'identifiant de l'app et son activité de lancement.
 - La licence des dessins Arcticons est **CC BY-SA 4.0**, celle d'Arcticons, pour pouvoir les y proposer.
 - Quand l'icône de l'app est déjà dans ce style, le même dessin peut servir de premier plan et de calque monochrome.
+
+**Couleur de fond de l'icône**, une par app (planche : [`13-icones`](maquettes/13-icones-planche.png)) :
+
+| App | Fond |
+|---|---|
+| The French Tchou | `#FF7AA8` |
+| Dirty Hurry | `#FFC21A` |
+| Ticketoscope | `#6FA8FF` |
+| Task Norris | `#FF6B5E` |
+| Mardi McFly | `#1FD6B5` |
+| Indiana Notes | `#D9A066` |
+| Magnum P.A. | `#FF8AE2` |
+| MailGyver | `#9D92FF` |
+| John McClean | `#B4C6D0` |
+| Harry Popote | `#C77DFF` |
+| All Your Tank | `#000000` |
+| Data Vador | `#F4F1E8` |
+| Gust Busters | `#35CFFF` |
+| Mairie Poppins | `#D9B8FF` |
+| Paillasson | `#FF9233` |
+| Inspector Widget | `#B4E62E` |
+| Trait d'Union | `#4FE07A` |
+
+Ces couleurs ne servent qu'à l'icône : dans l'app, on garde les accents du § 3. Une nouvelle app prend une couleur qui se distingue des autres, ajoutée ici et dans `outils/icones.json`. GitHub Actions vérifie que les deux disent la même chose et que le trait se lit (au moins 4,5:1).
 
 ### Mascotte
 Facultative. Si une app en a une, elle se dessine d'un seul trait d'épaisseur constante, sans aplat ni dégradé (comme l'épingle de Padpermi).
@@ -306,7 +339,7 @@ Pour une app non officielle, un encadré en tête le dit (comme Data Vador).
 
 À traiter une app à la fois, chacune par ses propres tickets.
 
-Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il reste à ajouter la signature là où elle manque. Quand un accent disparaît, l'app qui l'avait enregistré prend celui qui le remplace (§ 3), ou repasse sur « Système » s'il n'y en a pas, sans plantage.
+Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il reste à le mettre à la taille commune et à refaire l'icône de chaque app avec l'outil du kit (§ 2). Il reste à ajouter la signature là où elle manque. Quand un accent disparaît, l'app qui l'avait enregistré prend celui qui le remplace (§ 3), ou repasse sur « Système » s'il n'y en a pas, sans plantage.
 
 | App | Principaux écarts |
 |---|---|
