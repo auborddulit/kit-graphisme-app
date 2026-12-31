@@ -207,3 +207,75 @@ L'outil écrit `drawable/ic_launcher_foreground.xml`, `values/icone_fond.xml` et
 - refaire `docs/icon.png`.
 
 **Mardi McFly** : harmoniser aussi ses 31 dessins du jour (`branding/arcticons/mardi_mcfly_*.svg`).
+
+## 11. Les écrans communs
+
+À reprendre tels quels, au lieu de les redessiner (guide, § 5 à 9). Dans une app qui a déjà les siens, les remplacer un par un et retirer l'ancien code.
+
+**À propos** — l'app ne donne que ses textes. `envois` cite toutes les connexions de l'app ; une liste vide affiche « Rien : l'app n'a pas accès à Internet », à réserver aux apps qui n'ont pas cette permission. Les bibliothèques du kit s'ajoutent toutes seules.
+
+```kotlin
+EcranAPropos(
+    icone = painterResource(R.drawable.ic_trait), debutNom = "Indiana ", finNom = "Notes",
+    signature = stringResource(R.string.signature),
+    fiche = FicheAPropos(
+        version = BuildConfig.VERSION_NAME, licence = "GPL-3.0",
+        codeSource = "https://github.com/auborddulit/indiana-notes",
+        envois = listOf(EnvoiInternet(stringResource(R.string.envoi_serveur), stringResource(R.string.envoi_serveur_detail))),
+        bibliotheques = listOf(Bibliotheque("kotlinx.serialization", "Apache 2.0")),
+        credits = listOf(Credit("Nextcloud Notes", stringResource(R.string.credit_notes), "https://github.com/nextcloud/notes-android")),
+        encadre = null,   // Encadre(titre, texte) pour une app non officielle
+    ),
+    onRetour = …, onQuoiDeNeuf = …,
+)
+```
+
+**Quoi de neuf** — `EcranQuoiDeNeuf(onRetour = …)` lit le `CHANGELOG.md` du dépôt, que la fabrication doit copier dans l'APK. Dans `app/build.gradle.kts` :
+
+```kotlin
+abstract class CopierJournal : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val journal: RegularFileProperty
+    @get:OutputDirectory abstract val sortie: DirectoryProperty
+
+    @TaskAction fun copier() {
+        journal.get().asFile.copyTo(sortie.get().asFile.resolve("CHANGELOG.md"), overwrite = true)
+    }
+}
+
+androidComponents {
+    onVariants { variant ->
+        val copie = tasks.register<CopierJournal>("copierJournal${variant.name.replaceFirstChar { it.uppercase() }}") {
+            journal.set(rootProject.layout.projectDirectory.file("CHANGELOG.md"))
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(copie, CopierJournal::sortie)
+    }
+}
+```
+
+**Langue** — `SectionLangue()` dans les réglages, après `SectionApparence`. Rien à enregistrer : Android 13 et plus garde le choix, le kit s'en charge avant. Pour une app qui accepte Android 12 ou plus ancien, ajouter dans son activité :
+
+```kotlin
+override fun attachBaseContext(base: Context) = super.attachBaseContext(LangueAppli.habiller(base))
+```
+
+Une notification ou un widget prend ses textes avec `LangueAppli.habiller(context)`. Si l'app enregistrait déjà la langue elle-même avant Android 13, reprendre l'ancien choix une fois avec `LangueAppli.garder(context, Langue.depuisCle(ancienne))`. Une app qui passe par AppCompat garde son mécanisme et utilise `SectionLangue(langue, onLangue)`.
+
+**Bandeau** — `CadreEcran` remplace `Scaffold` : il place le bouton flottant et le bandeau.
+
+```kotlin
+val bandeau = remember { SnackbarHostState() }
+CadreEcran(bandeau = bandeau, boutonFlottant = { BoutonFlottant(ecrire, onClick = …) }) { marges -> … }
+
+portee.launch {
+    depot.supprimer(note)
+    if (bandeau.montrer(noteSupprimee, action = annuler)) depot.remettre(note)
+}
+```
+
+`montrer` rend vrai si l'utilisateur a touché l'action. Sans action, le bandeau reste 4 secondes ; `long = true` le garde 8 secondes, pour une erreur.
+
+**Panneau du bas** — `PanneauActions(titre, listOf(ActionPanneau(supprimer, KitIcones.Supprimer, efface = true) { … }, …), onFermer = …)` pour les actions d'un élément (ce qui efface passe tout seul en dernier), `PanneauChoix(titre, options, choisi, onChoix, onFermer)` pour 4 choix ou plus, `Panneau(titre, onFermer) { refermer -> … }` pour un contenu libre.
+
+**Filtres** — `RangeeFiltres(listOf(Filtre(cle, nom, accent), …), choisi, onChoix)`, sans marge autour : la rangée va d'un bord à l'autre de l'écran.
+
+**Écran vide** — `EcranVide(icone, titre, texte = …)`, avec `action` et `onAction` si l'écran n'a pas de bouton flottant.

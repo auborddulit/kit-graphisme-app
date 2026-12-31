@@ -126,6 +126,10 @@ Valeurs de départ tirées de Tchou, à confirmer par les maquettes du kit :
 - **Bouton principal** : pleine largeur, 56 dp de haut, coins de 16 dp, couleur d'accent. Un seul bouton principal par écran.
 - **Bouton secondaire** : même forme, contour fin, pas de remplissage.
 - **Pastilles** (« aujourd'hui », « en retard ») : forme de gélule, fond d'accent doux, texte d'accent foncé. Une pastille peut aussi prendre l'accent d'une catégorie, sur le fond de l'écran ou sur une carte grise (exemple : [`06-lignes-pastilles`](maquettes/06-lignes-pastilles-planche.png)).
+- **Rangée de filtres** : des pastilles de 40 dp, sous la recherche, qui défilent de côté (« Toutes », « Favoris », puis une par catégorie). Un seul filtre actif à la fois. Maquette : [`20-filtres`](maquettes/20-filtres-planche.png).
+  - **La pastille choisie prend la couleur de sa catégorie**, sans point. Pour « Toutes », « Favoris » ou une catégorie sans couleur, elle prend l'accent de l'app.
+  - Les autres pastilles sont grises, avec un point de la couleur de leur catégorie si elle en a une.
+  - S'il n'y a rien à filtrer (écran vide), pas de rangée.
 - **Titres de section** : petits, gris, au-dessus des cartes.
 - **Champ de saisie** : fond de carte, coins de 16 dp, 56 dp de haut. Un titre gris au-dessus, et un exemple grisé tant que le champ est vide. Une erreur s'écrit en rouge sous le champ, qui prend alors un contour rouge.
 - **Boîte de confirmation** : fond de carte, coins de 28 dp. « Annuler » en couleur d'accent ; le bouton qui confirme s'écrit en rouge quand l'action efface quelque chose (§ 9).
@@ -134,7 +138,7 @@ Valeurs de départ tirées de Tchou, à confirmer par les maquettes du kit :
 
 ## 6. Écrans, navigation et menus
 
-Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, réglages, À propos et réglage d'un widget, en clair et en sombre. S'y ajoutent deux exemples de catégories en couleur (§ 5), des tuiles teintées et des pastilles dans une liste, et les six écrans de la connexion à un Nextcloud (§ 10).
+Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, réglages, À propos et réglage d'un widget, en clair et en sombre. S'y ajoutent deux exemples de catégories en couleur (§ 5), des tuiles teintées et des pastilles dans une liste, les six écrans de la connexion à un Nextcloud (§ 10) et les écrans communs (14 à 20 : À propos, Quoi de neuf, bandeau, panneau du bas, écran vide, filtres).
 
 ### L'écran d'accueil
 - **En haut à gauche, l'icône au trait de l'app et son nom** (en Outfit, voir § 4). L'icône prend la couleur du texte : noire en thème clair, blanche en thème sombre. Une app qui a une mascotte peut la mettre à la place de l'icône.
@@ -163,8 +167,13 @@ Les écrans types validés sont dans [`maquettes/`](maquettes) : accueil, régla
 ### Les choix sur un élément
 Un appui long, ou le bouton d'un élément, ouvre un **panneau qui monte du bas** avec les actions possibles (Task Norris, All Your Tank). Ces actions sont aussi accessibles sans appui long, pour le lecteur d'écran.
 
+- Coins de 24 dp en haut, une poignée, le nom de l'élément, puis une ligne par action avec son icône (maquette [`18-panneau`](maquettes/18-panneau-planche.png)).
+- Ce qui efface s'écrit en rouge et vient en dernier.
+- Le même panneau sert à choisir dans une liste de 4 choix ou plus (§ 7) : la ligne choisie a une coche.
+
 ### Le retour après une action
 - Ce qui se défait (supprimer une tâche, cocher, archiver) se fait **tout de suite**, avec **un bandeau en bas** qui dit ce qui s'est passé et propose « Annuler ».
+- **Le bandeau** a les couleurs inversées : sombre en thème clair, clair en thème sombre, avec « Annuler » dans la couleur d'accent de l'autre thème (maquette [`17-bandeau`](maquettes/17-bandeau-planche.png)). Il reste **4 secondes** pour une simple information, **8 secondes** s'il propose une action ou dit une erreur, et plus longtemps si le téléphone le demande (lecteur d'écran). Il se chasse du doigt. Un nouveau bandeau remplace le précédent, et le bouton flottant remonte au-dessus.
 - Ce qui ne se défait pas (effacer un billet et son PDF, se déconnecter, tout réinitialiser) demande d'abord **une question de confirmation** (§ 9).
 - Pas de petit message qui disparaît tout seul (« toast ») : on utilise le bandeau.
 
@@ -201,12 +210,12 @@ Précisions :
 
 ## 8. Écran « À propos »
 
-Toujours dans cet ordre :
-1. Icône, nom et signature
-2. **Version**, avec un lien « Quoi de neuf » (le journal des changements)
+L'écran est fourni par le kit : l'app ne donne que ses textes (maquettes [`14`](maquettes/14-a-propos-planche.png) et [`15`](maquettes/15-a-propos-variante-planche.png)). Toujours dans cet ordre :
+1. Icône, nom et signature, puis un encadré pour une app non officielle
+2. **Version**, et une ligne « Quoi de neuf », qui ouvre le journal des changements : une carte par version, dans la langue de l'app (maquette [`16`](maquettes/16-quoi-de-neuf-planche.png))
 3. **Ce que l'app envoie sur Internet** : chaque connexion, vers quel service et pourquoi. Ou bien « Rien : l'app n'a pas accès à Internet. »
 4. **Licence**, **code source** (lien vers le dépôt) et **auteur**
-5. **Bibliothèques utilisées**, chacune avec sa licence (à repli, ouvrable)
+5. **Bibliothèques utilisées**, chacune avec sa licence (repliées, elles se déplient sur place)
 6. Les crédits éventuels (données, cartes, police, app d'origine pour un fork)
 
 ## 9. Textes
@@ -216,7 +225,7 @@ Toujours dans cet ordre :
 - **Phrases courtes et sans jargon**, avec un verbe d'action pour les boutons (« Importer », « Ouvrir le PDF d'origine »).
 - **Confirmation** : une question, puis la conséquence. « Supprimer ce billet ? » puis « Le billet et son PDF seront effacés du téléphone. » Le bouton reprend le verbe (« Supprimer »), pas « OK ».
 - **Erreur** : ce qui s'est passé, puis ce que tu peux faire. « Aucun code n'a été trouvé dans ce PDF. Ouvre le PDF d'origine depuis le billet. » Jamais de message technique brut.
-- **État vide** : une phrase qui dit quoi faire pour commencer, avec le bouton correspondant.
+- **État vide** : l'icône au trait, ce qui manque (« Aucune note pour l'instant »), puis ce qui s'affichera là ou comment commencer. Un bouton seulement si l'écran n'a pas déjà un bouton flottant qui fait la même chose (maquette [`19`](maquettes/19-ecran-vide-planche.png)).
 - **Typographie française** :
   - guillemets « » ;
   - espaces insécables avant les unités et dans les durées (« 310 m », « 1 h 15 ») ;
