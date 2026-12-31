@@ -43,31 +43,4 @@
     <color name="kit_gentiane_doux">#E9EBFF</color>
     <color name="kit_gentiane_texte_doux">#463CB1</color>
     <color name="kit_gentiane_sur_accent">#FFFFFF</color>
-
-    <!-- Anciens noms (palette d'avant Conflent), gardés pour les apps qui les citent encore.
-         Ils suivent aussi le thème sombre. Ne plus les employer : à retirer quand toutes les apps auront changé. -->
-    <color name="kit_sarcelle">@color/kit_torrent</color>
-    <color name="kit_sarcelle_doux">@color/kit_torrent_doux</color>
-    <color name="kit_sarcelle_texte_doux">@color/kit_torrent_texte_doux</color>
-    <color name="kit_sarcelle_sur_accent">@color/kit_torrent_sur_accent</color>
-    <color name="kit_bleu">@color/kit_gentiane</color>
-    <color name="kit_bleu_doux">@color/kit_gentiane_doux</color>
-    <color name="kit_bleu_texte_doux">@color/kit_gentiane_texte_doux</color>
-    <color name="kit_bleu_sur_accent">@color/kit_gentiane_sur_accent</color>
-    <color name="kit_prune">@color/kit_grenat</color>
-    <color name="kit_prune_doux">@color/kit_grenat_doux</color>
-    <color name="kit_prune_texte_doux">@color/kit_grenat_texte_doux</color>
-    <color name="kit_prune_sur_accent">@color/kit_grenat_sur_accent</color>
-    <color name="kit_cuivre">@color/kit_abricot</color>
-    <color name="kit_cuivre_doux">@color/kit_abricot_doux</color>
-    <color name="kit_cuivre_texte_doux">@color/kit_abricot_texte_doux</color>
-    <color name="kit_cuivre_sur_accent">@color/kit_abricot_sur_accent</color>
-    <color name="kit_ocre">@color/kit_genet</color>
-    <color name="kit_ocre_doux">@color/kit_genet_doux</color>
-    <color name="kit_ocre_texte_doux">@color/kit_genet_texte_doux</color>
-    <color name="kit_ocre_sur_accent">@color/kit_genet_sur_accent</color>
-    <color name="kit_vert">@color/kit_sapin</color>
-    <color name="kit_vert_doux">@color/kit_sapin_doux</color>
-    <color name="kit_vert_texte_doux">@color/kit_sapin_texte_doux</color>
-    <color name="kit_vert_sur_accent">@color/kit_sapin_sur_accent</color>
 </resources>
