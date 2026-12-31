@@ -46,6 +46,14 @@ android {
     }
 }
 
+// Les essais du kit tournent dans le dépôt du kit, à chaque changement. Dans une app, ils sont retirés :
+// la fabrication de l'app ne lance que les siens.
+if (rootProject.name != 'kit-graphisme-app') {
+    androidComponents {
+        beforeVariants(selector().all()) { v -> v.hostTests.values().each { it.enable = false } }
+    }
+}
+
 // Avant la version 9, le Kotlin doit viser la même version de Java que le reste.
 // Avec la version 9, l'Android Gradle Plugin les aligne lui-même.
 // (Sans nommer les classes Kotlin, absentes du fichier quand l'Android Gradle Plugin 9 est utilisé.)
