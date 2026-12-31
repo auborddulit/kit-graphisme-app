@@ -27,6 +27,9 @@ DECALAGE = 0.6     # en dessous, le centrage ne change pas
 AGRANDISSEMENT = 1.25
 TRAIT_DP = 2.0
 RAYON_SUR = 33.0
+# Un « agrandissement » choisi exprès dans icones.json peut dépasser un peu ce cercle,
+# mais reste à 1 dp du bord du plus petit cercle visible (36 dp).
+RAYON_LIMITE = 35.0
 
 NB = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7, "Z": 0}
 NOMBRE = re.compile(r"[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
@@ -264,16 +267,18 @@ def harmoniser(texte, cible=CIBLE, impose=None):
 
 # ----- Fichiers Android
 
-def vecteur(texte):
-    decal = 54 - 24 * AGRANDISSEMENT
+def vecteur(texte, agrandissement=None):
+    limite = RAYON_LIMITE if agrandissement else RAYON_SUR
+    agr = agrandissement or AGRANDISSEMENT
+    decal = 54 - 24 * agr
     traces = formes(texte)
-    rayon = max(math.hypot(x - 24, y - 24) for t in traces for x, y in points(t)) * AGRANDISSEMENT + TRAIT_DP / 2
-    if rayon > RAYON_SUR + 0.05:
-        raise Refus(f"le dessin sort de la zone jamais rognée ({rayon:.1f} dp pour {RAYON_SUR:.0f})")
+    rayon = max(math.hypot(x - 24, y - 24) for t in traces for x, y in points(t)) * agr + TRAIT_DP / 2
+    if rayon > limite + 0.05:
+        raise Refus(f"le dessin sort de la zone jamais rognée ({rayon:.1f} dp pour {limite:.0f})")
     chemins = "\n".join(f'''        <path
             android:pathData="{" ".join(c + (" " if a else "") + " ".join(nb(v) for v in a) for c, a in t)}"
             android:strokeColor="{CONFIG['trait']}"
-            android:strokeWidth="{nb(TRAIT_DP / AGRANDISSEMENT)}"
+            android:strokeWidth="{nb(TRAIT_DP / agr)}"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />''' for t in traces)
     return f'''<?xml version="1.0" encoding="utf-8"?>
@@ -284,8 +289,8 @@ def vecteur(texte):
     android:viewportWidth="108"
     android:viewportHeight="108">
     <group
-        android:scaleX="{nb(AGRANDISSEMENT)}"
-        android:scaleY="{nb(AGRANDISSEMENT)}"
+        android:scaleX="{nb(agr)}"
+        android:scaleY="{nb(agr)}"
         android:translateX="{nb(decal)}"
         android:translateY="{nb(decal)}">
 {chemins}
@@ -305,7 +310,7 @@ def fabriquer(cle, dessin, res):
         raise Refus("dessin pas encore à la bonne taille : lancer d'abord « harmoniser »")
     entete = '<?xml version="1.0" encoding="utf-8"?>\n<!-- Fabriqué par kit-graphisme-app/outils/icones.py : ne pas modifier à la main. -->\n'
     fichiers = {
-        "drawable/ic_launcher_foreground.xml": vecteur(texte),
+        "drawable/ic_launcher_foreground.xml": vecteur(texte, app.get("agrandissement")),
         "values/icone_fond.xml": f'{entete}<resources>\n    <color name="icone_fond">{app["fond"]}</color>\n</resources>\n',
         "mipmap-anydpi-v26/ic_launcher.xml": f'''{entete}<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/icone_fond" />
