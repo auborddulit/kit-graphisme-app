@@ -46,6 +46,12 @@ Le kit compile par défaut avec Android 36. Si l'app compile avec une autre vers
 - `kit.compileSdk=35` pour Android 35 ;
 - `kit.compileSdk=37.2` pour Android 37 en version mineure 2 (`compileSdk { version = release(37) { minorApiLevel = 2 } }`). Cela demande l'Android Gradle Plugin 9.
 
+Et lui dire **quelle version de Compose** l'app emploie, si ce n'est pas `2025.05.01` : la même que `compose-bom` dans `app/build.gradle.kts`.
+
+- `kit.composeBom=2026.12.00`
+
+Sans cela, l'app se fabrique mais peut planter à l'usage : Google change parfois la forme d'un composant entre deux versions (le panneau du bas, entre 2025 et 2026). `gradle/commun/app.gradle` (§ 4) refuse de fabriquer si les deux versions diffèrent.
+
 Le kit fonctionne avec l'Android Gradle Plugin 8 (avec le plugin Kotlin) comme avec la version 9 (Kotlin intégré). Les deux cas sont vérifiés par GitHub Actions à chaque changement du kit (`essais/agp9/` et `essais/agp8/`).
 
 ## 4. Régler la fabrication de l'app
