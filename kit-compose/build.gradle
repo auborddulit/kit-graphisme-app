@@ -43,6 +43,7 @@ android {
     testOptions {
         // Les essais d'écran (Robolectric) lisent les textes et les couleurs du kit.
         unitTests.includeAndroidResources = true
+        unitTests.all { it.testLogging.showStandardStreams = true }
     }
 }
 

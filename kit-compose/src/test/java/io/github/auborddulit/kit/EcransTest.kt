@@ -31,6 +31,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -264,4 +265,62 @@ class EcransTest {
         regle.onNodeWithText("Écrire").performClick()
         assertEquals(1, ajoute)
     }
+
+    private fun imprimer(nom: String, v: View) {
+        val image = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+        regle.runOnUiThread { v.draw(Canvas(image)) }
+        val petite = Bitmap.createScaledBitmap(image, v.width * 6 / 10, v.height * 6 / 10, true)
+        val o = java.io.ByteArrayOutputStream(); petite.compress(Bitmap.CompressFormat.PNG, 100, o)
+        java.util.Base64.getEncoder().encodeToString(o.toByteArray()).chunked(4000).forEach { println("IMG $nom $it") }
+    }
+    private val toutes = listOf(Filtre("toutes", "Toutes"), Filtre("fav", "Favoris"), Filtre("t", "Travail", Accent.GENTIANE), Filtre("l", "Lecture", Accent.GRENAT), Filtre("j", "Jardin", Accent.SAPIN))
+    private fun vueAPropos(sombre: Boolean) {
+        afficher(sombre) { androidx.compose.material3.Surface { EcranAPropos(rememberVectorPainter(KitIcones.Crayon), "Indiana ", "Notes", "Sa place est dans un carnet !", fiche(listOf(EnvoiInternet("Ton serveur Nextcloud", "cloud.exemple.org · pour lire et ranger tes notes."))), {}, onQuoiDeNeuf = {}) } }
+        imprimer("apropos-$sombre", vue)
+        regle.onNodeWithText("Bibliothèques").performScrollTo().performClick(); regle.waitForIdle()
+        regle.onNodeWithText("Nextcloud Notes").performScrollTo(); regle.waitForIdle()
+        imprimer("biblio-$sombre", vue)
+    }
+    @Test fun vueA1() = vueAPropos(false)
+    @Test fun vueA2() = vueAPropos(true)
+    private fun vueNeuf(sombre: Boolean) {
+        afficher(sombre) { androidx.compose.material3.Surface { EcranQuoiDeNeuf(listOf(VersionDuJournal("0.3 · janvier 2027", listOf("Les notes s'ouvrent plus vite.", "Un appui long sur une note ouvre ses actions.")), VersionDuJournal("0.2 · 31 décembre 2026", listOf("Nouvelle connexion à ton serveur, avec des messages plus précis."))), {}) } }
+        imprimer("neuf-$sombre", vue)
+    }
+    @Test fun vueN1() = vueNeuf(false)
+    @Test fun vueN2() = vueNeuf(true)
+    private fun vueBandeau(sombre: Boolean) {
+        regle.mainClock.autoAdvance = false
+        regle.setContent {
+            vue = LocalView.current; portee = rememberCoroutineScope()
+            KitTheme(if (sombre) ModeTheme.SOMBRE else ModeTheme.CLAIR, Accent.TORRENT) {
+                CadreEcran(bandeau = bandeau, boutonFlottant = { BoutonFlottant("Écrire", {}) }) { m ->
+                    Column(Modifier.padding(m)) {
+                        EnTeteAccueil(rememberVectorPainter(KitIcones.Crayon), "Indiana ", "Notes", {})
+                        RangeeFiltres(toutes, "t", {})
+                        EcranVide(rememberVectorPainter(KitIcones.Crayon), "Aucune note pour l'instant", texte = "Tes notes s'afficheront ici, sur ton téléphone et sur ton serveur.")
+                        Column(Modifier.padding(androidx.compose.foundation.layout.PaddingValues(16.dp))) { SectionLangue(Langue.FRANCAIS, {}) }
+                    }
+                }
+            }
+        }
+        regle.mainClock.advanceTimeBy(500)
+        regle.runOnUiThread { portee.launch { bandeau.montrer("Note supprimée", action = "Annuler") } }
+        regle.mainClock.advanceTimeBy(2000)
+        imprimer("bandeau-$sombre", vue)
+    }
+    @Test fun vueB1() = vueBandeau(false)
+    @Test fun vueB2() = vueBandeau(true)
+    private fun vuePanneau(sombre: Boolean) {
+        var v: View? = null
+        afficher(sombre) {
+            Panneau("Liste de courses", {}, sousTitre = "Maison · modifiée hier") { v = LocalView.current }
+            PanneauActions("Liste de courses", listOf(ActionPanneau("Supprimer", KitIcones.Supprimer, true) {}, ActionPanneau("Modifier", KitIcones.Crayon) {}, ActionPanneau("Mettre en favori", KitIcones.Etoile) {}, ActionPanneau("Changer de catégorie", KitIcones.Etiquette) {}, ActionPanneau("Partager", KitIcones.Partager) {}), {}, sousTitre = "Maison · modifiée hier")
+        }
+        val racines = org.robolectric.shadows.ShadowDialog.getShownDialogs().mapNotNull { it.window?.decorView }
+        racines.forEachIndexed { i, r -> imprimer("panneau$i-$sombre", r) }
+        println("RACINES ${racines.size} ${v != null}")
+    }
+    @Test fun vueP1() = vuePanneau(false)
+    @Test fun vueP2() = vuePanneau(true)
 }
