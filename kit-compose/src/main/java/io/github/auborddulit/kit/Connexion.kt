@@ -80,6 +80,8 @@ sealed interface EtatConnexion {
  * et sa [signature]. [phrase] dit ce que l'app range sur le serveur (« Indiana Notes range tes notes sur ton
  * serveur Nextcloud. Indique son adresse pour commencer. »). [appServeur] : le nom de l'app attendue sur
  * le serveur (« Notes », « Tâches »…), pour le message qui dit qu'elle manque.
+ * [onFermer] : pour une reconnexion, ou l'ajout d'un compte. Un bouton « Annuler » ramène alors à l'app
+ * sans rien effacer. Null à la première connexion : il n'y a rien derrière cet écran.
  */
 @Composable
 fun EcranConnexion(
@@ -96,6 +98,7 @@ fun EcranConnexion(
     onAnnuler: () -> Unit,
     modifier: Modifier = Modifier,
     signature: String? = null,
+    onFermer: (() -> Unit)? = null,
 ) {
     val c = Kit.couleurs
     Column(
@@ -164,6 +167,10 @@ fun EcranConnexion(
                 color = c.texteSecondaire, textAlign = TextAlign.Center,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp),
             )
+            if (onFermer != null) {
+                Spacer(Modifier.height(8.dp))
+                BoutonTexte(stringResource(R.string.kit_renoncer), onFermer)
+            }
         }
         Spacer(Modifier.height(24.dp))
     }
