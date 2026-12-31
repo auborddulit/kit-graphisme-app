@@ -53,6 +53,8 @@
     <string name="kit_licence">Licence</string>
     <string name="kit_code_source">Code source</string>
     <string name="kit_auteur">Auteur</string>
+    <string name="kit_confidentialite">Politique de confidentialité</string>
+    <string name="kit_signaler">Signaler un problème</string>
     <string name="kit_bibliotheques">Bibliothèques</string>
     <string name="kit_outfit">Outfit (police)</string>
     <string name="kit_merci">Merci à</string>
