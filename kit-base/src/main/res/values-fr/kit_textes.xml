@@ -24,15 +24,15 @@
 
     <string name="kit_accent">Couleur d\'accent</string>
     <string name="kit_accent_systeme">Système</string>
-    <string name="kit_accent_sarcelle">Sarcelle</string>
-    <string name="kit_accent_bleu">Bleu</string>
-    <string name="kit_accent_prune">Prune</string>
-    <string name="kit_accent_cuivre">Cuivre</string>
-    <string name="kit_accent_ocre">Ocre</string>
-    <string name="kit_accent_vert">Vert</string>
+    <string name="kit_accent_grenat">Grenat</string>
+    <string name="kit_accent_abricot">Abricot</string>
+    <string name="kit_accent_genet">Genêt</string>
+    <string name="kit_accent_sapin">Sapin</string>
+    <string name="kit_accent_torrent">Torrent</string>
+    <string name="kit_accent_gentiane">Gentiane</string>
     <string name="kit_accent_perso">Perso</string>
     <string name="kit_accent_aide_systeme">Système · la couleur de ton fond d\'écran</string>
-    <string name="kit_accent_aide_sans_systeme">Système · sarcelle, ton téléphone ne donne pas de couleur</string>
+    <string name="kit_accent_aide_sans_systeme">Système · torrent, ton téléphone ne donne pas de couleur</string>
 
     <string name="kit_langue_systeme">Système</string>
 

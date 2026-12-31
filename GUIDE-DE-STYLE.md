@@ -40,7 +40,7 @@ Facultative. Si une app en a une, elle se dessine d'un seul trait d'épaisseur c
 
 ### Le principe
 - **Le choix par défaut est « Système »** : l'app prend la couleur du téléphone (Material You, Android 12 et plus).
-- L'utilisateur peut choisir l'un des **6 accents** ci-dessous à la place. Sur Android 10 et 11, qui n'ont pas de couleur du téléphone, « Système » affiche Sarcelle.
+- L'utilisateur peut choisir l'un des **6 accents** ci-dessous à la place. Sur Android 10 et 11, qui n'ont pas de couleur du téléphone, « Système » affiche Torrent.
 - **Accent façon Tchou** : l'accent est foncé en thème clair et clair en thème sombre, pour rester lisible comme texte, comme bouton ou comme trait. Le texte posé sur l'accent est blanc en thème clair et presque noir en thème sombre.
 - Tout accent garde un **contraste d'au moins 4,5:1** avec le fond, avec les cartes et avec le texte posé dessus.
 - **Aucun code couleur dans les écrans** : tout passe par le thème du kit `kit-graphisme-app`.
@@ -50,14 +50,16 @@ Facultative. Si une app en a une, elle se dessine d'un seul trait d'épaisseur c
 
 | Nom | Thème clair | Thème sombre | Texte sur l'accent (sombre) |
 |---|---|---|---|
-| Sarcelle | `#0F6E66` | `#4FD1C1` | `#06201D` |
-| Bleu | `#1D5FC2` | `#8AB4F8` | `#0A1F44` |
-| Prune | `#6750A4` | `#D0BCFF` | `#21005D` |
-| Cuivre | `#A3520F` | `#F0A060` | `#3A1A00` |
-| Ocre | `#8A6400` | `#E8B02E` | `#2B1D00` |
-| Vert | `#2E7D32` | `#8FD694` | `#0A2E0F` |
+| Grenat | `#9C144A` | `#F58CA6` | `#280B13` |
+| Abricot | `#B25200` | `#FFA571` | `#270E01` |
+| Genêt | `#806704` | `#F8D14F` | `#1D1500` |
+| Sapin | `#09633D` | `#75D5A0` | `#001C0D` |
+| Torrent | `#027493` | `#77D2F5` | `#001924` |
+| Gentiane | `#4A38C8` | `#9BA1FB` | `#12132C` |
 
-Contrastes vérifiés : au moins 5:1 sur fond blanc, sur carte grise et sur fond noir. Cuivre a été foncé par rapport à Tchou (`#B95E12`, juste sous 4,5:1). Les teintes douces (fond des pastilles, encadrés) seront calculées dans le kit à partir de ces valeurs, puis validées en maquette.
+Palette « Conflent » : des couleurs du pays. Contrastes vérifiés à chaque envoi par `outils/verifier_couleurs.py` : au moins 4,5:1 sur fond blanc, sur carte grise et sur fond noir. En thème clair, Genêt et Abricot tirent vers le brun : plus clairs, ils ne se liraient plus.
+
+Les anciens accents deviennent : Sarcelle → Torrent, Bleu → Gentiane, Prune → Grenat, Cuivre → Abricot, Ocre → Genêt, Vert → Sapin. Un choix déjà enregistré suit tout seul (`Accent.depuisCle`). Les anciens noms restent utilisables dans le code le temps que chaque app change ; une nouvelle app n'emploie que les nouveaux.
 
 ### Les fonds (« Tchou épuré »)
 
@@ -159,7 +161,7 @@ Un appui long, ou le bouton d'un élément, ouvre un **panneau qui monte du bas*
 
 Précisions :
 - Le fond du widget est la couleur de carte du kit (`kit_carte`). *Semi-transparent* = cette couleur à 50 % d'opacité ; *Transparent* = pas de fond.
-- Un widget qui montre plusieurs éléments (par exemple deux lignes) a **un choix de couleur par élément**. Deux éléments peuvent prendre la même couleur. « Système » y est toujours la couleur principale du téléphone, et les valeurs par défaut sont choisies pour que les éléments se distinguent (par exemple Système et Cuivre).
+- Un widget qui montre plusieurs éléments (par exemple deux lignes) a **un choix de couleur par élément**. Deux éléments peuvent prendre la même couleur. « Système » y est toujours la couleur principale du téléphone, et les valeurs par défaut sont choisies pour que les éléments se distinguent (par exemple Système et Abricot).
 - Les réglages qui valent pour tous les widgets de l'app (nom affiché d'un élément, fréquence d'actualisation) vont dans **les réglages de l'app**, pas dans celui du widget.
 - Jamais les couleurs d'une marque (opérateur, réseau de transport…) : « Perso » permet à l'utilisateur de les choisir lui-même.
 
@@ -304,11 +306,11 @@ Pour une app non officielle, un encadré en tête le dit (comme Data Vador).
 
 À traiter une app à la fois, chacune par ses propres tickets.
 
-Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il reste à ajouter la signature là où elle manque. Quand un accent disparaît, l'app qui l'avait enregistré repasse sur « Système », sans plantage.
+Le dessin Arcticons est fait pour toutes les apps (`branding/arcticons/`). Il reste à ajouter la signature là où elle manque. Quand un accent disparaît, l'app qui l'avait enregistré prend celui qui le remplace (§ 3), ou repasse sur « Système » s'il n'y en a pas, sans plantage.
 
 | App | Principaux écarts |
 |---|---|
-| **The French Tchou** | Passer au kit (fonds blanc et noir purs, Cuivre foncé). Palette : Violet devient Prune, Ocre arrive, Framboise et Ardoise partent. Textes en dur dans le code, français seulement : passer en français et anglais. Versions à la main. « Importer des billets PDF » devient un bouton flottant « + Importer ». Les petits messages (toasts) deviennent des bandeaux. |
+| **The French Tchou** | Passer au kit (fonds blanc et noir purs). Palette : prendre les 6 accents du kit (§ 3). Textes en dur dans le code, français seulement : passer en français et anglais. Versions à la main. « Importer des billets PDF » devient un bouton flottant « + Importer ». Les petits messages (toasts) deviennent des bandeaux. |
 | **Sudo Sandwich** | Remplacer ses 5 accents par les 6 du kit. Passer au tutoiement. Signature : « Sudo, fais-moi un sandwich. » Les petits messages (toasts) deviennent des bandeaux. |
 | **Padpermi** | Ajouter « Système » et adopter les accents façon Tchou (le kit d'identité est à mettre à jour). Thème dans l'ordre Système · Clair · Sombre. Passer au tutoiement. « À propos » à sortir des réglages. En-tête des écrans secondaires sur une seule ligne. |
 | **Task Norris** | Ajouter le choix de l'accent. « Auto » devient « Système ». Section Apparence à placer après les réglages de l'app. « À propos » à créer. Icône et nom à gauche, ⚙ à droite : Réglages et À propos sortent du menu ⋮. Connexion Nextcloud : remplacer son assistant d'ajout de compte et son champ de saisie par ceux du kit, et son mécanisme de connexion par `kit-nextcloud`, en gardant plusieurs comptes (§ 10). Son réglage réseau, qui refuse les certificats installés à la main, est à retirer. |

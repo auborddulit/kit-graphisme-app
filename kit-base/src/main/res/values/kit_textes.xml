@@ -24,15 +24,22 @@
 
     <string name="kit_accent">Accent color</string>
     <string name="kit_accent_systeme">System</string>
-    <string name="kit_accent_sarcelle">Teal</string>
-    <string name="kit_accent_bleu">Blue</string>
-    <string name="kit_accent_prune">Plum</string>
-    <string name="kit_accent_cuivre">Copper</string>
-    <string name="kit_accent_ocre">Ochre</string>
-    <string name="kit_accent_vert">Green</string>
+    <string name="kit_accent_grenat">Garnet</string>
+    <string name="kit_accent_abricot">Apricot</string>
+    <string name="kit_accent_genet">Broom</string>
+    <string name="kit_accent_sapin">Fir</string>
+    <string name="kit_accent_torrent">Torrent</string>
+    <string name="kit_accent_gentiane">Gentian</string>
+    <!-- Anciens noms, voir kit_couleurs.xml : à retirer quand toutes les apps auront changé. -->
+    <string name="kit_accent_sarcelle">@string/kit_accent_torrent</string>
+    <string name="kit_accent_bleu">@string/kit_accent_gentiane</string>
+    <string name="kit_accent_prune">@string/kit_accent_grenat</string>
+    <string name="kit_accent_cuivre">@string/kit_accent_abricot</string>
+    <string name="kit_accent_ocre">@string/kit_accent_genet</string>
+    <string name="kit_accent_vert">@string/kit_accent_sapin</string>
     <string name="kit_accent_perso">Custom</string>
     <string name="kit_accent_aide_systeme">System · your wallpaper color</string>
-    <string name="kit_accent_aide_sans_systeme">System · teal, your phone has no wallpaper color</string>
+    <string name="kit_accent_aide_sans_systeme">System · torrent, your phone has no wallpaper color</string>
 
     <string name="kit_langue_systeme">System</string>
 

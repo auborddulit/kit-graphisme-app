@@ -13,20 +13,28 @@ SANS = "Roboto, sans-serif"
 
 THEMES = {
     "clair": dict(bg="#FFFFFF", card="#F3F3F3", text="#14181A", muted="#566064", faded="#8A9397", line="#DFE3E1",
-                  accent="#0F6E66", on="#FFFFFF", soft="#E2F0EE", softText="#0B5750", seg="#FFFFFF",
+                  accent="#027493", on="#FFFFFF", soft="#DDF1F9", softText="#00566E", seg="#FFFFFF",
                   wall="#C9D3D1", wall2="#AEBBB8", danger="#B3261E"),
     "sombre": dict(bg="#000000", card="#161616", text="#ECEFEE", muted="#A3ADB0", faded="#6F7A7E", line="#2A3134",
-                   accent="#4FD1C1", on="#06201D", soft="#123230", softText="#7EE3D6", seg="#000000",
+                   accent="#77D2F5", on="#001924", soft="#11303B", softText="#A9E5FE", seg="#000000",
                    wall="#1E2A2C", wall2="#2B3B3D", danger="#F2B8B5"),
 }
-ACCENTS = {"clair": ["#0F6E66", "#1D5FC2", "#6750A4", "#A3520F", "#8A6400", "#2E7D32"],
-           "sombre": ["#4FD1C1", "#8AB4F8", "#D0BCFF", "#F0A060", "#E8B02E", "#8FD694"]}
+ACCENTS = {"clair": ["#9C144A", "#B25200", "#806704", "#09633D", "#027493", "#4A38C8"],
+           "sombre": ["#F58CA6", "#FFA571", "#F8D14F", "#75D5A0", "#77D2F5", "#9BA1FB"]}
 # Fond doux et texte doux de chaque accent : mêmes valeurs que kit_couleurs.xml.
 DOUX = {
-    "clair": {"sarcelle": ("#E2F0EE", "#0B5750"), "bleu": ("#E3ECFA", "#164A98"), "prune": ("#EDE7F6", "#4F378B"),
-              "cuivre": ("#FBEBDC", "#7A3A08"), "ocre": ("#F8EDD2", "#5C4300"), "vert": ("#E4F2E5", "#22602A")},
-    "sombre": {"sarcelle": ("#123230", "#7EE3D6"), "bleu": ("#1A2A44", "#AFCBFA"), "prune": ("#2B2340", "#E0D2FF"),
-               "cuivre": ("#3A2614", "#FFC896"), "ocre": ("#3A2C08", "#F5CF6E"), "vert": ("#1B3020", "#B0E5B3")},
+    "clair": {"grenat": ("#FFE6EA", "#8F2448"),
+              "abricot": ("#FEE8DB", "#813900"),
+              "genet": ("#F3EDDA", "#604C01"),
+              "sapin": ("#E2F1E8", "#185A3A"),
+              "torrent": ("#DDF1F9", "#00566E"),
+              "gentiane": ("#E9EBFF", "#463CB1")},
+    "sombre": {"grenat": ("#402028", "#FBAFBF"),
+               "abricot": ("#3F2313", "#FFC6A7"),
+               "genet": ("#342A09", "#FFE79C"),
+               "sapin": ("#123322", "#A5E6BF"),
+               "torrent": ("#11303B", "#A9E5FE"),
+               "gentiane": ("#262844", "#B5BBFB")},
 }
 
 
@@ -341,12 +349,12 @@ def widget(th):
 
 # Notes fictives : titre, deux lignes de texte, catégorie, accent de la catégorie (ou aucun).
 NOTES = [
-    ("Liste de courses", ["Poireaux, crème, comté,", "pâte brisée, œufs"], "Maison", "sarcelle"),
-    ("Réunion du lundi", ["Budget 2027, planning", "des congés d'été"], "Travail", "bleu"),
-    ("Livres à lire", ["La Horde du Contrevent,", "Les Furtifs"], "Lecture", "prune"),
-    ("Recette du pain", ["500 g de farine, 350 g", "d'eau, 10 g de sel"], "Cuisine", "cuivre"),
-    ("Idées cadeaux", ["Un puzzle pour Mamie,", "un cerf-volant pour Léo"], "Famille", "ocre"),
-    ("Potager de mars", ["Semer les radis, tailler", "les framboisiers"], "Jardin", "vert"),
+    ("Liste de courses", ["Poireaux, crème, comté,", "pâte brisée, œufs"], "Maison", "torrent"),
+    ("Réunion du lundi", ["Budget 2027, planning", "des congés d'été"], "Travail", "gentiane"),
+    ("Livres à lire", ["La Horde du Contrevent,", "Les Furtifs"], "Lecture", "grenat"),
+    ("Recette du pain", ["500 g de farine, 350 g", "d'eau, 10 g de sel"], "Cuisine", "abricot"),
+    ("Idées cadeaux", ["Un puzzle pour Mamie,", "un cerf-volant pour Léo"], "Famille", "genet"),
+    ("Potager de mars", ["Semer les radis, tailler", "les framboisiers"], "Jardin", "sapin"),
     ("À ne pas oublier", ["Rappeler le garagiste", "avant vendredi"], None, None),
     ("Brouillon", ["Une phrase entendue", "ce matin à la radio…"], None, None),
 ]

@@ -10,7 +10,7 @@ import sys
 
 RES = "kit-base/src/main/res"
 KT = "kit-compose/src/main/java/io/github/auborddulit/kit/Couleurs.kt"
-ACCENTS = ["sarcelle", "bleu", "prune", "cuivre", "ocre", "vert"]
+ACCENTS = ["grenat", "abricot", "genet", "sapin", "torrent", "gentiane"]
 erreurs = []
 
 
