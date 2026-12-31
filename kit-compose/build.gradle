@@ -89,14 +89,16 @@ dependencies {
 
 // Le faux Android des essais, téléchargé par Gradle (qui réessaie et garde une copie) et non par
 // Robolectric, dont le téléchargement échouait souvent. Versions liées à celle de Robolectric.
+// Une configuration par version : dans une seule, Gradle ne garderait que la plus récente.
 configurations {
-    fauxTelephone { transitive = false }
+    fauxAndroid15 { transitive = false }
+    fauxAndroid12 { transitive = false }
 }
 dependencies {
-    fauxTelephone 'org.robolectric:android-all-instrumented:15-robolectric-12650502-i7'
-    fauxTelephone 'org.robolectric:android-all-instrumented:12-robolectric-7732740-i7'
+    fauxAndroid15 'org.robolectric:android-all-instrumented:15-robolectric-12650502-i7'
+    fauxAndroid12 'org.robolectric:android-all-instrumented:12-robolectric-7732740-i7'
 }
 tasks.register('preparerFauxTelephone', Sync) {
-    from configurations.fauxTelephone
+    from configurations.fauxAndroid15, configurations.fauxAndroid12
     into layout.buildDirectory.dir('faux-telephone')
 }
