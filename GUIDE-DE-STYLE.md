@@ -104,6 +104,7 @@ Les anciens accents deviennent : Sarcelle → Torrent, Bleu → Gentiane, Prune 
 | Texte | `#14181A` | `#ECEFEE` |
 | Texte secondaire | `#566064` | `#A3ADB0` |
 | Séparateurs | `#DFE3E1` | `#2A3134` |
+| Scanface | `#FFFF66` |
 
 Les barres du haut et du bas du téléphone sont transparentes, avec des icônes sombres en thème clair et claires en thème sombre, même quand le thème est forcé.
 

@@ -18,6 +18,7 @@
     "mairie_poppins": {"nom": "Mairie Poppins", "fond": "#D9B8FF", "agrandissement": 1.4},
     "paillasson": {"nom": "Paillasson", "fond": "#FF9233"},
     "inspector_widget": {"nom": "Inspector Widget", "fond": "#B4E62E"},
-    "mister_trait": {"nom": "Mister Trait", "fond": "#4FE07A"}
+    "mister_trait": {"nom": "Mister Trait", "fond": "#4FE07A"},
+    "scanface": {"nom": "Scanface", "fond": "#FFFF66"}
   }
 }
